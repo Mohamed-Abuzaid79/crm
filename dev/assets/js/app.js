@@ -1,16 +1,16 @@
 // app.js — application shell: session, navigation, router, global search, notifications.
-import { auth, db, config, remember } from './api.js?v=4';
-import { t, setLang, lang, dir, LANGS } from './i18n.js?v=4';
-import * as ui from './ui.js?v=4';
-import { state, loadSession, loadRefs, canWrite, isSuperAdmin, me, setting } from './store.js?v=4';
-import * as authScreen from './screens/auth.js?v=4';
-import * as dashboard from './screens/dashboard.js?v=4';
-import * as crm from './screens/crm.js?v=4';
-import * as projects from './screens/projects.js?v=4';
-import * as ops from './screens/ops.js?v=4';
-import * as commercial from './screens/commercial.js?v=4';
-import * as management from './screens/management.js?v=4';
-import * as admin from './screens/admin.js?v=4';
+import { auth, db, config, remember } from './api.js?v=5';
+import { t, setLang, lang, dir, LANGS } from './i18n.js?v=5';
+import * as ui from './ui.js?v=5';
+import { state, loadSession, loadRefs, canWrite, isSuperAdmin, me, setting } from './store.js?v=5';
+import * as authScreen from './screens/auth.js?v=5';
+import * as dashboard from './screens/dashboard.js?v=5';
+import * as crm from './screens/crm.js?v=5';
+import * as projects from './screens/projects.js?v=5';
+import * as ops from './screens/ops.js?v=5';
+import * as commercial from './screens/commercial.js?v=5';
+import * as management from './screens/management.js?v=5';
+import * as admin from './screens/admin.js?v=5';
 
 const NAV = [
   { group: 'nav_main', items: [
@@ -317,7 +317,9 @@ async function render() {
 
 window.addEventListener('hashchange', render);
 window.addEventListener('DOMContentLoaded', async () => {
-  setLang(lang());
+  const qLang = new URLSearchParams(location.search).get('lang');
+  if (qLang && LANGS[qLang]) setLang(qLang);
+  else setLang(lang());
   auth.load();
   const inviteMatch = location.hash.match(/^#\/invite\/(.+)$/);
   if (inviteMatch) {

@@ -1,5 +1,5 @@
 // store.js — session, reference data and small lookups shared by every screen.
-import { db, auth, config } from './api.js?v=4';
+import { db, auth, config } from './api.js?v=5';
 
 export const state = {
   user: null,

@@ -1,11 +1,11 @@
 // screens/projects.js — project list, kanban, creation wizard and project workspace.
-import { db, rpc } from '../api.js?v=4';
-import { t } from '../i18n.js?v=4';
-import * as ui from '../ui.js?v=4';
-import { toCSV, toExcel } from '../export.js?v=4';
-import { state, canWrite, me, clientName, supplierName, userName, userOptions, supplierOptions, clientOptions, stageOptions, currencyOptions, stageInfo, openStages, isSuperAdmin } from '../store.js?v=4';
-import { pageHead } from './dashboard.js?v=4';
-import { uploadFiles } from './crm.js?v=4';
+import { db, rpc } from '../api.js?v=5';
+import { t } from '../i18n.js?v=5';
+import * as ui from '../ui.js?v=5';
+import { toCSV, toExcel } from '../export.js?v=5';
+import { state, canWrite, me, clientName, supplierName, userName, userOptions, supplierOptions, clientOptions, stageOptions, currencyOptions, stageInfo, openStages, isSuperAdmin } from '../store.js?v=5';
+import { pageHead } from './dashboard.js?v=5';
+import { uploadFiles } from './crm.js?v=5';
 
 const PAGE = 25;
 const LIST_COLS = 'id,project_code,name,customer_id,supplier_id,responsible_id,stage,priority,currency,expected_value,final_value,final_currency,probability,created_date,expected_close,actual_close,next_follow_up_date,health,archived_at,category,machine_text,updated_at';
