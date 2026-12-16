@@ -1,0 +1,1438 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects (kanban) — MEPiX CRM (static screen)</title>
+<meta name="description" content="Drag-and-drop board across the open stages. Static snapshot of the MEPiX CRM development build; no JavaScript required.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<style>
+/* ==========================================================================
+   MB Engineering · MEPiX — CRM v2 (development build)
+   Brand: Midnight Navy #00142D · Metallic Gold #C99F4C · Platinum #BCC0C7
+   ========================================================================== */
+:root{
+  --navy:#00142D; --navy-2:#04203E; --navy-3:#0A2E52; --navy-4:#123a63;
+  --gold:#C99F4C; --gold-2:#E8C984; --gold-soft:rgba(201,159,76,.13);
+  --silver:#BCC0C7;
+  --page:#F4F6F9; --card:#FFFFFF; --ink:#0B1B2B; --ink-2:#22303F; --muted:#66788A; --muted-2:#8794A3;
+  --line:#E3E8EE; --line-soft:#EEF1F5;
+  --green:#1B7A4B; --green-soft:rgba(27,122,75,.10);
+  --red:#B4342B; --red-soft:rgba(180,52,43,.10);
+  --amber:#A96A0B; --amber-soft:rgba(169,106,11,.12);
+  --blue:#2C6CB0; --blue-soft:rgba(44,108,176,.10);
+  --r:12px; --r-sm:8px;
+  --sh-1:0 1px 2px rgba(11,27,43,.06),0 1px 3px rgba(11,27,43,.04);
+  --sh-2:0 6px 18px rgba(11,27,43,.08);
+  --sh-3:0 18px 48px rgba(11,27,43,.16);
+  --font:"Inter","Cairo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --font-head:"Montserrat","Cairo",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--page);color:var(--ink);font:14px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+html[dir="rtl"] body{font-family:"Cairo","Inter",system-ui,sans-serif}
+a{color:var(--navy-4);text-decoration:none}
+h1,h2,h3,h4{font-family:var(--font-head);margin:0;color:var(--navy);font-weight:600;letter-spacing:.01em}
+h1{font-size:22px} h2{font-size:18px} h3{font-size:15px}
+p{margin:0 0 8px}
+small,.small{font-size:12px}
+.muted{color:var(--muted)}
+.pad{padding:14px}
+.hidden{display:none!important}
+button{font-family:inherit}
+
+/* boot */
+.boot{min-height:100vh;display:grid;place-items:center;background:radial-gradient(1200px 600px at 50% -10%,#0A2E52,#00142D 60%)}
+.boot-inner{text-align:center;color:#fff}
+.boot-logo{width:220px;opacity:.95}
+.boot-text{color:rgba(255,255,255,.6);margin-top:14px;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+
+/* ---------- login ---------- */
+.auth{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;background:var(--navy)}
+.auth-hero{position:relative;padding:56px 54px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;
+  background:radial-gradient(900px 500px at 20% 0%,#0d3559,#00142D 65%)}
+.auth-hero::after{content:"";position:absolute;inset:auto 0 0 0;height:5px;background:linear-gradient(90deg,var(--gold),var(--gold-2),transparent)}
+.auth-hero img{width:250px;margin-bottom:44px}
+.auth-hero h1{color:#fff;font-size:34px;line-height:1.2;max-width:16ch}
+.auth-hero .lead{color:rgba(255,255,255,.72);margin-top:14px;max-width:42ch}
+.auth-hero ul{margin:26px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.auth-hero li{display:flex;gap:10px;align-items:flex-start;color:rgba(255,255,255,.8);font-size:13.5px}
+.auth-hero li b{color:var(--gold-2);font-weight:600}
+.auth-hero .hero-foot{color:rgba(255,255,255,.45);font-size:12px}
+.auth-form{background:#fff;padding:56px 54px;display:flex;flex-direction:column;justify-content:center}
+.auth-form h2{font-size:24px;margin-bottom:6px}
+.auth-form .sub{color:var(--muted);margin-bottom:26px}
+.auth-form form{display:grid;gap:16px;max-width:380px}
+.auth-alt{margin-top:22px;display:grid;gap:10px;max-width:380px}
+.auth-note{color:var(--muted-2);font-size:12px;margin-top:18px}
+.auth-err{background:var(--red-soft);color:var(--red);padding:10px 12px;border-radius:var(--r-sm);font-size:13px}
+@media (max-width:900px){.auth{grid-template-columns:1fr}.auth-hero{display:none}.auth-form{padding:36px 24px}}
+
+/* ---------- shell ---------- */
+.shell{display:grid;grid-template-columns:258px 1fr;min-height:100vh}
+.sidebar{background:linear-gradient(180deg,var(--navy) 0%,#03182f 100%);color:#fff;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;z-index:40}
+.brand{display:flex;align-items:center;gap:10px;padding:18px 18px 14px;border-bottom:1px solid rgba(255,255,255,.07)}
+.brand-logo{width:150px}
+.brand-env{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);background:var(--gold);padding:3px 7px;border-radius:20px;font-weight:700}
+.nav{padding:10px 10px 20px;flex:1}
+.nav-group{margin-bottom:12px}
+.nav-title{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.34);padding:10px 12px 6px}
+.nav-item{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:9px;color:rgba(255,255,255,.76);font-size:13.5px;transition:background .15s,color .15s}
+.nav-item:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-item.active{background:linear-gradient(90deg,rgba(201,159,76,.22),rgba(201,159,76,.04));color:#fff;box-shadow:inset 2px 0 0 var(--gold)}
+html[dir="rtl"] .nav-item.active{box-shadow:inset -2px 0 0 var(--gold)}
+.nav-ico{width:18px;text-align:center;opacity:.85;font-size:13px}
+.sidebar-foot{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-top:1px solid rgba(255,255,255,.07)}
+.lang-btn{background:transparent;border:1px solid rgba(255,255,255,.18);color:#fff;padding:5px 11px;border-radius:20px;font-size:12px;cursor:pointer}
+.lang-btn:hover{border-color:var(--gold);color:var(--gold-2)}
+.ver{color:rgba(255,255,255,.3);font-size:10.5px}
+
+.main{min-width:0;display:flex;flex-direction:column}
+.topbar{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 20px;position:sticky;top:0;z-index:30}
+.menu-btn{display:none}
+.search-box{position:relative;flex:1;max-width:560px}
+.search-box input{width:100%;height:38px;border:1px solid var(--line);background:var(--page);border-radius:22px;padding:0 16px;font-size:13.5px;color:var(--ink);outline:none}
+.search-box input:focus{border-color:var(--gold);background:#fff;box-shadow:0 0 0 3px var(--gold-soft)}
+.search-results{position:absolute;top:44px;left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-3);overflow:hidden;display:none;max-height:420px;overflow-y:auto;z-index:60}
+.search-results.show{display:block}
+.sr-item{display:grid;grid-template-columns:70px 1fr;gap:2px 10px;padding:10px 14px;border-bottom:1px solid var(--line-soft)}
+.sr-item:hover{background:var(--page)}
+.sr-kind{grid-row:span 2;font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);font-weight:700;align-self:center}
+.sr-label{font-weight:600;font-size:13.5px;color:var(--ink)}
+.sr-sub{font-size:12px;color:var(--muted)}
+.sr-empty{padding:14px;color:var(--muted);font-size:13px}
+.top-actions{display:flex;align-items:center;gap:10px;margin-inline-start:auto}
+.icon-btn{position:relative;background:transparent;border:1px solid transparent;width:38px;height:38px;border-radius:10px;font-size:16px;cursor:pointer;color:var(--ink-2)}
+.icon-btn:hover{background:var(--page);border-color:var(--line)}
+.notif-dot{position:absolute;top:7px;inset-inline-end:8px;width:8px;height:8px;background:var(--red);border-radius:50%;border:2px solid #fff}
+.user-chip{display:flex;align-items:center;gap:9px;padding:4px 10px 4px 4px;border-radius:24px;cursor:pointer;border:1px solid var(--line)}
+.user-chip:hover{background:var(--page)}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--gold-2);display:grid;place-items:center;font-weight:700;font-size:12px}
+.user-meta{display:flex;flex-direction:column;line-height:1.15}
+.user-meta b{font-size:12.5px}
+.user-meta small{color:var(--muted);font-size:10.5px}
+.menu-pop{position:absolute;top:58px;inset-inline-end:20px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-3);min-width:220px;padding:6px;z-index:70}
+.menu-pop .menu-head{padding:8px 10px;border-bottom:1px solid var(--line-soft);font-size:11.5px;color:var(--muted);word-break:break-all}
+.menu-pop button{display:block;width:100%;text-align:start;background:none;border:0;padding:9px 10px;border-radius:8px;font-size:13.5px;cursor:pointer;color:var(--ink)}
+.menu-pop button:hover{background:var(--page)}
+.content{padding:22px 24px 60px;max-width:1560px;width:100%}
+.page-loading{padding:40px;color:var(--muted);text-align:center}
+.scrim{display:none;position:fixed;inset:0;background:rgba(1,10,20,.45);z-index:35}
+.scrim.show{display:block}
+
+.notif-panel{position:fixed;top:66px;inset-inline-end:18px;width:360px;max-height:70vh;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-3);z-index:80;display:flex;flex-direction:column;overflow:hidden}
+.notif-panel header{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.notif-list{overflow-y:auto}
+.notif{padding:11px 14px;border-bottom:1px solid var(--line-soft);cursor:pointer}
+.notif:hover{background:var(--page)}
+.notif.unread{background:var(--gold-soft)}
+.notif b{font-size:13px;display:block}
+.notif p{margin:2px 0;font-size:12.5px;color:var(--ink-2)}
+.notif small{color:var(--muted-2);font-size:11px}
+
+/* ---------- page head ---------- */
+.page-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.page-head h1{font-size:24px}
+.page-head .sub{color:var(--muted);font-size:13px;margin-top:3px}
+.page-actions{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap}
+.crumbs{font-size:12px;color:var(--muted);margin-bottom:6px}
+.crumbs a{color:var(--muted)}
+.crumbs a:hover{color:var(--navy)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px;border-radius:9px;font-size:13px;font-weight:500;cursor:pointer;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:var(--silver);background:var(--page)}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.primary:hover{background:var(--navy-3)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:600}
+.btn.gold:hover{background:var(--gold-2)}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--red);border-color:rgba(180,52,43,.3)}
+.btn.danger:hover{background:var(--red-soft)}
+.btn.sm{padding:6px 10px;font-size:12px;border-radius:7px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- cards / layout ---------- */
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid.side{grid-template-columns:minmax(0,2fr) minmax(280px,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-1)}
+.card-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line-soft)}
+.card-head h3{font-size:14px}
+.card-actions{margin-inline-start:auto;display:flex;gap:6px}
+.card-body{padding:16px}
+.card-body.tight{padding:8px 0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh-1)}
+.section{margin-bottom:22px}
+.section-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.section-head h2{font-size:16px}
+.section-head .link{margin-inline-start:auto;font-size:12.5px}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh-1);position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;background:var(--silver)}
+.kpi.gold::before{background:var(--gold)} .kpi.green::before{background:var(--green)} .kpi.red::before{background:var(--red)} .kpi.blue::before{background:var(--blue)}
+.kpi-label{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600}
+.kpi-value{font:600 24px var(--font-head);color:var(--navy);margin-top:6px;line-height:1.1}
+.kpi-sub{font-size:11.5px;color:var(--muted);margin-top:4px}
+.kpi-ccy{display:grid;gap:2px;margin-top:6px}
+.kpi-ccy span{display:flex;justify-content:space-between;font-size:12px}
+.kpi-ccy b{font-family:var(--font-head)}
+
+/* quick actions */
+.qa{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.qa a{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:13px;color:var(--ink);font-weight:500}
+.qa a:hover{border-color:var(--gold);background:var(--gold-soft)}
+.qa .qico{width:26px;height:26px;border-radius:8px;background:var(--navy);color:var(--gold-2);display:grid;place-items:center;font-size:13px}
+
+/* ---------- table ---------- */
+.table-wrap{overflow-x:auto;border-radius:var(--r-sm)}
+table.data{width:100%;border-collapse:collapse;font-size:13px}
+table.data th{text-align:start;font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;padding:10px 12px;background:#fafbfc;border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0}
+table.data td{padding:10px 12px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+table.data tbody tr{cursor:pointer;transition:background .12s}
+table.data tbody tr:hover{background:#f7f9fb}
+table.data tbody tr.crit{background:rgba(180,52,43,.045)}
+table.data tbody tr.crit:hover{background:rgba(180,52,43,.08)}
+table.data td.num,table.data th.num{text-align:end;font-variant-numeric:tabular-nums}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--navy-3)}
+.cell-main{font-weight:600;color:var(--ink)}
+.cell-sub{font-size:11.5px;color:var(--muted)}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}
+.badge-neutral{background:#eef1f5;color:#4b5b6b}
+.badge-green{background:var(--green-soft);color:var(--green)}
+.badge-red{background:var(--red-soft);color:var(--red)}
+.badge-amber{background:var(--amber-soft);color:var(--amber)}
+.badge-blue{background:var(--blue-soft);color:var(--blue)}
+.badge-gold{background:var(--gold-soft);color:#8a6a1e}
+.pager{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-top:1px solid var(--line-soft);font-size:12.5px;flex-wrap:wrap;gap:8px}
+.pager-btns{display:flex;align-items:center;gap:8px}
+.page-num{font-size:12px;color:var(--muted)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line-soft)}
+.toolbar input[type="search"],.toolbar select,.toolbar input[type="date"]{height:34px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font-size:12.5px;background:#fff;color:var(--ink);outline:none}
+.toolbar input:focus,.toolbar select:focus{border-color:var(--gold)}
+.toolbar .spacer{margin-inline-start:auto}
+.empty{text-align:center;padding:48px 20px;color:var(--muted)}
+.empty-icon{font-size:30px;opacity:.35;margin-bottom:8px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto}
+.tab{background:none;border:0;padding:10px 14px;font-size:13px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.tab.active{color:var(--navy);border-bottom-color:var(--gold);font-weight:600}
+.tab-count{background:#eef1f5;border-radius:10px;padding:1px 6px;font-size:10.5px}
+
+/* ---------- forms ---------- */
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.form-grid.one{grid-template-columns:1fr}
+.field{display:flex;flex-direction:column;gap:5px}
+.field.wide{grid-column:1/-1}
+.field label{font-size:12px;font-weight:600;color:var(--ink-2)}
+.field .req{color:var(--red)}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:13px;font-family:inherit;color:var(--ink);background:#fff;outline:none;transition:.15s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.field input.invalid,.field select.invalid{border-color:var(--red)}
+.field textarea{resize:vertical;min-height:70px}
+.field .hint{color:var(--muted-2);font-size:11.5px}
+.switch{position:relative;display:inline-block;width:40px;height:22px}
+.switch input{opacity:0;width:0;height:0}
+.switch span{position:absolute;inset:0;background:#cbd3dc;border-radius:20px;transition:.2s;cursor:pointer}
+.switch span::before{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.switch input:checked + span{background:var(--green)}
+.switch input:checked + span::before{transform:translateX(18px)}
+html[dir="rtl"] .switch input:checked + span::before{transform:translateX(-18px)}
+.kv-list{display:grid;gap:0}
+.kv-list > div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dotted var(--line);font-size:13px}
+.kv-list span{color:var(--muted)}
+.kv-list b{font-weight:600;text-align:end}
+.form-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+
+/* ---------- modal ---------- */
+.modal-wrap{position:fixed;inset:0;background:rgba(1,12,24,.5);display:grid;place-items:center;z-index:200;padding:20px;animation:fade .15s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{background:#fff;border-radius:14px;box-shadow:var(--sh-3);width:100%;max-height:90vh;display:flex;flex-direction:column;animation:pop .18s}
+@keyframes pop{from{transform:translateY(8px) scale(.99);opacity:0}to{transform:none;opacity:1}}
+.modal-sm{max-width:420px}.modal-md{max-width:660px}.modal-lg{max-width:920px}.modal-xl{max-width:1180px}
+.modal-head{display:flex;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.modal-head h2{font-size:16px}
+.modal-head .icon-btn{margin-inline-start:auto}
+.modal-body{padding:18px;overflow-y:auto}
+.modal-foot{display:flex;justify-content:flex-end;gap:8px;padding:14px 18px;border-top:1px solid var(--line);background:#fbfcfd;border-radius:0 0 14px 14px}
+.modal-wrap.out{opacity:0;transition:opacity .18s}
+
+/* toast */
+.toast-stack{position:fixed;bottom:22px;inset-inline-end:22px;display:grid;gap:8px;z-index:300}
+.toast{background:var(--navy);color:#fff;padding:11px 15px;border-radius:10px;font-size:13px;box-shadow:var(--sh-3);display:flex;gap:9px;align-items:center;animation:pop .18s}
+.toast-err{background:var(--red)}
+.toast-warn{background:var(--amber)}
+.toast-dot{width:7px;height:7px;border-radius:50%;background:var(--gold-2)}
+.toast.out{opacity:0;transition:opacity .3s}
+
+/* ---------- charts ---------- */
+.barlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.barlist li{display:grid;grid-template-columns:minmax(90px,32%) 1fr auto;gap:10px;align-items:center;font-size:12.5px}
+.bl-label{color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bl-track{height:8px;background:#eef1f5;border-radius:6px;overflow:hidden}
+.bl-fill{display:block;height:100%;border-radius:6px}
+.bl-value{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px;min-width:42px;text-align:end}
+.donut-wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.donut-value{font:600 20px var(--font-head);fill:var(--navy)}
+.donut-label{font-size:10px;fill:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.donut-legend{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:12.5px;flex:1;min-width:140px}
+.donut-legend li{display:flex;align-items:center;gap:7px;color:var(--ink-2)}
+.donut-legend b{margin-inline-start:auto;font-variant-numeric:tabular-nums}
+.dot{width:9px;height:9px;border-radius:3px;flex:none}
+.linechart{width:100%;height:auto}
+.axis{font-size:9.5px;fill:var(--muted-2)}
+.columns{display:flex;align-items:flex-end;gap:6px;padding-top:8px}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:6px;min-width:0}
+.col-bar{width:100%;border-radius:5px 5px 0 0;min-height:2px}
+.col-label{font-size:9.5px;color:var(--muted-2);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- kanban ---------- */
+.kanban{display:flex;gap:12px;overflow-x:auto;padding-bottom:12px;align-items:flex-start}
+.kcol{background:#eef1f5;border-radius:var(--r);min-width:250px;max-width:250px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:120px}
+.kcol.drag-over{background:var(--gold-soft);outline:2px dashed var(--gold)}
+.kcol-head{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:2px 4px}
+.kcard{background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px;cursor:grab;box-shadow:var(--sh-1)}
+.kcard:active{cursor:grabbing}
+.kcard.dragging{opacity:.4}
+.kcard .kc-code{font-family:ui-monospace,monospace;font-size:11px;color:var(--gold);font-weight:600}
+.kcard .kc-name{font-size:13px;font-weight:600;margin:2px 0 4px;color:var(--ink)}
+.kcard .kc-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);gap:6px}
+.kcard .kc-client{font-size:11.5px;color:var(--muted)}
+
+/* ---------- timeline ---------- */
+.timeline{position:relative;padding-inline-start:22px}
+.timeline::before{content:"";position:absolute;inset-inline-start:6px;top:4px;bottom:4px;width:2px;background:var(--line)}
+.tl-item{position:relative;padding-bottom:16px}
+.tl-item::before{content:"";position:absolute;inset-inline-start:-20px;top:4px;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid var(--gold)}
+.tl-item .tl-head{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.tl-item b{font-size:13px}
+.tl-item time{font-size:11.5px;color:var(--muted-2)}
+.tl-item p{margin:3px 0 0;font-size:12.5px;color:var(--ink-2)}
+.tl-item .tl-meta{font-size:11px;color:var(--muted)}
+
+/* files */
+.file-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:13px}
+.file-row .ficon{width:30px;height:30px;border-radius:8px;background:var(--page);display:grid;place-items:center;color:var(--navy-3)}
+.file-row .fmeta{font-size:11px;color:var(--muted)}
+.file-row .factions{margin-inline-start:auto;display:flex;gap:6px}
+.upload-bar{height:4px;background:#eef1f5;border-radius:4px;overflow:hidden;margin-top:6px}
+.upload-bar span{display:block;height:100%;background:var(--gold);width:0;transition:width .2s}
+
+/* wizard */
+.wizard-steps{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.wstep{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:24px;background:#fff;border:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.wstep.active{border-color:var(--gold);background:var(--gold-soft);color:var(--navy);font-weight:600}
+.wstep.done{border-color:var(--green);color:var(--green)}
+.wstep .wn{width:20px;height:20px;border-radius:50%;background:#eef1f5;display:grid;place-items:center;font-size:11px;font-weight:700}
+.wstep.active .wn{background:var(--gold);color:var(--navy)}
+.code-preview{font:600 16px var(--font-head);letter-spacing:.03em;color:var(--navy);background:var(--gold-soft);border:1px dashed var(--gold);border-radius:9px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.code-preview small{font-family:var(--font);font-weight:400;color:var(--muted);font-size:11.5px}
+
+/* print-only */
+.print-only{display:none}
+
+/* responsive */
+@media (max-width:1180px){.grid.c4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.c3{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.side{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .sidebar{position:fixed;inset-inline-start:0;top:0;bottom:0;width:264px;transform:translateX(-100%);transition:transform .22s}
+  html[dir="rtl"] .sidebar{transform:translateX(100%)}
+  .sidebar.open{transform:none}
+  .menu-btn{display:inline-flex}
+  .content{padding:16px 14px 60px}
+  .grid.c2,.grid.c3,.grid.c4{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .user-meta{display:none}
+  .hide-sm{display:none}
+  .topbar{padding:0 12px;gap:8px}
+  .page-head h1{font-size:20px}
+}
+
+/* ---------- extras ---------- */
+.mini-head{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:14px 0 6px;font-family:var(--font-head)}
+.plain-list{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:13px}
+.plain-list li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:var(--ink-2)}
+.check-row{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-dow{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:center;padding:4px 0}
+.cal-day{min-height:82px;border:1px solid var(--line-soft);border-radius:8px;padding:5px;display:flex;flex-direction:column;gap:3px;background:#fff}
+.cal-day.empty{background:#fafbfc;border-style:dashed}
+.cal-day.today{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-soft)}
+.cal-num{font-size:11px;font-weight:700;color:var(--muted)}
+.cal-ev{font-size:9.5px;padding:2px 4px;border-radius:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev-visit{background:var(--blue-soft);color:var(--blue)}
+.ev-followup{background:var(--amber-soft);color:var(--amber)}
+.ev-task{background:#eef1f5;color:#4b5b6b}
+.ev-quote{background:var(--gold-soft);color:#8a6a1e}
+.task-row{display:flex;align-items:center;gap:8px;width:100%}
+.task-row .done{text-decoration:line-through;color:var(--muted)}
+@media (max-width:900px){.cal-day{min-height:58px}.cal-ev{display:none}}
+
+/* honour the hidden attribute everywhere */
+[hidden]{display:none!important}
+
+.inspect-bar{position:sticky;top:0;z-index:999;background:#00142D;color:#fff;padding:10px 18px;font:13px/1.4 Inter,sans-serif;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.inspect-bar a{color:#E8C984;text-decoration:none}
+.inspect-bar b{color:#fff}
+.inspect-bar span{color:#9fb0c2}
+</style>
+</head>
+<body>
+<div class="inspect-bar"><b>Projects (kanban)</b><span>Drag-and-drop board across the open stages</span><a href="../index.html">← All screens</a><span>Static snapshot · data masked</span></div>
+
+<div id="app" class="">
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#/dashboard">
+        <img src="../assets/img/logo-white.svg" alt="MEPiX" class="brand-logo">
+        <span class="brand-env">Development</span>
+      </a>
+      <nav class="nav"><div class="nav-group"><div class="nav-title">Main</div><a class="nav-item" href="#/dashboard" data-nav="dashboard"><span class="nav-ico">◧</span><span class="nav-txt">Dashboard</span></a><a class="nav-item" href="#/my" data-nav="my"><span class="nav-ico">◉</span><span class="nav-txt">My Workspace</span></a></div><div class="nav-group"><div class="nav-title">Sales &amp; CRM</div><a class="nav-item" href="#/clients" data-nav="clients"><span class="nav-ico">▤</span><span class="nav-txt">Clients</span></a><a class="nav-item" href="#/contacts" data-nav="contacts"><span class="nav-ico">☏</span><span class="nav-txt">Contacts</span></a><a class="nav-item active" href="#/projects" data-nav="projects"><span class="nav-ico">◆</span><span class="nav-txt">Projects</span></a><a class="nav-item" href="#/pipeline" data-nav="pipeline"><span class="nav-ico">⤢</span><span class="nav-txt">Sales Pipeline</span></a><a class="nav-item" href="#/followups" data-nav="followups"><span class="nav-ico">↻</span><span class="nav-txt">Follow-ups</span></a><a class="nav-item" href="#/visits" data-nav="visits"><span class="nav-ico">⌖</span><span class="nav-txt">Visits</span></a><a class="nav-item" href="#/activities" data-nav="activities"><span class="nav-ico">≡</span><span class="nav-txt">Daily Activities</span></a><a class="nav-item" href="#/calendar" data-nav="calendar"><span class="nav-ico">▦</span><span class="nav-txt">Calendar &amp; Tasks</span></a></div><div class="nav-group"><div class="nav-title">Commercial</div><a class="nav-item" href="#/quotations" data-nav="quotations"><span class="nav-ico">❑</span><span class="nav-txt">Quotations</span></a><a class="nav-item" href="#/suppliers" data-nav="suppliers"><span class="nav-ico">⌂</span><span class="nav-txt">Suppliers</span></a><a class="nav-item" href="#/machines" data-nav="machines"><span class="nav-ico">⚙</span><span class="nav-txt">Machine Catalog</span></a></div><div class="nav-group"><div class="nav-title">Management</div><a class="nav-item" href="#/daily" data-nav="daily"><span class="nav-ico">✎</span><span class="nav-txt">Daily Team Reports</span></a><a class="nav-item" href="#/targets" data-nav="targets"><span class="nav-ico">◎</span><span class="nav-txt">Sales Targets</span></a><a class="nav-item" href="#/reports" data-nav="reports"><span class="nav-ico">▥</span><span class="nav-txt">Reports &amp; Analytics</span></a></div><div class="nav-group"><div class="nav-title">Documents</div><a class="nav-item" href="#/documents" data-nav="documents"><span class="nav-ico">🗀</span><span class="nav-txt">Document Center</span></a></div><div class="nav-group"><div class="nav-title">Administration</div><a class="nav-item" href="#/admin/users" data-nav="admin/users"><span class="nav-ico">☗</span><span class="nav-txt">Users</span></a><a class="nav-item" href="#/admin/settings" data-nav="admin/settings"><span class="nav-ico">⚒</span><span class="nav-txt">System Settings</span></a><a class="nav-item" href="#/admin/audit" data-nav="admin/audit"><span class="nav-ico">⧉</span><span class="nav-txt">Audit Log</span></a><a class="nav-item" href="#/admin/data" data-nav="admin/data"><span class="nav-ico">⇅</span><span class="nav-txt">Import / Export</span></a><a class="nav-item" href="#/admin/backup" data-nav="admin/backup"><span class="nav-ico">⛁</span><span class="nav-txt">Backup &amp; Recovery</span></a></div></nav>
+      <div class="sidebar-foot">
+        <button class="lang-btn" id="langBtn">العربية</button>
+        <span class="ver">v2.0.0</span>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+        <div class="search-box">
+          <input id="globalSearch" type="search" placeholder="Search clients, contacts, projects, quotations…" autocomplete="off">
+          <div class="search-results" id="searchResults"></div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" id="notifBtn" aria-label="Notifications">🔔<span class="notif-dot" id="notifDot" hidden=""></span></button>
+          <div class="user-chip" id="userChip">
+            <span class="avatar">DV</span>
+            <span class="user-meta"><b>Development</b><small>Super admin</small></span>
+          </div>
+          <div class="menu-pop" id="userMenu" hidden="">
+            <div class="menu-head">dev@mbmepix.local</div>
+            <button data-act="profile">Profile</button>
+            <button data-act="logout">Sign out</button>
+          </div>
+        </div>
+      </header>
+      <main class="content" id="content"><div class="page-head">
+    <div><h1>Projects</h1><div class="sub">216 rows</div></div>
+    <div class="page-actions"><button class="btn primary" id="newProject">＋ New project</button>
+       <button class="btn" id="expCsv">CSV</button><button class="btn" id="expXls">Excel</button>
+       <button class="btn gold" id="viewToggle">List</button></div>
+  </div>
+      <section class="card">
+        <div class="toolbar">
+          <input type="search" id="q" placeholder="Search…" value="">
+          <select id="fStage"><option value="">Stage: All</option><option>New Project</option><option>Initial Discussion</option><option>Technical Evaluation</option><option>Offer Requested</option><option>Offer Sent</option><option>Negotiation</option><option>Order Won</option><option>Under Execution</option><option>Delivered</option><option>Closed – Won</option><option>Closed – Lost</option><option>On Hold</option></select>
+          <select id="fPriority"><option value="">Priority: All</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select>
+          <select id="fOwner"><option value="">Responsible: All</option><option value="6d1d8887-f53f-4195-bc77-0ea6d91181b2">Ahmed Abdelaziz (AA)</option><option value="2e21059d-9298-4b93-afec-b535bbbdd70c">Demo (DM)</option><option value="27c28498-1a73-4f6c-ad53-a203959d38fb">Development (DV)</option><option value="786af355-a77e-44cf-a2f8-97365e0ab599">Hany Abdelaziz (HA)</option><option value="a7a10aef-df5c-4eb6-b647-b8f07d10af3d">Mohamed Abuzaid (MA)</option><option value="7c1b910f-7538-44a3-b897-d4ccac2d5737">QA Tester (QA)</option></select>
+          <select id="fSupplier" class="hide-sm"><option value="">Supplier: All</option><option value="777679f6-e10a-4d90-a468-c8ae9ed34715">Supplier 01</option><option value="6559aba0-3553-4cea-8d48-f484e76a7ffe">Supplier 03</option><option value="4286cf4e-6773-449b-807e-8eaea738db97">Supplier 02</option><option value="0a1f5948-3fcf-47be-8f8a-1a786660c1d7">Supplier 05</option><option value="e3f76bc4-27ad-4591-a8b2-950e4224c757">Supplier 04</option><option value="e198d2d9-3697-46ed-871d-93245186ea25">Supplier 07</option><option value="6fe5014d-2df3-4abc-b1b7-aad0a8afb7b0">Supplier 08</option><option value="6f027104-f616-47eb-ae88-675bba6d1a9b">Supplier 06</option><option value="f9976406-0037-466e-a250-f93de5a7e42e">Supplier 09</option><option value="b5e91ba3-df35-4272-aad8-1cd302401723">Supplier 10</option><option value="b555b7d0-42db-4430-b1e8-6216f48a90f9">Supplier 11</option><option value="414ebb33-9c46-48ca-a521-cf8508c88d6e">Supplier 12</option><option value="ca6e0690-13a2-44c2-95ff-dcf07fc01a6d">Supplier 13</option><option value="583cfb90-20b6-4eb6-ab53-c7e984a421a6">Supplier 14</option><option value="2dfe6f83-5f57-48c3-8352-c35ddb65a30d">Supplier 15</option><option value="a6ea2e24-d4da-4634-a2e2-0aa352f23765">Supplier 18</option><option value="248ea551-acf6-4040-becc-0696eb8fe491">Supplier 19</option><option value="d841b90f-ad6f-4629-8f14-321c66f1b73a">Supplier 16</option><option value="c3873181-797f-439c-be47-950ddeb11592">Supplier 20</option><option value="8657f1bc-d2c6-4489-b6e2-f297ca21848e">Supplier 17</option><option value="d093e458-58fc-4384-8796-64eaff978dc6">Supplier 21</option><option value="bc236dba-dd47-4b97-b5ba-73e9609e5ce9">Supplier 24</option><option value="4603a3c0-384e-4910-b89c-9d643e6a1288">Supplier 22</option><option value="0d1a7ce5-9dbe-49e4-9281-51fcd88e192b">Supplier 23</option><option value="4e553cfa-5779-41cf-88a5-15519a08eb64">Supplier 25</option><option value="881157ee-82f2-482d-84cf-dce3a814e538">Supplier 26</option><option value="4ff4d745-2b37-448c-9ae3-da97aad5b1d4">Supplier 27</option><option value="b6d9df8e-c0e6-49e7-ae2d-22335d6bbc62">Supplier 28</option></select>
+          <select id="fHealth" class="hide-sm"><option value="">Health: All</option><option>Healthy</option><option>Needs Attention</option><option>At Risk</option><option>Overdue</option></select>
+        </div>
+        <div class="kanban"><div class="kcol" data-stage="New Project">
+      <div class="kcol-head"><span>New Project</span><span>83</span></div>
+      <div class="kcard" draggable="true" data-id="081f4450-1756-4f75-9083-c1cf5b9a79fe" data-stage="New Project">
+        <div class="kc-code">CC083/XX/282</div>
+        <div class="kc-name">Labeling machine</div>
+        <div class="kc-client">Client 008</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="44503d57-1582-47c3-8bce-d882dd0d3af2" data-stage="New Project">
+        <div class="kc-code">CC084/XX/283</div>
+        <div class="kc-name">Vial Inspection</div>
+        <div class="kc-client">Client 008</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="db8451e8-ba90-4585-9235-2f2b8e81d78f" data-stage="New Project">
+        <div class="kc-code">CC085/XX/284</div>
+        <div class="kc-name">Packaging machines: Blister/Bottle</div>
+        <div class="kc-client">Client 008</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="ba5c02e3-4c72-48c5-8017-c56faee0f0ee" data-stage="New Project">
+        <div class="kc-code">CC171/XX/370</div>
+        <div class="kc-name">New Factory</div>
+        <div class="kc-client">Client 026</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="17bf4d5a-a928-47ea-934c-5b0fe8bb3c53" data-stage="New Project">
+        <div class="kc-code">CC205/XX/404</div>
+        <div class="kc-name">punches &amp; dies</div>
+        <div class="kc-client">Client 039</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="d9278cda-30b6-4349-b2fc-9a39b34e42d3" data-stage="New Project">
+        <div class="kc-code">CC087/XX/286</div>
+        <div class="kc-name">granulation  line</div>
+        <div class="kc-client">Client 043</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="bd241d5c-9b99-491b-9964-8e1066a35dc9" data-stage="New Project">
+        <div class="kc-code">CC190/XX/389</div>
+        <div class="kc-name">Pass Box and Purified Water</div>
+        <div class="kc-client">Client 094</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="0b1cf309-b381-4252-950b-8664dcf87b60" data-stage="New Project">
+        <div class="kc-code">CC191/XX/390</div>
+        <div class="kc-name">Sieving &amp; Mill &amp; blender</div>
+        <div class="kc-client">Client 094</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="acaa3de4-7a67-4c38-b191-17455e0a1442" data-stage="New Project">
+        <div class="kc-code">CC089/XX/288</div>
+        <div class="kc-name">—</div>
+        <div class="kc-client">Client 213</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="b644f922-d104-413c-a13c-d45639f75690" data-stage="New Project">
+        <div class="kc-code">CC099/XX/298</div>
+        <div class="kc-name">multitap Punches &amp; dies</div>
+        <div class="kc-client">Client 168</div>
+        <div class="kc-meta"><span>$20,650</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="03b155ec-6512-4c60-a41f-05bf69c0460a" data-stage="New Project">
+        <div class="kc-code">CC068/XX/267</div>
+        <div class="kc-name">New Factory</div>
+        <div class="kc-client">Client 221</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="d99f21ba-8718-423e-8875-78842676fd97" data-stage="New Project">
+        <div class="kc-code">CC055/XX/254</div>
+        <div class="kc-name">Drum Lifter</div>
+        <div class="kc-client">Client 279</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="58c46423-4226-4e9b-9c0d-895b487f87ef" data-stage="New Project">
+        <div class="kc-code">CC091/XX/290</div>
+        <div class="kc-name">Blender</div>
+        <div class="kc-client">Client 225</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="1b76203b-3bb5-4751-96e4-9b1bf0c942e2" data-stage="New Project">
+        <div class="kc-code">CC092/XX/291</div>
+        <div class="kc-name">Cone mill</div>
+        <div class="kc-client">Client 225</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="92a24da8-822b-4a92-ad16-451e97b8b9a6" data-stage="New Project">
+        <div class="kc-code">CC093/XX/292</div>
+        <div class="kc-name">Bin blender</div>
+        <div class="kc-client">Client 225</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="b3fc6df6-b6e6-452c-ac01-00db3a34ea09" data-stage="New Project">
+        <div class="kc-code">CC094/XX/293</div>
+        <div class="kc-name">4 X Punches and dies(4 Sets)</div>
+        <div class="kc-client">Client 225</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="260ad695-243b-4e9d-8c39-deeef68eb103" data-stage="New Project">
+        <div class="kc-code">CC096/XX/295</div>
+        <div class="kc-name">Multitip punches</div>
+        <div class="kc-client">Client 225</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="75e31c67-3301-4cf0-bdac-59278f32f983" data-stage="New Project">
+        <div class="kc-code">CC062/XX/261</div>
+        <div class="kc-name">Partition</div>
+        <div class="kc-client">Client 231</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="2660ae2d-3359-48a9-bbe9-cbd145c3dc13" data-stage="New Project">
+        <div class="kc-code">CC069/XX/268</div>
+        <div class="kc-name">drum blender</div>
+        <div class="kc-client">Client 237</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="a3e3d929-5d07-46d5-9d01-f41fdc770e86" data-stage="New Project">
+        <div class="kc-code">CC070/XX/269</div>
+        <div class="kc-name">Sifter</div>
+        <div class="kc-client">Client 237</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="62732f79-a035-461f-ad08-9e8314e27cdc" data-stage="New Project">
+        <div class="kc-code">CC071/XX/270</div>
+        <div class="kc-name">Punches and dies(Prof 600 mg)</div>
+        <div class="kc-client">Client 237</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="90b45ad9-53cb-43f7-9791-68ff96ca86d1" data-stage="New Project">
+        <div class="kc-code">CC072/XX/271</div>
+        <div class="kc-name">Dust Cups</div>
+        <div class="kc-client">Client 237</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="0fc8e395-0cee-4083-81b6-01cb156acad0" data-stage="New Project">
+        <div class="kc-code">CC073/XX/272</div>
+        <div class="kc-name">Double Cone Blender</div>
+        <div class="kc-client">Client 237</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="1ec2de9a-cfaf-4e05-ad8d-5caca17e108a" data-stage="New Project">
+        <div class="kc-code">CC130/XX/329</div>
+        <div class="kc-name">Automatic inspection machine</div>
+        <div class="kc-client">Client 252</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="0ebb5666-dd19-475b-8e1e-ecf91fc2123c" data-stage="New Project">
+        <div class="kc-code">CC051/XX/250</div>
+        <div class="kc-name">wet mill</div>
+        <div class="kc-client">Client 279</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="70279e7b-9476-44e7-ae20-faf81d535c90" data-stage="New Project">
+        <div class="kc-code">CC049/XX/248</div>
+        <div class="kc-name">Bin blender</div>
+        <div class="kc-client">Client 279</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="781a67da-e05f-4da8-b23b-e3339bdd9a66" data-stage="New Project">
+        <div class="kc-code">CC052/XX/251</div>
+        <div class="kc-name">coating</div>
+        <div class="kc-client">Client 279</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="e83a3f84-0087-46f0-b1e2-a9648fbdd77e" data-stage="New Project">
+        <div class="kc-code">CC156/XX/355</div>
+        <div class="kc-name">Powder processing</div>
+        <div class="kc-client">Client 260</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="a4956656-8b71-4225-9fbb-afd364c8a292" data-stage="New Project">
+        <div class="kc-code">CC157/XX/356</div>
+        <div class="kc-name">partiton</div>
+        <div class="kc-client">Client 260</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="433e69f5-bf23-43a3-8299-23f8d77bc49b" data-stage="New Project">
+        <div class="kc-code">CC158/XX/357</div>
+        <div class="kc-name">Sachet filling machine</div>
+        <div class="kc-client">Client 260</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="55a8e4a2-4950-4621-8d0e-a17c68debb32" data-stage="New Project">
+        <div class="kc-code">CC159/XX/358</div>
+        <div class="kc-name">Tablet Press Machine</div>
+        <div class="kc-client">Client 260</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="583669de-07e2-4083-a507-71da26f18199" data-stage="New Project">
+        <div class="kc-code">CC160/XX/359</div>
+        <div class="kc-name">Coating machine</div>
+        <div class="kc-client">Client 260</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="9049c116-3eb5-4bbc-98f3-d0ea86ede26e" data-stage="New Project">
+        <div class="kc-code">CC165/XX/364</div>
+        <div class="kc-name">Auger Elevator</div>
+        <div class="kc-client">Client 261</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="e445858a-a43a-441a-9362-8acc0a481c89" data-stage="New Project">
+        <div class="kc-code">CC166/XX/365</div>
+        <div class="kc-name">oncology project</div>
+        <div class="kc-client">Client 261</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="e5a549d5-2add-4522-838f-9c6cd4b7157d" data-stage="New Project">
+        <div class="kc-code">CC163/XX/362</div>
+        <div class="kc-name">Punches &amp;dies</div>
+        <div class="kc-client">Client 065</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="2d30f0e4-64c3-489e-a909-e502140a1f26" data-stage="New Project">
+        <div class="kc-code">CC018/XX/217</div>
+        <div class="kc-name">Bin blender</div>
+        <div class="kc-client">Client 201</div>
+        <div class="kc-meta"><span>$45,000</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="0ac78d2b-72a4-4c1f-97b4-26e96a523665" data-stage="New Project">
+        <div class="kc-code">CC129/XX/328</div>
+        <div class="kc-name">Bilyer Tablet Press</div>
+        <div class="kc-client">Client 073</div>
+        <div class="kc-meta"><span>$38,000</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="693a6de8-9bda-42be-8721-80e0dd4142b0" data-stage="New Project">
+        <div class="kc-code">CC027/XX/226</div>
+        <div class="kc-name">Bin Blender 2000 lit</div>
+        <div class="kc-client">Client 207</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="3e2014dd-1071-44f6-9880-dbc1cb0bce45" data-stage="New Project">
+        <div class="kc-code">CC122/XX/321</div>
+        <div class="kc-name">Spare Parts</div>
+        <div class="kc-client">Client 002</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="aa1b2c89-9fc3-4806-826b-ffa714cfc5ff" data-stage="New Project">
+        <div class="kc-code">CC183/XX/382</div>
+        <div class="kc-name">Water Purification System</div>
+        <div class="kc-client">Client 019</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="ee1689d4-eee6-4c09-91bf-95bf1366a292" data-stage="New Project">
+        <div class="kc-code">CC184/XX/383</div>
+        <div class="kc-name">CO₂ Pressure Regulato</div>
+        <div class="kc-client">Client 205</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="45363b14-5c2c-4283-a5aa-ab884ccc4caf" data-stage="New Project">
+        <div class="kc-code">CC185/XX/384</div>
+        <div class="kc-name">Bio Killer 500 L</div>
+        <div class="kc-client">Client 124</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="b52bfcd0-bc40-4541-81b4-97250c62fca3" data-stage="New Project">
+        <div class="kc-code">CC024/XX/223</div>
+        <div class="kc-name">solid line</div>
+        <div class="kc-client">P&amp;C labs.</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="17d797b5-3818-41fc-8f2f-daf6ed4955d0" data-stage="New Project">
+        <div class="kc-code">CC040/XX/239</div>
+        <div class="kc-name">Suchet</div>
+        <div class="kc-client">Client 063</div>
+        <div class="kc-meta"><span>$139,200</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="f7b96913-d293-4785-a32d-b6dda8dd8f8f" data-stage="New Project">
+        <div class="kc-code">CC007/XX/206</div>
+        <div class="kc-name">DPI Powder Blending Machine</div>
+        <div class="kc-client">Client 152</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="05a403ec-3b25-461b-97e5-72e80f1b7ea1" data-stage="New Project">
+        <div class="kc-code">CC206/XX/405</div>
+        <div class="kc-name">Loop Tank Modification</div>
+        <div class="kc-client">Client 114</div>
+        <div class="kc-meta"><span>E£640,000</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="bf22831b-636a-4e86-b247-ff1773d71e98" data-stage="New Project">
+        <div class="kc-code">CC046/XX/245</div>
+        <div class="kc-name">HSM + Drayer + Dray Mill</div>
+        <div class="kc-client">Client 164</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="25d4ade8-ea00-41d7-9627-e840dc20ecb5" data-stage="New Project">
+        <div class="kc-code">CC047/XX/246</div>
+        <div class="kc-name">Bin blender</div>
+        <div class="kc-client">Client 164</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="8598b589-4376-450f-80bc-118eb7703a2e" data-stage="New Project">
+        <div class="kc-code">CC048/XX/247</div>
+        <div class="kc-name">tools</div>
+        <div class="kc-client">Client 164</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="b40e55bc-c7a7-4de5-9685-92edbdce392c" data-stage="New Project">
+        <div class="kc-code">CC008/XX/207</div>
+        <div class="kc-name">pilot line</div>
+        <div class="kc-client">Client 176</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="7dfeea68-cdcb-4ffa-8e06-8cef284aeda7" data-stage="New Project">
+        <div class="kc-code">CC009/XX/208</div>
+        <div class="kc-name">prduction line</div>
+        <div class="kc-client">Client 176</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="e965be28-befa-44f2-8349-98139dc44063" data-stage="New Project">
+        <div class="kc-code">CC010/XX/209</div>
+        <div class="kc-name">Semi solid 500 line</div>
+        <div class="kc-client">Client 176</div>
+        <div class="kc-meta"><span>$66,500</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="99af6835-2fdd-4aeb-8eda-9f2f08aee4b3" data-stage="New Project">
+        <div class="kc-code">CC121/XX/320</div>
+        <div class="kc-name">valves</div>
+        <div class="kc-client">Client 115</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="70f4a49c-1513-4647-bae9-cc2d8e6c6782" data-stage="New Project">
+        <div class="kc-code">CC176/XX/375</div>
+        <div class="kc-name">sachet</div>
+        <div class="kc-client">Client 206</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="78f38ae8-ae4c-451e-8616-24949db92e7d" data-stage="New Project">
+        <div class="kc-code">CC177/XX/376</div>
+        <div class="kc-name">tools</div>
+        <div class="kc-client">Client 206</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="a52111b5-b65a-4da5-922c-e7318a71253c" data-stage="New Project">
+        <div class="kc-code">CC086/XX/285</div>
+        <div class="kc-name">water system</div>
+        <div class="kc-client">Client 216</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="6b404c67-b61e-470d-8cef-de6f6a5ece1c" data-stage="New Project">
+        <div class="kc-code">CC011/XX/210</div>
+        <div class="kc-name">Semi-Solid 1000 line</div>
+        <div class="kc-client">Client 176</div>
+        <div class="kc-meta"><span>$87,200</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="58340e12-59de-4e1f-a834-a99b37fbcbd5" data-stage="New Project">
+        <div class="kc-code">CC186/XX/385</div>
+        <div class="kc-name">Dry heat sterlizer</div>
+        <div class="kc-client">Client 064</div>
+        <div class="kc-meta"><span>$73,000</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="5d82de9f-5193-48d2-aefd-bbf55da5be12" data-stage="New Project">
+        <div class="kc-code">CC036/XX/235</div>
+        <div class="kc-name">Pro-Sifter</div>
+        <div class="kc-client">Client 240</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="e17293b6-82a5-4866-baa9-5f007bccf464" data-stage="New Project">
+        <div class="kc-code">CC050/XX/249</div>
+        <div class="kc-name">Punch Storage Cabinet</div>
+        <div class="kc-client">Client 279</div>
+        <div class="kc-meta"><span>$11,700</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="b4f3588b-ea11-4ac5-9e69-d66a1b5fc3ee" data-stage="New Project">
+        <div class="kc-code">CC118/XX/317</div>
+        <div class="kc-name">movable lifter</div>
+        <div class="kc-client">Client 028</div>
+        <div class="kc-meta"><span>€42,502</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="ff099ce7-92e2-4a00-906f-d69f0f37fa6b" data-stage="New Project">
+        <div class="kc-code">CC103/XX/302</div>
+        <div class="kc-name">Viscous &amp; light liquid filling line, plastic bottles (500-20,000 cP)</div>
+        <div class="kc-client">Client 234</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="d2686ed5-c844-4301-9e5f-b68b0f5a6e3c" data-stage="New Project">
+        <div class="kc-code">CC178/XX/377</div>
+        <div class="kc-name">Sachet machine</div>
+        <div class="kc-client">Client 180</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="27574178-ef80-47e3-b8dd-ea8f8aa5c4cc" data-stage="New Project">
+        <div class="kc-code">CC179/XX/378</div>
+        <div class="kc-name">Blister Packing Machine</div>
+        <div class="kc-client">Client 180</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="fd22631f-35f1-40bd-9dde-9576f0e6508a" data-stage="New Project">
+        <div class="kc-code">CC180/XX/379</div>
+        <div class="kc-name">Semi-Solid 1000 line</div>
+        <div class="kc-client">Client 180</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="59da31bd-370c-4531-89d3-49d5bd8a7033" data-stage="New Project">
+        <div class="kc-code">CC181/XX/380</div>
+        <div class="kc-name">Capsoul filling</div>
+        <div class="kc-client">Client 180</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="45ef5693-b873-4d81-a66b-2257498c3646" data-stage="New Project">
+        <div class="kc-code">CC182/XX/381</div>
+        <div class="kc-name">soft gelatin line</div>
+        <div class="kc-client">Client 180</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="6fa4c1b5-35df-4dfd-a9ad-f13861b7cda9" data-stage="New Project">
+        <div class="kc-code">CC202/XX/401</div>
+        <div class="kc-name">Tablet Press</div>
+        <div class="kc-client">Client 077</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="3e612995-b5b2-4955-a4e8-ac3175c892c2" data-stage="New Project">
+        <div class="kc-code">CC104/XX/303</div>
+        <div class="kc-name">Viscous &amp; light liquid filling line, plastic bottles (500-10,000 cP)</div>
+        <div class="kc-client">Client 234</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="b75b654a-83b9-4621-9bef-398002f66fe5" data-stage="New Project">
+        <div class="kc-code">CC105/XX/304</div>
+        <div class="kc-name">Semi-solid &amp; viscous liquid filling line, plastic bottles (up to 300,000 cP)</div>
+        <div class="kc-client">Client 234</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="20423807-3ca1-439c-8a43-1fc5512de2f3" data-stage="New Project">
+        <div class="kc-code">CC106/XX/305</div>
+        <div class="kc-name">Perfume light liquid filling line, glass/plastic bottles</div>
+        <div class="kc-client">Client 234</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="89a61ccd-7a3b-4f82-9809-a18420f403ab" data-stage="New Project">
+        <div class="kc-code">CC107/XX/306</div>
+        <div class="kc-name">Semi-solid &amp; viscous liquid filling line, plastic tubes</div>
+        <div class="kc-client">Client 234</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="4f4a1ae3-c289-4c2d-8add-7830b2dfdc32" data-stage="New Project">
+        <div class="kc-code">CC108/XX/307</div>
+        <div class="kc-name">Vertical sachet filling machine (viscous liquids to semi-solids)</div>
+        <div class="kc-client">Client 234</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="c610274a-64e8-47ce-9d10-773df47d6ade" data-stage="New Project">
+        <div class="kc-code">CC109/XX/308</div>
+        <div class="kc-name">Semi-solid &amp; viscous liquid preparation tank 1000 L</div>
+        <div class="kc-client">Client 234</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="7e06ba3d-ebda-42b1-b400-682fb11a4134" data-stage="New Project">
+        <div class="kc-code">CC110/XX/309</div>
+        <div class="kc-name">Semi-solid &amp; viscous liquid preparation tank 1000 L &amp; 500 L</div>
+        <div class="kc-client">Client 234</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="7b1055d2-6be9-41d6-81cc-18885493a162" data-stage="New Project">
+        <div class="kc-code">CC111/XX/310</div>
+        <div class="kc-name">Preparation tank 300 L (perfumes)</div>
+        <div class="kc-client">Client 234</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="60897633-c5e8-4bf1-8a4d-0517b9c17aff" data-stage="New Project">
+        <div class="kc-code">CC112/XX/311</div>
+        <div class="kc-name">Labelling machine (round/flat bottles)</div>
+        <div class="kc-client">Client 234</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="406213c0-fca8-4839-9318-70ca17299161" data-stage="New Project">
+        <div class="kc-code">CC211/XX/410</div>
+        <div class="kc-name">pilot granulation line</div>
+        <div class="kc-client">Client 268</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="c1552637-ada7-46c5-83e5-ac9db6dee727" data-stage="New Project">
+        <div class="kc-code">CC014/XX/213</div>
+        <div class="kc-name">Counting line</div>
+        <div class="kc-client">Client 182</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="9b646d25-69a4-4172-99e8-0dbacd750963" data-stage="New Project">
+        <div class="kc-code">CC192/XX/391</div>
+        <div class="kc-name">Labeling machine</div>
+        <div class="kc-client">Client 094</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="42767e6d-06be-46e1-b1e2-b4ee76eac887" data-stage="New Project">
+        <div class="kc-code">CC150/XX/349</div>
+        <div class="kc-name">R&amp;D Machines</div>
+        <div class="kc-client">Client 147</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="c667f039-821e-4c02-9429-86ab705e7c14" data-stage="New Project">
+        <div class="kc-code">CC079/XX/278</div>
+        <div class="kc-name">Counting line</div>
+        <div class="kc-client">Client 089</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="e6816bef-7b8a-4417-a7bb-cd58670e4e18" data-stage="New Project">
+        <div class="kc-code">CC080/XX/279</div>
+        <div class="kc-name">Bin Blender</div>
+        <div class="kc-client">Client 089</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div>
+    </div><div class="kcol" data-stage="Initial Discussion">
+      <div class="kcol-head"><span>Initial Discussion</span><span>78</span></div>
+      <div class="kcard" draggable="true" data-id="3d85e813-4d3e-4e24-b6a6-ca8390f90313" data-stage="Initial Discussion">
+        <div class="kc-code">CC123/XX/322</div>
+        <div class="kc-name">R&amp;D Hormone line</div>
+        <div class="kc-client">Client 002</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="888dc3d5-e202-4235-a3a9-88de5a0c2f46" data-stage="Initial Discussion">
+        <div class="kc-code">CC081/XX/280</div>
+        <div class="kc-name">punches and dies</div>
+        <div class="kc-client">Client 008</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="400c8013-1de5-46d2-862e-13ab10a1ff0e" data-stage="Initial Discussion">
+        <div class="kc-code">CC154/XX/353</div>
+        <div class="kc-name">Mill + blender + seiving</div>
+        <div class="kc-client">Client 010</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="54e12331-ef10-4863-b32f-bf5aac914c4e" data-stage="Initial Discussion">
+        <div class="kc-code">CC155/XX/354</div>
+        <div class="kc-name">sachet filling + bags filling</div>
+        <div class="kc-client">Client 010</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="d8dee5b0-9016-4231-9d26-3efbb3f2f603" data-stage="Initial Discussion">
+        <div class="kc-code">CC003/XX/202</div>
+        <div class="kc-name">Tablet press machine</div>
+        <div class="kc-client">Client 012</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="4f890ba7-6891-4b4a-91dc-9f5bce0c49d7" data-stage="Initial Discussion">
+        <div class="kc-code">CC004/XX/203</div>
+        <div class="kc-name">Inspection Kit</div>
+        <div class="kc-client">Client 012</div>
+        <div class="kc-meta"><span>$3,200</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="e38bfb23-8bf3-4c9d-98d1-30637936d90b" data-stage="Initial Discussion">
+        <div class="kc-code">CC005/XX/204</div>
+        <div class="kc-name">Ultrasonic Pass</div>
+        <div class="kc-client">Client 012</div>
+        <div class="kc-meta"><span>$15,000</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="7b2069b2-6dee-4081-8aa8-54c60658990d" data-stage="Initial Discussion">
+        <div class="kc-code">CC193/XX/392</div>
+        <div class="kc-name">granulation line</div>
+        <div class="kc-client">Client 007</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="b48b2e6a-dcb4-4d8c-8d65-2f124efd6d20" data-stage="Initial Discussion">
+        <div class="kc-code">CC194/XX/393</div>
+        <div class="kc-name">liquid line</div>
+        <div class="kc-client">Client 007</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="20b53387-2082-4371-ac18-1215f7b2312c" data-stage="Initial Discussion">
+        <div class="kc-code">CC195/XX/394</div>
+        <div class="kc-name">Sachet filling line</div>
+        <div class="kc-client">Client 007</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="d35eeb48-8ed8-44b1-bcef-08a76e3e54d0" data-stage="Initial Discussion">
+        <div class="kc-code">CC207/XX/406</div>
+        <div class="kc-name">tube filling machine</div>
+        <div class="kc-client">Client 052</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="b593f97f-6ce6-4b24-bef4-157496c3ffb2" data-stage="Initial Discussion">
+        <div class="kc-code">CC187/XX/386</div>
+        <div class="kc-name">Explosion Proof tank</div>
+        <div class="kc-client">Client 054</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="158e0c5a-7f21-48b0-af0e-870fc91e9a70" data-stage="Initial Discussion">
+        <div class="kc-code">CC188/XX/387</div>
+        <div class="kc-name">pilot line</div>
+        <div class="kc-client">Client 054</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="d17d6df6-2385-4b00-a1d0-9d1529b14f34" data-stage="Initial Discussion">
+        <div class="kc-code">CC097/XX/296</div>
+        <div class="kc-name">granulation line</div>
+        <div class="kc-client">Client 265</div>
+        <div class="kc-meta"><span>$936,250</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="36197061-50f3-4cf9-a05b-fde609cc9e4e" data-stage="Initial Discussion">
+        <div class="kc-code">CC056/XX/255</div>
+        <div class="kc-name">Pilot line</div>
+        <div class="kc-client">Client 265</div>
+        <div class="kc-meta"><span>$361,690</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="878ed46d-5351-443c-9bae-c6e2a6fc7a0e" data-stage="Initial Discussion">
+        <div class="kc-code">CC161/XX/360</div>
+        <div class="kc-name">Polishing, inspection</div>
+        <div class="kc-client">Client 065</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="546650ac-ddc0-481f-a315-2316ca3b121c" data-stage="Initial Discussion">
+        <div class="kc-code">CC162/XX/361</div>
+        <div class="kc-name">R&amp;D Coating machine</div>
+        <div class="kc-client">Client 065</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="46fff86e-3839-45d6-8858-6e65594bf0dc" data-stage="Initial Discussion">
+        <div class="kc-code">CC164/XX/363</div>
+        <div class="kc-name">Punches and dies</div>
+        <div class="kc-client">Client 065</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="c88c6ff2-16da-4ef6-acce-e2d45edb53fa" data-stage="Initial Discussion">
+        <div class="kc-code">CC200/XX/399</div>
+        <div class="kc-name">Cone mill</div>
+        <div class="kc-client">Client 071</div>
+        <div class="kc-meta"><span>€27,510</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="476d8b02-4633-444f-8009-61fe4073e4db" data-stage="Initial Discussion">
+        <div class="kc-code">CC189/XX/388</div>
+        <div class="kc-name">Sachet Filling Machine</div>
+        <div class="kc-client">Client 094</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="83955d74-e704-4220-bd43-ea16896a535e" data-stage="Initial Discussion">
+        <div class="kc-code">CC174/XX/373</div>
+        <div class="kc-name">—</div>
+        <div class="kc-client">Client 270</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="c760568d-5a10-4f9d-be51-4cb2fe69f40c" data-stage="Initial Discussion">
+        <div class="kc-code">CC028/XX/227</div>
+        <div class="kc-name">Camera Vision</div>
+        <div class="kc-client">Client 134</div>
+        <div class="kc-meta"><span>E£950,000</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="96dc122f-8be9-45c9-9996-65c53f3ad2d5" data-stage="Initial Discussion">
+        <div class="kc-code">CC006/XX/205</div>
+        <div class="kc-name">cartoning machine</div>
+        <div class="kc-client">Client 152</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="7d64aa13-3bae-47ce-8edf-e4e70df6f247" data-stage="Initial Discussion">
+        <div class="kc-code">CC067/XX/266</div>
+        <div class="kc-name">coating</div>
+        <div class="kc-client">Client 163</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="45656acf-ca62-461e-866b-198a093c4a3e" data-stage="Initial Discussion">
+        <div class="kc-code">CC026/XX/225</div>
+        <div class="kc-name">HSM + FBD + Mill 600L</div>
+        <div class="kc-client">Client 207</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="6c2e0f9f-f01b-4478-b45c-ec4dcb1beacb" data-stage="Initial Discussion">
+        <div class="kc-code">CC215/XX/414</div>
+        <div class="kc-name">Water treatment system</div>
+        <div class="kc-client">Client 214</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="d187ff9b-dfad-4364-ae18-ea9243209e57" data-stage="Initial Discussion">
+        <div class="kc-code">CC213/XX/412</div>
+        <div class="kc-name">Roll compactor</div>
+        <div class="kc-client">Client 224</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="d6ea546b-7eeb-4e46-b672-da97e3333e3f" data-stage="Initial Discussion">
+        <div class="kc-code">CC058/XX/257</div>
+        <div class="kc-name">powder filling line</div>
+        <div class="kc-client">Client 231</div>
+        <div class="kc-meta"><span>€492,000</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="afde8dcb-32fb-4ded-8313-4c37990817d6" data-stage="Initial Discussion">
+        <div class="kc-code">CC059/XX/258</div>
+        <div class="kc-name">Coating machine</div>
+        <div class="kc-client">Client 231</div>
+        <div class="kc-meta"><span>€447,300</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="cfff0c69-c3bc-4121-858f-90dea4673b79" data-stage="Initial Discussion">
+        <div class="kc-code">CC060/XX/259</div>
+        <div class="kc-name">water station</div>
+        <div class="kc-client">Client 231</div>
+        <div class="kc-meta"><span>$72,800</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="3acb2f2a-7e5e-46df-870f-de206a114ee3" data-stage="Initial Discussion">
+        <div class="kc-code">CC061/XX/260</div>
+        <div class="kc-name">Powder processing</div>
+        <div class="kc-client">Client 231</div>
+        <div class="kc-meta"><span>€909,610</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="daa3283d-b309-4d65-8df8-94eb9fb7cb05" data-stage="Initial Discussion">
+        <div class="kc-code">CC074/XX/273</div>
+        <div class="kc-name">Punches &amp; dies</div>
+        <div class="kc-client">Client 237</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="65ccc23b-3f00-48e1-9789-dd51851093f8" data-stage="Initial Discussion">
+        <div class="kc-code">CC075/XX/274</div>
+        <div class="kc-name">Punches &amp; dies</div>
+        <div class="kc-client">Client 237</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="38efaead-2b94-4319-8f39-5334df93e1ca" data-stage="Initial Discussion">
+        <div class="kc-code">CC077/XX/276</div>
+        <div class="kc-name">Punches &amp; dies</div>
+        <div class="kc-client">Client 237</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="5fe61e55-2441-4062-8e7c-01c6da1e7f25" data-stage="Initial Discussion">
+        <div class="kc-code">CC216/XX/415</div>
+        <div class="kc-name">De-Blister Machine</div>
+        <div class="kc-client">Client 261</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="b0abdc53-b8b0-4923-beb2-1d2f59343ed8" data-stage="Initial Discussion">
+        <div class="kc-code">CC078/XX/277</div>
+        <div class="kc-name">Rapidus 50mg tools</div>
+        <div class="kc-client">Client 237</div>
+        <div class="kc-meta"><span>$3,630</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="9b5fa123-8d71-42a0-ba11-3fc273206209" data-stage="Initial Discussion">
+        <div class="kc-code">CC151/XX/350</div>
+        <div class="kc-name">Cone mill</div>
+        <div class="kc-client">Client 137</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="df8ad148-1690-493e-9f07-287d45da205d" data-stage="Initial Discussion">
+        <div class="kc-code">CC152/XX/351</div>
+        <div class="kc-name">Punches &amp; dies</div>
+        <div class="kc-client">Client 137</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="32927e05-82fe-40fd-8ae2-270971d02cc2" data-stage="Initial Discussion">
+        <div class="kc-code">CC153/XX/352</div>
+        <div class="kc-name">Polishing Kit</div>
+        <div class="kc-client">Client 137</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="7717db89-5a1e-4e5f-81b7-f8eaf007ada1" data-stage="Initial Discussion">
+        <div class="kc-code">CC124/XX/323</div>
+        <div class="kc-name">Bin blender + Isoletor</div>
+        <div class="kc-client">Client 002</div>
+        <div class="kc-meta"><span>$1,200,000</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="be7ee9b0-3394-434d-98cc-f55e1395d3c9" data-stage="Initial Discussion">
+        <div class="kc-code">CC034/XX/233</div>
+        <div class="kc-name">Isolator  Sampling Isolator</div>
+        <div class="kc-client">Client 240</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="0a956cfd-c49a-41db-b063-cee5230a55dc" data-stage="Initial Discussion">
+        <div class="kc-code">CC001/XX/200</div>
+        <div class="kc-name">soft gelatin line</div>
+        <div class="kc-client">Client 194</div>
+        <div class="kc-meta"><span>$440,589</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="de14e24f-a201-4f86-b282-daed4b0218ae" data-stage="Initial Discussion">
+        <div class="kc-code">CC002/XX/201</div>
+        <div class="kc-name">Drying Tumbler</div>
+        <div class="kc-client">Client 194</div>
+        <div class="kc-meta"><span>$64,940</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="83bf39fb-0685-4f4d-9e67-150a7ed8e6ee" data-stage="Initial Discussion">
+        <div class="kc-code">CC113/XX/312</div>
+        <div class="kc-name">Pilot Line 10 Kg</div>
+        <div class="kc-client">Client 028</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="c2122940-8a54-4df0-a97e-adb0251309da" data-stage="Initial Discussion">
+        <div class="kc-code">CC114/XX/313</div>
+        <div class="kc-name">Blister Machine</div>
+        <div class="kc-client">Client 028</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="a8a16292-778c-4482-9892-79bd9b12639b" data-stage="Initial Discussion">
+        <div class="kc-code">CC115/XX/314</div>
+        <div class="kc-name">Fitz Mill</div>
+        <div class="kc-client">Client 028</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="2275e3a8-981f-4c36-9a28-52c14fc95eed" data-stage="Initial Discussion">
+        <div class="kc-code">CC116/XX/315</div>
+        <div class="kc-name">Drum Lifter for coating</div>
+        <div class="kc-client">Client 028</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="bb06856a-839e-40ad-9e1c-cada6fe8bef1" data-stage="Initial Discussion">
+        <div class="kc-code">CC030/XX/229</div>
+        <div class="kc-name">cartoning machine</div>
+        <div class="kc-client">Client 274</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="deb7c4ad-6c59-468f-86a9-5c40db7f5ecf" data-stage="Initial Discussion">
+        <div class="kc-code">CC199/XX/398</div>
+        <div class="kc-name">Suchet</div>
+        <div class="kc-client">Client 070</div>
+        <div class="kc-meta"><span>€119,594</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="7f1da85f-f2bd-48b3-895d-03dc70c9e791" data-stage="Initial Discussion">
+        <div class="kc-code">CC117/XX/316</div>
+        <div class="kc-name">4 * Metal Detector</div>
+        <div class="kc-client">Client 028</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="fa44ab89-7692-4903-83bc-1132c4a9f7cb" data-stage="Initial Discussion">
+        <div class="kc-code">CC146/XX/345</div>
+        <div class="kc-name">Coating</div>
+        <div class="kc-client">Client 033</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="58954d9a-c179-47bb-8efe-234c9918f44e" data-stage="Initial Discussion">
+        <div class="kc-code">CC147/XX/346</div>
+        <div class="kc-name">Tablet Press</div>
+        <div class="kc-client">Client 033</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="6b103db5-16b0-46a4-8921-1b10c71f47d2" data-stage="Initial Discussion">
+        <div class="kc-code">CC148/XX/347</div>
+        <div class="kc-name">Blister Machine</div>
+        <div class="kc-client">Client 033</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="a69d53a2-124a-447d-ab78-c2b27dfb4424" data-stage="Initial Discussion">
+        <div class="kc-code">CC149/XX/348</div>
+        <div class="kc-name">Punches &amp; dies</div>
+        <div class="kc-client">Client 033</div>
+        <div class="kc-meta"><span>$1,975</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="d824c296-248a-49d9-8209-e9ffebd79aec" data-stage="Initial Discussion">
+        <div class="kc-code">CC017/XX/216</div>
+        <div class="kc-name">volpack spare parts</div>
+        <div class="kc-client">Client 201</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="5cebddd0-8940-4841-a677-959f24dfd3d8" data-stage="Initial Discussion">
+        <div class="kc-code">CC037/XX/236</div>
+        <div class="kc-name">Multi-tip punches</div>
+        <div class="kc-client">Client 275</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="83e1fe06-6b37-4251-9d30-249923e70e62" data-stage="Initial Discussion">
+        <div class="kc-code">CC038/XX/237</div>
+        <div class="kc-name">Preparation Tanks</div>
+        <div class="kc-client">Client 275</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="888f17db-affc-4f31-b47b-4bc036541c32" data-stage="Initial Discussion">
+        <div class="kc-code">CC039/XX/238</div>
+        <div class="kc-name">cartoning machine</div>
+        <div class="kc-client">Client 275</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="64fd3ca7-0438-40d3-bcac-c97d24bd625c" data-stage="Initial Discussion">
+        <div class="kc-code">CC035/XX/234</div>
+        <div class="kc-name">HSM</div>
+        <div class="kc-client">Client 240</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="c399aa71-0376-4b39-bc7c-2269acd9c4d8" data-stage="Initial Discussion">
+        <div class="kc-code">CC125/XX/324</div>
+        <div class="kc-name">Suchet</div>
+        <div class="kc-client">Client 212</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="710946ef-3fbc-4539-933f-732f71f62634" data-stage="Initial Discussion">
+        <div class="kc-code">CC032/XX/231</div>
+        <div class="kc-name">Suchet</div>
+        <div class="kc-client">Client 218</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="1bc1908a-ef11-4086-a00d-e8fdeb6f38be" data-stage="Initial Discussion">
+        <div class="kc-code">CC033/XX/232</div>
+        <div class="kc-name">Punches &amp; dies</div>
+        <div class="kc-client">Client 218</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="041ac7c2-258c-40ec-b7be-cfc8330e2e00" data-stage="Initial Discussion">
+        <div class="kc-code">CC053/XX/252</div>
+        <div class="kc-name">Dust Collector with Arm</div>
+        <div class="kc-client">Client 279</div>
+        <div class="kc-meta"><span>€15,078</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="24c4f45c-4dc0-46d9-9e53-6c0fe41173e2" data-stage="Initial Discussion">
+        <div class="kc-code">CC120/XX/319</div>
+        <div class="kc-name">fbd R&amp;D</div>
+        <div class="kc-client">Client 027</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="9411fbce-6f76-403d-bf0c-fb5b415e2ded" data-stage="Initial Discussion">
+        <div class="kc-code">CC090/XX/289</div>
+        <div class="kc-name">Spare Parts</div>
+        <div class="kc-client">Client 213</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="c72e7301-31ce-4eb1-a7ab-659bc6533323" data-stage="Initial Discussion">
+        <div class="kc-code">CC126/XX/325</div>
+        <div class="kc-name">Packaging machine</div>
+        <div class="kc-client">Client 212</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="b81bce58-c83e-4d23-9746-e299d94323a7" data-stage="Initial Discussion">
+        <div class="kc-code">CC142/XX/341</div>
+        <div class="kc-name">compression machine</div>
+        <div class="kc-client">Client 161</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="c059bd79-dbd0-4868-9e57-2a1fdfb1d783" data-stage="Initial Discussion">
+        <div class="kc-code">CC023/XX/222</div>
+        <div class="kc-name">Purified Water</div>
+        <div class="kc-client">P&amp;C labs.</div>
+        <div class="kc-meta"><span>$226,600</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="681204c9-832f-4592-96ba-d0995a483759" data-stage="Initial Discussion">
+        <div class="kc-code">CC043/XX/242</div>
+        <div class="kc-name">مضخة تغذيه</div>
+        <div class="kc-client">Client 167</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="3109ddd2-20fb-4220-b76c-9236886792a4" data-stage="Initial Discussion">
+        <div class="kc-code">CC044/XX/243</div>
+        <div class="kc-name">عجان</div>
+        <div class="kc-client">Client 167</div>
+        <div class="kc-meta"><span>E£2,340,000</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="fba83616-3973-4899-be17-94deca03e71c" data-stage="Initial Discussion">
+        <div class="kc-code">CC045/XX/244</div>
+        <div class="kc-name">اصلاح ماكينة</div>
+        <div class="kc-client">Client 167</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="6daa4285-29dc-4211-b811-0c71a4f3c7bd" data-stage="Initial Discussion">
+        <div class="kc-code">CC057/XX/256</div>
+        <div class="kc-name">Punches &amp; dies</div>
+        <div class="kc-client">Client 169</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="7e9d864e-c8c5-4b55-a939-50652b609b6d" data-stage="Initial Discussion">
+        <div class="kc-code">CC139/XX/338</div>
+        <div class="kc-name">Roller Compactore</div>
+        <div class="kc-client">Client 161</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="334da0b2-e077-4cd0-9c18-b999e9afbbf7" data-stage="Initial Discussion">
+        <div class="kc-code">CC143/XX/342</div>
+        <div class="kc-name">capsule filling machine</div>
+        <div class="kc-client">Client 161</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="58f6ce94-e6c9-440e-a59c-cf2abcc07339" data-stage="Initial Discussion">
+        <div class="kc-code">CC214/XX/413</div>
+        <div class="kc-name">خط  300kg</div>
+        <div class="kc-client">Client 180</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="0f7737dc-f726-41b9-b508-b37da1071f7c" data-stage="Initial Discussion">
+        <div class="kc-code">CC029/XX/228</div>
+        <div class="kc-name">Gelatin Melter</div>
+        <div class="kc-client">Client 274</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="0131b86d-69bc-4d55-8cbd-37c6c8efc876" data-stage="Initial Discussion">
+        <div class="kc-code">CC203/XX/402</div>
+        <div class="kc-name">Drum Lifter 1000 Kg.</div>
+        <div class="kc-client">Client 092</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="88f29485-d1ec-4c3e-8763-51e4a79fc5ab" data-stage="Initial Discussion">
+        <div class="kc-code">CC031/XX/230</div>
+        <div class="kc-name">inspection</div>
+        <div class="kc-client">Client 218</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div>
+    </div><div class="kcol" data-stage="Technical Evaluation">
+      <div class="kcol-head"><span>Technical Evaluation</span><span>0</span></div>
+      
+    </div><div class="kcol" data-stage="Offer Requested">
+      <div class="kcol-head"><span>Offer Requested</span><span>0</span></div>
+      
+    </div><div class="kcol" data-stage="Offer Sent">
+      <div class="kcol-head"><span>Offer Sent</span><span>0</span></div>
+      
+    </div><div class="kcol" data-stage="Negotiation">
+      <div class="kcol-head"><span>Negotiation</span><span>0</span></div>
+      
+    </div><div class="kcol" data-stage="Order Won">
+      <div class="kcol-head"><span>Order Won</span><span>0</span></div>
+      
+    </div><div class="kcol" data-stage="Under Execution">
+      <div class="kcol-head"><span>Under Execution</span><span>0</span></div>
+      
+    </div><div class="kcol" data-stage="Delivered">
+      <div class="kcol-head"><span>Delivered</span><span>0</span></div>
+      
+    </div><div class="kcol" data-stage="On Hold">
+      <div class="kcol-head"><span>On Hold</span><span>30</span></div>
+      <div class="kcard" draggable="true" data-id="ea7947e0-cad4-4378-8f28-01f4f6edebcf" data-stage="On Hold">
+        <div class="kc-code">CC119/XX/318</div>
+        <div class="kc-name">High Shear Mixer</div>
+        <div class="kc-client">Client 003</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="4e0b3396-8a5a-4e10-b11b-63cfb8985601" data-stage="On Hold">
+        <div class="kc-code">CC082/XX/281</div>
+        <div class="kc-name">granulation  line</div>
+        <div class="kc-client">Client 008</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="b9c214c1-b7d2-4566-a93e-b7d39ea00fed" data-stage="On Hold">
+        <div class="kc-code">CC127/XX/326</div>
+        <div class="kc-name">granulation line</div>
+        <div class="kc-client">Client 073</div>
+        <div class="kc-meta"><span>$427,350</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="b706d748-9322-4a55-a5ac-43e6446b93ef" data-stage="On Hold">
+        <div class="kc-code">CC128/XX/327</div>
+        <div class="kc-name">inspection &amp; polishing machine</div>
+        <div class="kc-client">Client 073</div>
+        <div class="kc-meta"><span>$7,100</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="dee54250-058f-4a32-89f0-d25639f7b363" data-stage="On Hold">
+        <div class="kc-code">CC204/XX/403</div>
+        <div class="kc-name">Sachet filling machine</div>
+        <div class="kc-client">Client 082</div>
+        <div class="kc-meta"><span>€233,704</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="26bb5842-c4e0-4789-844f-3bd1dee1918d" data-stage="On Hold">
+        <div class="kc-code">CC012/XX/211</div>
+        <div class="kc-name">Inspection Kit</div>
+        <div class="kc-client">Client 181</div>
+        <div class="kc-meta"><span>$3,650</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="b4b92b79-d2a9-40c5-8ad1-4662131d2aeb" data-stage="On Hold">
+        <div class="kc-code">CC212/XX/411</div>
+        <div class="kc-name">pilot granulation line</div>
+        <div class="kc-client">Client 106</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="33711f2b-f330-43fb-b112-5ad4a5c40c84" data-stage="On Hold">
+        <div class="kc-code">CC132/XX/331</div>
+        <div class="kc-name">vertical tablet de duster</div>
+        <div class="kc-client">Client 136</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="ed3e81ad-db5a-47ee-93c9-351df27e3f7a" data-stage="On Hold">
+        <div class="kc-code">CC133/XX/332</div>
+        <div class="kc-name">fluid bed dryer</div>
+        <div class="kc-client">Client 136</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="c4d66eb0-e98c-4971-8332-17e91886e6cd" data-stage="On Hold">
+        <div class="kc-code">CC134/XX/333</div>
+        <div class="kc-name">spare parts volpak - misspack</div>
+        <div class="kc-client">Client 136</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="9c477625-7d1d-4da5-8b94-7fd6c776de6c" data-stage="On Hold">
+        <div class="kc-code">CC064/XX/263</div>
+        <div class="kc-name">sachet machine</div>
+        <div class="kc-client">Client 163</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="152a2436-5e29-4c68-9bb9-2301abf77833" data-stage="On Hold">
+        <div class="kc-code">CC065/XX/264</div>
+        <div class="kc-name">Couting line</div>
+        <div class="kc-client">Client 163</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="43059bb9-d548-4be2-86a4-0234a9ca6cdb" data-stage="On Hold">
+        <div class="kc-code">CC066/XX/265</div>
+        <div class="kc-name">خط الباودر بروسسنج</div>
+        <div class="kc-client">Client 163</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="a7c567aa-ec81-4372-91fb-b483420fe868" data-stage="On Hold">
+        <div class="kc-code">CC019/XX/218</div>
+        <div class="kc-name">Sachet machine</div>
+        <div class="kc-client">Client 184</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="98c974b7-9ab8-477f-a881-40c4e8651985" data-stage="On Hold">
+        <div class="kc-code">CC021/XX/220</div>
+        <div class="kc-name">inspection Kit</div>
+        <div class="kc-client">P&amp;C labs.</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="681230fe-e1f0-4280-a942-2e37b1832028" data-stage="On Hold">
+        <div class="kc-code">CC016/XX/215</div>
+        <div class="kc-name">Punches &amp; dies</div>
+        <div class="kc-client">Client 201</div>
+        <div class="kc-meta"><span>$3,757</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="683b5437-8840-4f8b-a9f6-32b6bc8083fe" data-stage="On Hold">
+        <div class="kc-code">CC175/XX/374</div>
+        <div class="kc-name">Homogenizer</div>
+        <div class="kc-client">Client 191</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="997e28d0-4faf-4c52-9529-2ab57454c391" data-stage="On Hold">
+        <div class="kc-code">CC136/XX/335</div>
+        <div class="kc-name">Blister Packing Machine - Excel 44</div>
+        <div class="kc-client">Client 223</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="685bf43f-8ea4-4fc9-871b-09b4bd9cefd6" data-stage="On Hold">
+        <div class="kc-code">CC137/XX/336</div>
+        <div class="kc-name">Capsule Filling Machine - PCAP 400</div>
+        <div class="kc-client">Client 223</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="c7c30d98-eb37-4373-a386-07eb6a7a8149" data-stage="On Hold">
+        <div class="kc-code">CC138/XX/337</div>
+        <div class="kc-name">Liquid Filling Line - 4 Head</div>
+        <div class="kc-client">Client 223</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="09c776a7-8f6a-4999-843e-ad4f7106c54c" data-stage="On Hold">
+        <div class="kc-code">CC196/XX/395</div>
+        <div class="kc-name">Lab coating - Roller</div>
+        <div class="kc-client">Client 217</div>
+        <div class="kc-meta"><span>$118,000</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="bc416976-69f8-41bc-b190-4e3e9ec46563" data-stage="On Hold">
+        <div class="kc-code">CC042/XX/241</div>
+        <div class="kc-name">خط انتاج</div>
+        <div class="kc-client">Client 241</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="c4880583-511c-47e2-951d-46d98a653106" data-stage="On Hold">
+        <div class="kc-code">CC100/XX/299</div>
+        <div class="kc-name">pilot machines</div>
+        <div class="kc-client">Client 253</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="9b3cdc6e-e52a-48fa-92e5-a2883dd7a115" data-stage="On Hold">
+        <div class="kc-code">CC208/XX/407</div>
+        <div class="kc-name">Water station</div>
+        <div class="kc-client">Client 091</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="d8b33fb4-1172-424b-9b60-44af09566cde" data-stage="On Hold">
+        <div class="kc-code">CC209/XX/408</div>
+        <div class="kc-name">Syrup system</div>
+        <div class="kc-client">Client 091</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="06ef53b0-2196-438c-a0d7-8b14754980f4" data-stage="On Hold">
+        <div class="kc-code">CC197/XX/396</div>
+        <div class="kc-name">Roller Compactor – R&amp;D</div>
+        <div class="kc-client">Client 217</div>
+        <div class="kc-meta"><span>E£750,000</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="3a80a6f5-f8f2-4a4d-bf4f-d23e85d46249" data-stage="On Hold">
+        <div class="kc-code">CC198/XX/397</div>
+        <div class="kc-name">Coating machine - R&amp;D</div>
+        <div class="kc-client">Client 217</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="a9017944-e81b-4afb-b728-079a0de2bf05" data-stage="On Hold">
+        <div class="kc-code">CC088/XX/287</div>
+        <div class="kc-name">pure steam generator</div>
+        <div class="kc-client">Client 005</div>
+        <div class="kc-meta"><span>$30,000</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="422b98ae-bf79-42b6-b0ed-f0c5cb27a5b4" data-stage="On Hold">
+        <div class="kc-code">CC145/XX/344</div>
+        <div class="kc-name">Sachet filling machine</div>
+        <div class="kc-client">Client 161</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div><div class="kcard" draggable="true" data-id="3b029b44-d8cc-4994-8d34-12ad2650d637" data-stage="On Hold">
+        <div class="kc-code">CC210/XX/409</div>
+        <div class="kc-name">Polishing Machine</div>
+        <div class="kc-client">Client 180</div>
+        <div class="kc-meta"><span>—</span><span></span></div>
+      </div>
+    </div></div>
+        
+      </section></main>
+    </div>
+    <div class="scrim" id="scrim"></div>
+  </div>
+  <div class="notif-panel" id="notifPanel" hidden="">
+    <header><h3>Notifications</h3><button class="btn sm ghost" id="markAllRead">Mark all read</button></header>
+    <div class="notif-list" id="notifList"><p class="muted small pad">No notifications</p></div>
+  </div></div>
+<noscript><p style="padding:24px;font-family:sans-serif">This application needs JavaScript enabled.</p></noscript>
+
+
+
+
+
+</body>
+</html>

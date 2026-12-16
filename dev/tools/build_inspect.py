@@ -56,8 +56,8 @@ ROUTES = [
     ("audit", "Audit Log", "Append-only change history", "#/admin/audit"),
     ("data", "Import / Export", "CSV import with preview, CSV/Excel export", "#/admin/data"),
     ("backup", "Backup & Recovery", "JSON backup export and restore notes", "#/admin/backup"),
-    ("dashboard-ar", "Dashboard (Arabic)", "Dashboard with the full RTL Arabic interface", "#/dashboard&lang=ar"),
-    ("projects-ar", "Projects (Arabic)", "Project list in Arabic RTL", "#/projects&lang=ar"),
+    ("dashboard-ar", "Dashboard (Arabic)", "Dashboard with the full RTL Arabic interface", "&lang=ar#/dashboard"),
+    ("projects-ar", "Projects (Arabic)", "Project list in Arabic RTL", "&lang=ar#/projects"),
 ]
 
 # ----------------------------------------------------------------- masking
@@ -230,6 +230,15 @@ def main():
         print(f"  {slug:20s} {size:7d} bytes html / {png_size:7d} bytes png")
         results.append((slug, title, desc, size, png_size))
 
+    # index is always built from every screen present on disk, so chunked runs still produce a full index
+    present = []
+    for slug, title, desc, _hash in ROUTES:
+        hp = os.path.join(OUT, slug + ".html")
+        pp = os.path.join(OUT, "shots", slug + ".png")
+        if os.path.exists(hp) and os.path.exists(pp):
+            present.append((slug, title, desc, os.path.getsize(hp), os.path.getsize(pp)))
+    if present:
+        results = present
     # index
     cards = "\n".join(
         f'<section class="mod"><header><h2>{title}</h2><p>{desc}</p></header>'
