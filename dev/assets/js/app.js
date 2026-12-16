@@ -1,16 +1,16 @@
 // app.js — application shell: session, navigation, router, global search, notifications.
-import { auth, db, config, remember } from './api.js?v=5';
-import { t, setLang, lang, dir, LANGS } from './i18n.js?v=5';
-import * as ui from './ui.js?v=5';
-import { state, loadSession, loadRefs, canWrite, isSuperAdmin, me, setting } from './store.js?v=5';
-import * as authScreen from './screens/auth.js?v=5';
-import * as dashboard from './screens/dashboard.js?v=5';
-import * as crm from './screens/crm.js?v=5';
-import * as projects from './screens/projects.js?v=5';
-import * as ops from './screens/ops.js?v=5';
-import * as commercial from './screens/commercial.js?v=5';
-import * as management from './screens/management.js?v=5';
-import * as admin from './screens/admin.js?v=5';
+import { auth, db, config, remember } from './api.js?v=6';
+import { t, setLang, lang, dir, LANGS } from './i18n.js?v=6';
+import * as ui from './ui.js?v=6';
+import { state, loadSession, loadRefs, canWrite, isSuperAdmin, me, setting } from './store.js?v=6';
+import * as authScreen from './screens/auth.js?v=6';
+import * as dashboard from './screens/dashboard.js?v=6';
+import * as crm from './screens/crm.js?v=6';
+import * as projects from './screens/projects.js?v=6';
+import * as ops from './screens/ops.js?v=6';
+import * as commercial from './screens/commercial.js?v=6';
+import * as management from './screens/management.js?v=6';
+import * as admin from './screens/admin.js?v=6';
 
 const NAV = [
   { group: 'nav_main', items: [

@@ -363,3 +363,6 @@ html[dir="rtl"] .switch input:checked + span::before{transform:translateX(-18px)
 .task-row{display:flex;align-items:center;gap:8px;width:100%}
 .task-row .done{text-decoration:line-through;color:var(--muted)}
 @media (max-width:900px){.cal-day{min-height:58px}.cal-ev{display:none}}
+
+/* honour the hidden attribute everywhere */
+[hidden]{display:none!important}
