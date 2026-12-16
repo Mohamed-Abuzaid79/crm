@@ -1,5 +1,5 @@
 MB Engineering · MEPiX — CRM inspection copy (sanitised)
-Snapshot as of 16 December 2026, 15:45 (Cairo). Static text, no JavaScript.
+Snapshot as of 16 December 2026, 15:46 (Cairo). Static text, no JavaScript.
 Counts: Clients 279 · Contacts 277 · Projects 216 · Suppliers 28 · Visits 0
 All names, phones, emails, codes and amounts are placeholders.
 
@@ -14,14 +14,14 @@ Not built yet: quotations and revisions, follow-up centre, attachments, reports 
 == Clients (8 rows shown) ==
 Code | Client | City | Country | Phone | Projects
 ------------------------------------------------------------------------------------------
-***S | Client 001 | Asuit | Egypt | — | 0
-***L | Client 002 | Alexandria | Egypt | +20 *** **422 | 2
-**B | Client 003 | Badr | Egypt | — | 0
-**C | Client 004 | Cairo | Egypt | — | 0
-***B | Client 005 | Obour | Egypt | +20 *** **596 | 2
-***C | Client 006 | 6th of October | Egypt | +20 *** **043 | 4
-**R | Client 007 | 10th of Ramadan | Egypt | — | 0
-***L | Client 008 | Alexandria | Egypt | — | 0
+***S | Client 001 | City 04 | Egypt | — | 0
+***L | Client 002 | City 03 | Egypt | +20 *** **422 | 2
+**B | Client 003 | City 05 | Egypt | — | 0
+**C | Client 004 | City 08 | Egypt | — | 0
+***B | Client 005 | City 16 | Egypt | +20 *** **596 | 2
+***C | Client 006 | City 02 | Egypt | +20 *** **043 | 4
+**R | Client 007 | City 01 | Egypt | — | 0
+***L | Client 008 | City 03 | Egypt | — | 0
 
 == Contacts (8 rows shown) ==
 Contact | Client | Job title | Phone | Email

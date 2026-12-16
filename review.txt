@@ -1,5 +1,5 @@
 MB Engineering · MEPiX — CRM review snapshot (sanitised)
-Snapshot as of 16 December 2026, 15:45 (Cairo).
+Snapshot as of 16 December 2026, 15:46 (Cairo).
 All names, phones, emails, codes and amounts are placeholders.
 
 Counts: Clients 279 · Contacts 277 · Projects 216 · Suppliers 28 · Visits 0
@@ -7,285 +7,285 @@ Counts: Clients 279 · Contacts 277 · Projects 216 · Suppliers 28 · Visits 0
 == Clients (279 rows shown) ==
 Code | Client | City | Country | Phone | Projects
 ------------------------------------------------------------------------------------------
-***S | Client 001 | Asuit | Egypt | — | 0
-***L | Client 002 | Alexandria | Egypt | +20 *** **422 | 2
-**B | Client 003 | Badr | Egypt | — | 0
-**C | Client 004 | Cairo | Egypt | — | 0
-***B | Client 005 | Obour | Egypt | +20 *** **596 | 2
-***C | Client 006 | 6th of October | Egypt | +20 *** **043 | 4
-**R | Client 007 | 10th of Ramadan | Egypt | — | 0
-***L | Client 008 | Alexandria | Egypt | — | 0
-**B | Client 009 | Badr | Egypt | +20 *** **255 | 1
-**C | Client 010 | Cairo | Egypt | — | 1
-***B | Client 011 | Obour | Egypt | +02 *** **085 | 1
-***C | Client 012 | 6th of October | Egypt | — | 1
-**R | Client 013 | 10th of Ramadan | Egypt | +02 *** **001 | 0
-***L | Client 014 | Alexandria | Egypt | +02 *** **893 | 4
-**B | Client 015 | Badr | Egypt | — | 0
-**C | Client 016 | Cairo | Egypt | — | 0
-***B | Client 017 | Obour | Egypt | +20 *** **235 | 1
-***C | Client 018 | 6th of October | Egypt | — | 0
-**R | Client 019 | 10th of Ramadan | Egypt | — | 5
-***L | Client 020 | Alexandria | Egypt | — | 0
-**B | Client 021 | Badr | Egypt | — | 0
-**C | Client 022 | Cairo | Egypt | +02 *** **219 | 1
-***B | Client 023 | Obour | Egypt | +00 *** **524 | 0
-***C | Client 024 | 6th of October | Egypt | +20 *** **074 | 3
-**R | Client 025 | 10th of Ramadan | Egypt | +20 *** **302 | 0
-***L | Client 026 | Alexandria | Egypt | +01 *** **240 | 2
-**B | Client 027 | Badr | Egypt | +20 *** **560 | 0
-**C | Client 028 | Cairo | Egypt | +20 *** **380 | 6
-***B | Client 029 | Obour | Egypt | — | 0
-***C | Client 030 | 6th of October | Egypt | +20 *** **394 | 3
-**R | Client 031 | 10th of Ramadan | Egypt | — | 0
-***L | Client 032 | Alexandria | Egypt | — | 3
-**B | Client 033 | Badr | Egypt | — | 0
-**C | Client 034 | Cairo | Egypt | — | 0
-***B | Client 035 | Obour | Egypt | — | 0
-***C | Client 036 | 6th of October | Egypt | — | 0
-**R | Client 037 | 10th of Ramadan | Egypt | — | 0
-***L | Client 038 | Alexandria | Egypt | — | 3
-**B | Client 039 | Badr | Egypt | — | 0
-**C | Client 040 | Cairo | Egypt | +20 *** **823 | 0
-***B | Client 041 | Obour | Egypt | — | 0
-***C | Client 042 | 6th of October | Egypt | +02 *** **741 | 0
-**R | Client 043 | 10th of Ramadan | Egypt | +05 *** **327 | 0
-***L | Client 044 | Alexandria | Egypt | — | 1
-**B | Client 045 | Badr | Egypt | +02 *** **097 | 0
-**C | Client 046 | Cairo | Egypt | +20 *** **523 | 1
-***B | Client 047 | Obour | Egypt | +02 *** **210 | 0
-***C | Client 048 | 6th of October | Egypt | — | 0
-**R | Client 049 | 10th of Ramadan | Egypt | — | 0
-***L | Client 050 | Alexandria | Egypt | +20 *** **247 | 0
-**B | Client 051 | Badr | Egypt | — | 0
-**C | Client 052 | Cairo | Egypt | — | 3
-***B | Client 053 | Obour | Egypt | +01 *** **096 | 3
-***C | Client 054 | 6th of October | Egypt | — | 0
-**R | Client 055 | 10th of Ramadan | Egypt | +20 *** **768 | 0
-***L | Client 056 | Alexandria | Egypt | — | 7
-**B | Client 057 | Badr | Egypt | +20 *** **013 | 0
-**C | Client 058 | Cairo | Egypt | +02 *** **760 | 1
-***B | Client 059 | Obour | Egypt | — | 0
-***C | Client 060 | 6th of October | Egypt | +02 *** **861 | 5
-**R | Client 061 | 10th of Ramadan | Egypt | +20 *** **283 | 0
-**L | Client 062 | Alexandria | Egypt | — | 1
-*B | Client 063 | Badr | Egypt | — | 0
-**I | Client 064 | Beni Sweif | Egypt | — | 0
-*C | Client 065 | Cairo | Egypt | +02 *** **060 | 0
-*E | Client 066 | Enshas | Egypt | +20 *** **337 | 4
-*F | Client 067 | Fayoum | Egypt | — | 0
-*G | Client 068 | Gamasa | Egypt | +01 *** **529 | 1
-*I | Client 069 | Ismailia | Egypt | — | 1
-***A | Client 070 | Saudi Arabia | Saudi Arabia | — | 10
-*M | Client 071 | Monofia | Egypt | +02 *** **014 | 0
-**A | Client 072 | Mansoura | Egypt | +01 *** **415 | 2
-**I | Client 073 | Minia | Egypt | — | 0
-**B | Client 074 | 10th of Ramadan | Egypt | +20 *** **900 | 5
-**C | Client 075 | 6th of October | Egypt | +20 *** **508 | 3
-*Q | Client 076 | Quantra shark | Egypt | — | 0
-*R | Client 077 | 10th of Ramadan | Egypt | +01 *** **005 | 0
-**C | Client 078 | port said | Egypt | — | 1
-*S | Client 079 | Sadat | Egypt | +20 *** **214 | 0
-**A | Client 080 | Salhia | Saudi Arabia | — | 0
-**u | Client 081 | Sueiz | Egypt | — | 0
-***L | Client 082 | Alexandria | Egypt | — | 0
-**C | Client 083 | Cairo | Egypt | +02 *** **143 | 0
-***B | Client 084 | Obour | Egypt | — | 0
-***C | Client 085 | 6th of October | Egypt | — | 0
-**R | Client 086 | 10th of Ramadan | Egypt | — | 0
-***L | Client 087 | Alexandria | Egypt | +20 *** **422 | 0
-**C | Client 088 | Cairo | Egypt | +04 *** **212 | 0
-***B | Client 089 | Obour | Egypt | — | 0
-***C | Client 090 | 6th of October | Egypt | — | 0
-**R | Client 091 | 10th of Ramadan | Egypt | — | 0
-***L | Client 092 | Alexandria | Egypt | — | 0
-**C | Client 093 | Cairo | Egypt | — | 0
-***B | Client 094 | Obour | Egypt | +01 *** **335 | 0
-***C | Client 095 | 6th of October | Egypt | — | 1
-**R | Client 096 | 10th of Ramadan | Egypt | +20 *** **196 | 0
-***L | Client 097 | Alexandria | Egypt | — | 0
-**C | Client 098 | Cairo | Egypt | — | 0
-***B | Client 099 | Obour | Egypt | — | 0
-***C | Client 100 | 6th of October | Egypt | — | 0
-**R | Client 101 | 10th of Ramadan | Egypt | — | 2
-***L | Client 102 | Alexandria | Egypt | — | 0
-**C | Client 103 | Cairo | Egypt | +16 *** **605 | 6
-***B | Client 104 | Obour | Egypt | +20 *** **470 | 0
-***C | Client 105 | 6th of October | Egypt | — | 0
-**R | Client 106 | 10th of Ramadan | Egypt | — | 0
-****L | Client 107 | Alexandria | Egypt | +20 *** **386 | 0
-**C | Client 108 | Cairo | Egypt | +02 *** **111 | 0
-***B | Client 109 | Obour | Egypt | +20 *** **454 | 0
-***C | Client 110 | 6th of October | Egypt | — | 0
-**R | Client 111 | 10th of Ramadan | Egypt | — | 2
-**C | Client 112 | Cairo | Egypt | +01 *** **530 | 2
-***C | Client 113 | 6th of October | Egypt | — | 0
-**R | Client 114 | 10th of Ramadan | Egypt | +01 *** **512 | 7
-**C | Client 115 | Cairo | Egypt | +20 *** **389 | 0
-***C | Client 116 | 6th of October | Egypt | — | 0
-**R | Client 117 | 10th of Ramadan | Egypt | — | 1
-**C | Client 118 | Cairo | Egypt | — | 0
-***C | Client 119 | 6th of October | Egypt | — | 0
-**R | Client 120 | 10th of Ramadan | Egypt | — | 2
-**C | Client 121 | Cairo | Egypt | +01 *** **176 | 0
-***C | Client 122 | 6th of October | Egypt | +02 *** **316 | 0
-**R | Client 123 |  |  | — | 10
-**L | Client 124 | Alexandria | Egypt | +20 *** **675 | 6
-**S | Client 125 | Asuit | Egypt | — | 0
-*B | Client 126 | Badr | Egypt | — | 0
-**I | Client 127 | Beni sweif | Egypt | — | 1
-*C | Client 128 | Cairo | Egypt | +20 *** **614 | 1
-*G | Client 129 | Gamasa | Egypt | — | 0
-*I | Client 130 | Ismailia | Egypt | +01 *** **667 | 0
-***A | Client 131 | Saudi Arabia | Saudi Arabia | — | 0
-*M | Client 132 | Monofia | Egypt | — | 0
-**B | Client 133 | Obour | Egypt | +20 *** **100 | 1
-**C | Client 134 | 6th of October | Egypt | +20 *** **992 | 1
-*R | Client 135 | 10th of Ramadan | Egypt | — | 0
-*S | Client 136 | Sadat | Egypt | — | 0
-**A | Client 137 | Salhia | Egypt | +20 *** **152 | 0
-**U | Client 138 | Sueiz | Egypt | +20 *** **556 | 0
-**C | Client 139 | Cairo | Egypt | — | 0
-***C | Client 140 | 6th of October | Egypt | — | 0
-**C | Client 141 | Cairo | Egypt | — | 0
-***C | Client 142 | 6th of October | Egypt | — | 0
-**C | Client 143 | Cairo | Egypt | +20 *** **627 | 0
-***C | Client 144 | 6th of October | Egypt | +20 *** **607 | 3
-**C | Client 145 | Cairo | Egypt | — | 0
-***C | Client 146 | 6th of October | Egypt | — | 0
-**C | Client 147 | Cairo | Egypt | +20 *** **660 | 2
-***C | Client 148 | 6th of October | Egypt | — | 3
-***C | Client 149 | 6th of October | Egypt | — | 0
-**C | Client 150 | Cairo | Egypt | +20 *** **904 | 0
-***C | Client 151 | 6th of October | Egypt | +20 *** **633 | 0
-**C | Client 152 | Cairo | Egypt | — | 1
-***C | Client 153 | 6th of October | Egypt | — | 0
-***C | Client 154 | 6th of October | Egypt | — | 3
-**C | Client 155 | Cairo | Egypt | — | 0
-***C | Client 156 | 6th of October | Egypt | — | 1
-**L | Client 157 | Alexandria | Egypt | — | 4
-**S | Client 158 |  |  | — | 0
-*B | Client 159 | Badr | Egypt | +20 *** **285 | 0
-**I | Client 160 | Beni sweif | Egypt | +20 *** **007 | 3
-*C | Client 161 | Cairo | Egypt | +01 *** **710 | 2
-*I | Client 162 | Ismailia | Egypt | — | 0
-***A | Client 163 | Saudi Arabia | Saudi Arabia | — | 5
-**B | Client 164 | Obour | Egypt | +20 *** **646 | 0
-**C | Client 165 | 6th of October | Egypt | +20 *** **205 | 0
-*R | Client 166 | 10th of Ramadan | Egypt | +01 *** **962 | 4
-*S | Client 167 | Sadat | Egypt | +02 *** **155 | 7
-**A | Client 168 | Salhia | Egypt | +20 *** **498 | 1
-**C | Client 169 | Cairo | Egypt | — | 1
-***C | Client 170 | 6th of October | Egypt | — | 1
-**C | Client 171 | Cairo | Egypt | +20 *** **187 | 1
-***C | Client 172 | 6th of October | Egypt | +20 *** **558 | 2
-**C | Client 173 | Cairo | Egypt | — | 0
-***C | Client 174 | 6th of October | Egypt | — | 7
-**C | Client 175 | Cairo | Egypt | — | 1
-**C | Client 176 | Cairo | Egypt | +07 *** **948 | 1
-**C | Client 177 | Cairo | Egypt | +02 *** **495 | 1
-**C | Client 178 | Cairo |  | — | 1
-**C | Client 179 | Cairo |  | — | 0
-**L | Client 180 | Alexandria | Egypt | +02 *** **773 | 2
-*B | Client 181 | Badr | Egypt | +01 *** **860 | 0
-**I | Client 182 | Beni sweif | Egypt | — | 0
-*C | Client 183 | Cairo | Egypt | +20 *** **204 | 0
-*I | Client 184 | Ismailia | Egypt | +02 *** **069 | 0
-***A | Client 185 | Saudi Arabia | Saudi Arabia | +96 *** **673 | 4
-**B | Client 186 | Obour | Egypt | +02 *** **338 | 0
-**C | Client 187 | 6th of October | Egypt | — | 3
-*R | Client 188 | 10th of Ramadan | Egypt | — | 0
-*S | Client 189 | Sadat | Egypt | — | 0
-**A | Client 190 |  | Saudi Arabia | — | 0
-**L | Client 191 | Alexandria | Egypt | — | 0
-*B | Client 192 | Badr | Egypt | — | 0
-*C | Client 193 | Cairo | Egypt | — | 0
-*M | Client 194 | Monofia | Egypt | — | 0
-**B | Client 195 | Obour | Egypt | — | 1
-**C | Client 196 | 6th of October | Egypt | — | 3
-*R | Client 197 | 10th of Ramadan | Egypt | — | 2
-*S | Client 198 | sadat | Egypt | — | 1
-**L | Client 199 | Alexandria | Egypt | — | 0
-*B | Client 200 | Badr | Egypt | +20 *** **021 | 0
-*C | Client 201 | Cairo | Egypt | +20 *** **768 | 0
-**B | Client 202 | Obour | Egypt | +20 *** **271 | 1
-**C | Client 203 | 6th of October | Egypt | +02 *** **555 | 0
-*R | Client 204 | 10th of Ramadan | Egypt | +20 *** **201 | 0
-*S | Client 205 | sadat | Egypt | — | 0
-**L | Client 206 | Alexandria | Egypt | +01 *** **661 | 1
-*B | Client 207 | Badr | Egypt | +02 *** **430 | 0
-*C | Client 208 | Cairo | Egypt | — | 0
-**B | Client 209 | Obour | Egypt | — | 1
-**C | Client 210 | 6th of October | Egypt | — | 0
-*R | Client 211 | 10th of Ramadan | Egypt | — | 0
-*s | Client 212 | Sadat | Egypt | — | 1
-**L | Client 213 | Alexandria | Egypt | — | 0
-*B | Client 214 | Badr | Egypt | — | 0
-*C | Client 215 | Cairo | Egypt | — | 0
-**B | Client 216 | Obour | Egypt | — | 1
-**C | Client 217 | 6th of October | Egypt | — | 0
-*R | Client 218 | 10th of Ramadan | Egypt | — | 0
-**L | Client 219 | Alexandria | Egypt | — | 0
-*B | Client 220 | Badr | Egypt | — | 0
-*C | Client 221 | Cairo | Egypt | — | 0
-**B | Client 222 | Obour | Egypt | — | 0
-*R | Client 223 | 10th of Ramadan | Egypt | +01 *** **083 | 0
-***D | Client 224 | Cairo | Egypt | — | 2
-***q | Client 225 |  | Iraq | — | 1
-— | Client 226 |  |  | — | 0
-— | Client 227 |  |  | +05 *** **500 | 0
-— | Client 228 |  |  | — | 0
-— | Client 229 |  |  | +20 *** **265 | 0
-— | Client 230 |  |  | — | 0
-— | Client 231 |  |  | — | 0
-— | Client 232 |  |  | — | 0
-— | Client 233 |  |  | +02 *** **463 | 0
-— | Client 234 |  | Egypt | — | 1
-— | Client 235 |  | Egypt | — | 1
-— | Client 236 |  |  | — | 0
-— | Client 237 |  |  | — | 0
-— | Client 238 |  |  | — | 0
-— | Client 239 |  |  | — | 0
-— | Client 240 |  |  | +06 *** **057 | 0
-— | Client 241 |  |  | — | 0
-— | Client 242 |  |  | — | 0
-— | Client 243 |  |  | — | 0
-— | Client 244 |  |  | — | 0
-— | Client 245 |  |  | +20 *** **902 | 0
-— | Client 246 |  |  | — | 0
-— | Client 247 |  |  | +01 *** **238 | 0
-— | Client 248 |  |  | — | 0
-— | Client 249 |  |  | — | 0
-— | Client 250 |  |  | — | 0
-— | Client 251 |  |  | +20 *** **552 | 0
-— | Client 252 |  |  | — | 0
-— | Client 253 |  |  | +20 *** **512 | 0
-— | Client 254 |  |  | — | 0
-— | Client 255 |  |  | — | 0
-— | Client 256 |  |  | — | 0
-— | Client 257 |  |  | — | 0
-— | Client 258 |  | Egypt | +01 *** **598 | 0
-— | Client 259 |  |  | — | 0
-— | Client 260 |  |  | — | 0
-— | Client 261 |  |  | — | 0
-— | Client 262 |  | Egypt | — | 0
-— | Client 263 |  |  | — | 0
-— | Client 264 |  |  | — | 0
-— | Client 265 |  |  | — | 0
-— | Client 266 |  |  | — | 0
-— | Client 267 |  |  | — | 0
-— | Client 268 |  |  | — | 0
-— | Client 269 |  |  | — | 0
-— | Client 270 |  |  | — | 0
-— | Client 271 |  |  | — | 0
-— | Client 272 |  |  | — | 0
-— | Client 273 |  |  | — | 0
-— | Client 274 |  |  | — | 0
-— | Client 275 |  | Egypt | +20 *** **076 | 0
-— | Client 276 |  |  | — | 0
-— | Client 277 |  |  | +02 *** **372 | 0
-— | Client 278 |  |  | — | 0
-— | Client 279 |  |  | — | 0
+***S | Client 001 | City 04 | Egypt | — | 0
+***L | Client 002 | City 03 | Egypt | +20 *** **422 | 2
+**B | Client 003 | City 05 | Egypt | — | 0
+**C | Client 004 | City 08 | Egypt | — | 0
+***B | Client 005 | City 16 | Egypt | +20 *** **596 | 2
+***C | Client 006 | City 02 | Egypt | +20 *** **043 | 4
+**R | Client 007 | City 01 | Egypt | — | 0
+***L | Client 008 | City 03 | Egypt | — | 0
+**B | Client 009 | City 05 | Egypt | +20 *** **255 | 1
+**C | Client 010 | City 08 | Egypt | — | 1
+***B | Client 011 | City 16 | Egypt | +02 *** **085 | 1
+***C | Client 012 | City 02 | Egypt | — | 1
+**R | Client 013 | City 01 | Egypt | +02 *** **001 | 0
+***L | Client 014 | City 03 | Egypt | +02 *** **893 | 4
+**B | Client 015 | City 05 | Egypt | — | 0
+**C | Client 016 | City 08 | Egypt | — | 0
+***B | Client 017 | City 16 | Egypt | +20 *** **235 | 1
+***C | Client 018 | City 02 | Egypt | — | 0
+**R | Client 019 | City 01 | Egypt | — | 5
+***L | Client 020 | City 03 | Egypt | — | 0
+**B | Client 021 | City 05 | Egypt | — | 0
+**C | Client 022 | City 08 | Egypt | +02 *** **219 | 1
+***B | Client 023 | City 16 | Egypt | +00 *** **524 | 0
+***C | Client 024 | City 02 | Egypt | +20 *** **074 | 3
+**R | Client 025 | City 01 | Egypt | +20 *** **302 | 0
+***L | Client 026 | City 03 | Egypt | +01 *** **240 | 2
+**B | Client 027 | City 05 | Egypt | +20 *** **560 | 0
+**C | Client 028 | City 08 | Egypt | +20 *** **380 | 6
+***B | Client 029 | City 16 | Egypt | — | 0
+***C | Client 030 | City 02 | Egypt | +20 *** **394 | 3
+**R | Client 031 | City 01 | Egypt | — | 0
+***L | Client 032 | City 03 | Egypt | — | 3
+**B | Client 033 | City 05 | Egypt | — | 0
+**C | Client 034 | City 08 | Egypt | — | 0
+***B | Client 035 | City 16 | Egypt | — | 0
+***C | Client 036 | City 02 | Egypt | — | 0
+**R | Client 037 | City 01 | Egypt | — | 0
+***L | Client 038 | City 03 | Egypt | — | 3
+**B | Client 039 | City 05 | Egypt | — | 0
+**C | Client 040 | City 08 | Egypt | +20 *** **823 | 0
+***B | Client 041 | City 16 | Egypt | — | 0
+***C | Client 042 | City 02 | Egypt | +02 *** **741 | 0
+**R | Client 043 | City 01 | Egypt | +05 *** **327 | 0
+***L | Client 044 | City 03 | Egypt | — | 1
+**B | Client 045 | City 05 | Egypt | +02 *** **097 | 0
+**C | Client 046 | City 08 | Egypt | +20 *** **523 | 1
+***B | Client 047 | City 16 | Egypt | +02 *** **210 | 0
+***C | Client 048 | City 02 | Egypt | — | 0
+**R | Client 049 | City 01 | Egypt | — | 0
+***L | Client 050 | City 03 | Egypt | +20 *** **247 | 0
+**B | Client 051 | City 05 | Egypt | — | 0
+**C | Client 052 | City 08 | Egypt | — | 3
+***B | Client 053 | City 16 | Egypt | +01 *** **096 | 3
+***C | Client 054 | City 02 | Egypt | — | 0
+**R | Client 055 | City 01 | Egypt | +20 *** **768 | 0
+***L | Client 056 | City 03 | Egypt | — | 7
+**B | Client 057 | City 05 | Egypt | +20 *** **013 | 0
+**C | Client 058 | City 08 | Egypt | +02 *** **760 | 1
+***B | Client 059 | City 16 | Egypt | — | 0
+***C | Client 060 | City 02 | Egypt | +02 *** **861 | 5
+**R | Client 061 | City 01 | Egypt | +20 *** **283 | 0
+**L | Client 062 | City 03 | Egypt | — | 1
+*B | Client 063 | City 05 | Egypt | — | 0
+**I | Client 064 | City 06 | Egypt | — | 0
+*C | Client 065 | City 08 | Egypt | +02 *** **060 | 0
+*E | Client 066 | City 09 | Egypt | +20 *** **337 | 4
+*F | Client 067 | City 10 | Egypt | — | 0
+*G | Client 068 | City 11 | Egypt | +01 *** **529 | 1
+*I | Client 069 | City 12 | Egypt | — | 1
+***A | Client 070 | City 20 | Saudi Arabia | — | 10
+*M | Client 071 | City 15 | Egypt | +02 *** **014 | 0
+**A | Client 072 | City 13 | Egypt | +01 *** **415 | 2
+**I | Client 073 | City 14 | Egypt | — | 0
+**B | Client 074 | City 01 | Egypt | +20 *** **900 | 5
+**C | Client 075 | City 02 | Egypt | +20 *** **508 | 3
+*Q | Client 076 | City 17 | Egypt | — | 0
+*R | Client 077 | City 01 | Egypt | +01 *** **005 | 0
+**C | Client 078 | City 22 | Egypt | — | 1
+*S | Client 079 | City 18 | Egypt | +20 *** **214 | 0
+**A | Client 080 | City 19 | Saudi Arabia | — | 0
+**u | Client 081 | City 21 | Egypt | — | 0
+***L | Client 082 | City 03 | Egypt | — | 0
+**C | Client 083 | City 08 | Egypt | +02 *** **143 | 0
+***B | Client 084 | City 16 | Egypt | — | 0
+***C | Client 085 | City 02 | Egypt | — | 0
+**R | Client 086 | City 01 | Egypt | — | 0
+***L | Client 087 | City 03 | Egypt | +20 *** **422 | 0
+**C | Client 088 | City 08 | Egypt | +04 *** **212 | 0
+***B | Client 089 | City 16 | Egypt | — | 0
+***C | Client 090 | City 02 | Egypt | — | 0
+**R | Client 091 | City 01 | Egypt | — | 0
+***L | Client 092 | City 03 | Egypt | — | 0
+**C | Client 093 | City 08 | Egypt | — | 0
+***B | Client 094 | City 16 | Egypt | +01 *** **335 | 0
+***C | Client 095 | City 02 | Egypt | — | 1
+**R | Client 096 | City 01 | Egypt | +20 *** **196 | 0
+***L | Client 097 | City 03 | Egypt | — | 0
+**C | Client 098 | City 08 | Egypt | — | 0
+***B | Client 099 | City 16 | Egypt | — | 0
+***C | Client 100 | City 02 | Egypt | — | 0
+**R | Client 101 | City 01 | Egypt | — | 2
+***L | Client 102 | City 03 | Egypt | — | 0
+**C | Client 103 | City 08 | Egypt | +16 *** **605 | 6
+***B | Client 104 | City 16 | Egypt | +20 *** **470 | 0
+***C | Client 105 | City 02 | Egypt | — | 0
+**R | Client 106 | City 01 | Egypt | — | 0
+****L | Client 107 | City 03 | Egypt | +20 *** **386 | 0
+**C | Client 108 | City 08 | Egypt | +02 *** **111 | 0
+***B | Client 109 | City 16 | Egypt | +20 *** **454 | 0
+***C | Client 110 | City 02 | Egypt | — | 0
+**R | Client 111 | City 01 | Egypt | — | 2
+**C | Client 112 | City 08 | Egypt | +01 *** **530 | 2
+***C | Client 113 | City 02 | Egypt | — | 0
+**R | Client 114 | City 01 | Egypt | +01 *** **512 | 7
+**C | Client 115 | City 08 | Egypt | +20 *** **389 | 0
+***C | Client 116 | City 02 | Egypt | — | 0
+**R | Client 117 | City 01 | Egypt | — | 1
+**C | Client 118 | City 08 | Egypt | — | 0
+***C | Client 119 | City 02 | Egypt | — | 0
+**R | Client 120 | City 01 | Egypt | — | 2
+**C | Client 121 | City 08 | Egypt | +01 *** **176 | 0
+***C | Client 122 | City 02 | Egypt | +02 *** **316 | 0
+**R | Client 123 | — |  | — | 10
+**L | Client 124 | City 03 | Egypt | +20 *** **675 | 6
+**S | Client 125 | City 04 | Egypt | — | 0
+*B | Client 126 | City 05 | Egypt | — | 0
+**I | Client 127 | City 07 | Egypt | — | 1
+*C | Client 128 | City 08 | Egypt | +20 *** **614 | 1
+*G | Client 129 | City 11 | Egypt | — | 0
+*I | Client 130 | City 12 | Egypt | +01 *** **667 | 0
+***A | Client 131 | City 20 | Saudi Arabia | — | 0
+*M | Client 132 | City 15 | Egypt | — | 0
+**B | Client 133 | City 16 | Egypt | +20 *** **100 | 1
+**C | Client 134 | City 02 | Egypt | +20 *** **992 | 1
+*R | Client 135 | City 01 | Egypt | — | 0
+*S | Client 136 | City 18 | Egypt | — | 0
+**A | Client 137 | City 19 | Egypt | +20 *** **152 | 0
+**U | Client 138 | City 21 | Egypt | +20 *** **556 | 0
+**C | Client 139 | City 08 | Egypt | — | 0
+***C | Client 140 | City 02 | Egypt | — | 0
+**C | Client 141 | City 08 | Egypt | — | 0
+***C | Client 142 | City 02 | Egypt | — | 0
+**C | Client 143 | City 08 | Egypt | +20 *** **627 | 0
+***C | Client 144 | City 02 | Egypt | +20 *** **607 | 3
+**C | Client 145 | City 08 | Egypt | — | 0
+***C | Client 146 | City 02 | Egypt | — | 0
+**C | Client 147 | City 08 | Egypt | +20 *** **660 | 2
+***C | Client 148 | City 02 | Egypt | — | 3
+***C | Client 149 | City 02 | Egypt | — | 0
+**C | Client 150 | City 08 | Egypt | +20 *** **904 | 0
+***C | Client 151 | City 02 | Egypt | +20 *** **633 | 0
+**C | Client 152 | City 08 | Egypt | — | 1
+***C | Client 153 | City 02 | Egypt | — | 0
+***C | Client 154 | City 02 | Egypt | — | 3
+**C | Client 155 | City 08 | Egypt | — | 0
+***C | Client 156 | City 02 | Egypt | — | 1
+**L | Client 157 | City 03 | Egypt | — | 4
+**S | Client 158 | — |  | — | 0
+*B | Client 159 | City 05 | Egypt | +20 *** **285 | 0
+**I | Client 160 | City 07 | Egypt | +20 *** **007 | 3
+*C | Client 161 | City 08 | Egypt | +01 *** **710 | 2
+*I | Client 162 | City 12 | Egypt | — | 0
+***A | Client 163 | City 20 | Saudi Arabia | — | 5
+**B | Client 164 | City 16 | Egypt | +20 *** **646 | 0
+**C | Client 165 | City 02 | Egypt | +20 *** **205 | 0
+*R | Client 166 | City 01 | Egypt | +01 *** **962 | 4
+*S | Client 167 | City 18 | Egypt | +02 *** **155 | 7
+**A | Client 168 | City 19 | Egypt | +20 *** **498 | 1
+**C | Client 169 | City 08 | Egypt | — | 1
+***C | Client 170 | City 02 | Egypt | — | 1
+**C | Client 171 | City 08 | Egypt | +20 *** **187 | 1
+***C | Client 172 | City 02 | Egypt | +20 *** **558 | 2
+**C | Client 173 | City 08 | Egypt | — | 0
+***C | Client 174 | City 02 | Egypt | — | 7
+**C | Client 175 | City 08 | Egypt | — | 1
+**C | Client 176 | City 08 | Egypt | +07 *** **948 | 1
+**C | Client 177 | City 08 | Egypt | +02 *** **495 | 1
+**C | Client 178 | City 08 |  | — | 1
+**C | Client 179 | City 08 |  | — | 0
+**L | Client 180 | City 03 | Egypt | +02 *** **773 | 2
+*B | Client 181 | City 05 | Egypt | +01 *** **860 | 0
+**I | Client 182 | City 07 | Egypt | — | 0
+*C | Client 183 | City 08 | Egypt | +20 *** **204 | 0
+*I | Client 184 | City 12 | Egypt | +02 *** **069 | 0
+***A | Client 185 | City 20 | Saudi Arabia | +96 *** **673 | 4
+**B | Client 186 | City 16 | Egypt | +02 *** **338 | 0
+**C | Client 187 | City 02 | Egypt | — | 3
+*R | Client 188 | City 01 | Egypt | — | 0
+*S | Client 189 | City 18 | Egypt | — | 0
+**A | Client 190 | — | Saudi Arabia | — | 0
+**L | Client 191 | City 03 | Egypt | — | 0
+*B | Client 192 | City 05 | Egypt | — | 0
+*C | Client 193 | City 08 | Egypt | — | 0
+*M | Client 194 | City 15 | Egypt | — | 0
+**B | Client 195 | City 16 | Egypt | — | 1
+**C | Client 196 | City 02 | Egypt | — | 3
+*R | Client 197 | City 01 | Egypt | — | 2
+*S | Client 198 | City 23 | Egypt | — | 1
+**L | Client 199 | City 03 | Egypt | — | 0
+*B | Client 200 | City 05 | Egypt | +20 *** **021 | 0
+*C | Client 201 | City 08 | Egypt | +20 *** **768 | 0
+**B | Client 202 | City 16 | Egypt | +20 *** **271 | 1
+**C | Client 203 | City 02 | Egypt | +02 *** **555 | 0
+*R | Client 204 | City 01 | Egypt | +20 *** **201 | 0
+*S | Client 205 | City 23 | Egypt | — | 0
+**L | Client 206 | City 03 | Egypt | +01 *** **661 | 1
+*B | Client 207 | City 05 | Egypt | +02 *** **430 | 0
+*C | Client 208 | City 08 | Egypt | — | 0
+**B | Client 209 | City 16 | Egypt | — | 1
+**C | Client 210 | City 02 | Egypt | — | 0
+*R | Client 211 | City 01 | Egypt | — | 0
+*s | Client 212 | City 18 | Egypt | — | 1
+**L | Client 213 | City 03 | Egypt | — | 0
+*B | Client 214 | City 05 | Egypt | — | 0
+*C | Client 215 | City 08 | Egypt | — | 0
+**B | Client 216 | City 16 | Egypt | — | 1
+**C | Client 217 | City 02 | Egypt | — | 0
+*R | Client 218 | City 01 | Egypt | — | 0
+**L | Client 219 | City 03 | Egypt | — | 0
+*B | Client 220 | City 05 | Egypt | — | 0
+*C | Client 221 | City 08 | Egypt | — | 0
+**B | Client 222 | City 16 | Egypt | — | 0
+*R | Client 223 | City 01 | Egypt | +01 *** **083 | 0
+***D | Client 224 | City 08 | Egypt | — | 2
+***q | Client 225 | — | Iraq | — | 1
+— | Client 226 | — |  | — | 0
+— | Client 227 | — |  | +05 *** **500 | 0
+— | Client 228 | — |  | — | 0
+— | Client 229 | — |  | +20 *** **265 | 0
+— | Client 230 | — |  | — | 0
+— | Client 231 | — |  | — | 0
+— | Client 232 | — |  | — | 0
+— | Client 233 | — |  | +02 *** **463 | 0
+— | Client 234 | — | Egypt | — | 1
+— | Client 235 | — | Egypt | — | 1
+— | Client 236 | — |  | — | 0
+— | Client 237 | — |  | — | 0
+— | Client 238 | — |  | — | 0
+— | Client 239 | — |  | — | 0
+— | Client 240 | — |  | +06 *** **057 | 0
+— | Client 241 | — |  | — | 0
+— | Client 242 | — |  | — | 0
+— | Client 243 | — |  | — | 0
+— | Client 244 | — |  | — | 0
+— | Client 245 | — |  | +20 *** **902 | 0
+— | Client 246 | — |  | — | 0
+— | Client 247 | — |  | +01 *** **238 | 0
+— | Client 248 | — |  | — | 0
+— | Client 249 | — |  | — | 0
+— | Client 250 | — |  | — | 0
+— | Client 251 | — |  | +20 *** **552 | 0
+— | Client 252 | — |  | — | 0
+— | Client 253 | — |  | +20 *** **512 | 0
+— | Client 254 | — |  | — | 0
+— | Client 255 | — |  | — | 0
+— | Client 256 | — |  | — | 0
+— | Client 257 | — |  | — | 0
+— | Client 258 | — | Egypt | +01 *** **598 | 0
+— | Client 259 | — |  | — | 0
+— | Client 260 | — |  | — | 0
+— | Client 261 | — |  | — | 0
+— | Client 262 | — | Egypt | — | 0
+— | Client 263 | — |  | — | 0
+— | Client 264 | — |  | — | 0
+— | Client 265 | — |  | — | 0
+— | Client 266 | — |  | — | 0
+— | Client 267 | — |  | — | 0
+— | Client 268 | — |  | — | 0
+— | Client 269 | — |  | — | 0
+— | Client 270 | — |  | — | 0
+— | Client 271 | — |  | — | 0
+— | Client 272 | — |  | — | 0
+— | Client 273 | — |  | — | 0
+— | Client 274 | — |  | — | 0
+— | Client 275 | — | Egypt | +20 *** **076 | 0
+— | Client 276 | — |  | — | 0
+— | Client 277 | — |  | +02 *** **372 | 0
+— | Client 278 | — |  | — | 0
+— | Client 279 | — |  | — | 0
 
 == Contacts (277 rows shown) ==
 Contact | Client | Job title | Phone | Email
