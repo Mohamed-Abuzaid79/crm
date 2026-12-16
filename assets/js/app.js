@@ -41,7 +41,7 @@ function renderShell() {
               <span class="user-name">${esc(user.name)}</span>
               <span class="user-role">${esc(user.roleLabel || '')}</span>
             </div>
-            <span class="user-lock">Admin</span>
+            <button class="user-lock" type="button" id="signout-btn" title="Sign out">Sign out</button>
           </div>
         </div>
       </aside>
@@ -60,6 +60,10 @@ function renderShell() {
     </div>`;
 
   document.getElementById('about-btn').addEventListener('click', screens.openAbout);
+  document.getElementById('signout-btn')?.addEventListener('click', async () => {
+    await store.signOut();
+    renderLogin();
+  });
   renderNav();
   document.getElementById('nav').addEventListener('click', (e) => {
     const item = e.target.closest('[data-nav]');
@@ -93,7 +97,7 @@ function renderRoute() {
   document.title = `${meta.title} — MB Engineering CRM`;
   view.innerHTML = `
     <div class="demo-note">${ui.icon('info')}
-      <div><strong>Demo version.</strong> Every record here is sample data — no company data is on any server.</div>
+      <div><strong>Live data.</strong> Records are stored in the company database and are shared by every signed-in user.</div>
     </div>` + screens.render(key);
   renderNav();
 }
@@ -124,7 +128,6 @@ function bindView() {
       }
       case 'export': await exportData(); break;
       case 'import': document.getElementById('import-file')?.click(); break;
-      case 'reset': await resetData(); break;
       default: break;
     }
   });
@@ -163,21 +166,61 @@ async function exportData() {
   ui.toast('Backup exported');
 }
 
-async function resetData() {
-  const ok = await ui.confirmDialog({
-    title: 'Restore demo data',
-    message: 'Everything you added or edited will be removed and the original demo data restored. Continue?',
-    confirmLabel: 'Restore', danger: true,
+
+
+function renderLogin(message) {
+  appEl.className = 'boot';
+  appEl.innerHTML = `
+    <div class="boot-inner login-card">
+      <img class="boot-logo" src="assets/img/logo-white.svg" alt="MB Engineering — MEPIX">
+      <h1 style="font-size:18px;margin:14px 0 4px;color:#00142D">Sign in</h1>
+      <p class="boot-text" style="margin-bottom:14px">Use the account your administrator created for you.</p>
+      <form id="login-form" style="display:grid;gap:10px;text-align:right">
+        <label style="font-size:12.5px;color:#5A6674">Email
+          <input id="login-email" type="email" required autocomplete="username"
+                 style="width:100%;margin-top:4px;padding:10px 12px;border:1px solid #D5DCE4;border-radius:8px;font:inherit">
+        </label>
+        <label style="font-size:12.5px;color:#5A6674">Password
+          <input id="login-password" type="password" required autocomplete="current-password"
+                 style="width:100%;margin-top:4px;padding:10px 12px;border:1px solid #D5DCE4;border-radius:8px;font:inherit">
+        </label>
+        <p id="login-error" style="color:#B3261E;font-size:12.5px;min-height:18px;margin:0">${esc(message || '')}</p>
+        <button class="btn btn-primary" type="submit" style="justify-content:center">Sign in</button>
+      </form>
+    </div>`;
+
+  document.getElementById('login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    const err = document.getElementById('login-error');
+    err.textContent = '';
+    btn.disabled = true;
+    btn.textContent = 'Signing in…';
+    try {
+      await store.signIn(document.getElementById('login-email').value.trim(), document.getElementById('login-password').value);
+      renderShell();
+      renderRoute();
+    } catch (ex) {
+      err.textContent = ex.message || 'Sign-in failed';
+      btn.disabled = false;
+      btn.textContent = 'Sign in';
+    }
   });
-  if (!ok) return;
-  await store.resetDemo();
-  ui.toast('Demo data restored');
-  renderRoute();
+}
+
+function renderNotConfigured() {
+  appEl.className = 'boot';
+  appEl.innerHTML = `<div class="boot-inner">
+    <img class="boot-logo" src="assets/img/logo-white.svg" alt="MB Engineering — MEPIX">
+    <p class="boot-text">The database is not configured yet (assets/js/config.js).</p>
+  </div>`;
 }
 
 async function boot() {
   try {
     await store.init();
+    if (!store.configured) { renderNotConfigured(); return; }
+    if (!session.isAuthenticated) { renderLogin(); return; }
     renderShell();
     renderRoute();
     if (!location.hash) location.hash = '#/projects';
