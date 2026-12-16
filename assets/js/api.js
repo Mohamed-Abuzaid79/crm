@@ -43,28 +43,37 @@ export const config = {
 
 export const auth = {
   session: null,
+  sessionOnly: false,
 
   load() {
-    const box = remember.box();
-    const other = box === localStorage ? sessionStorage : localStorage;
+    const primary = remember.box();
+    const secondary = primary === localStorage ? sessionStorage : localStorage;
     let raw = null;
+    let fromSecondary = false;
     try {
-      raw = box.getItem(SESSION_KEY);
+      raw = primary.getItem(SESSION_KEY);
+      if (!raw) {
+        raw = secondary.getItem(SESSION_KEY);
+        fromSecondary = !!raw;
+      }
       this.session = raw ? JSON.parse(raw) : null;
     } catch (e) {
       this.session = null;
     }
-    // Drop a stale copy in the other storage so the remember choice wins.
-    safeSet(other, SESSION_KEY, null);
+    this.sessionOnly = fromSecondary;
     return this.session;
   },
 
   save(session) {
     this.session = session;
-    const box = remember.box();
-    const other = box === localStorage ? sessionStorage : localStorage;
-    safeSet(box, SESSION_KEY, session ? JSON.stringify(session) : null);
-    safeSet(other, SESSION_KEY, null);
+    if (!session) {
+      safeSet(localStorage, SESSION_KEY, null);
+      safeSet(sessionStorage, SESSION_KEY, null);
+      return;
+    }
+    const box = this.sessionOnly ? sessionStorage : remember.box();
+    safeSet(box, SESSION_KEY, JSON.stringify(session));
+    safeSet(box === localStorage ? sessionStorage : localStorage, SESSION_KEY, null);
   },
 
   isRemembered() { return remember.get(); },
@@ -133,7 +142,10 @@ async function request(path, options = {}, retry = true) {
   let body = null;
   try { body = text ? JSON.parse(text) : null; } catch (e) { body = text; }
   if (!res.ok) {
-    const message = body?.message || body?.hint || body?.details || `Request failed (${res.status})`;
+    let message = body?.message || body?.hint || body?.details || `Request failed (${res.status})`;
+    if (res.status === 403 || /row-level security|permission denied/i.test(message)) {
+      message = 'Read-only access: this account cannot change data.';
+    }
     const err = new Error(message);
     err.status = res.status;
     err.body = body;

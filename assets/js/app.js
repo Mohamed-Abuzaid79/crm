@@ -19,6 +19,16 @@ const COUNTS = { clients: 'clients', contacts: 'contacts', projects: 'projects',
 const appEl = document.getElementById('app');
 const esc = ui.esc;
 
+const ADMIN_HASH = '#/admin';
+
+function isAdminRoute() {
+  return (location.hash || '').replace(/\?.*$/, '') === ADMIN_HASH;
+}
+
+function isDemoSession() {
+  return !!(session.user && session.user.role === 'readonly');
+}
+
 function currentKey() {
   const raw = (location.hash || '').replace(/^#\/?/, '').split('?')[0];
   return NAV.some((n) => n.key === raw) ? raw : 'clients';
@@ -42,7 +52,9 @@ function renderShell() {
               <span class="user-name">${esc(user.name)}</span>
               <span class="user-role">${esc(user.roleLabel || '')}</span>
             </div>
-            <button class="user-lock" type="button" id="signout-btn" title="Sign out">Sign out</button>
+            ${isDemoSession()
+              ? '<button class="user-lock" type="button" id="admin-link" title="Administrator sign-in">Admin sign-in</button>'
+              : '<button class="user-lock" type="button" id="signout-btn" title="Sign out">Sign out</button>'}
           </div>
         </div>
       </aside>
@@ -61,8 +73,14 @@ function renderShell() {
     </div>`;
 
   document.getElementById('about-btn').addEventListener('click', screens.openAbout);
+  document.getElementById('admin-link')?.addEventListener('click', async () => {
+    await store.signOut();
+    location.hash = ADMIN_HASH;
+    renderLogin();
+  });
   document.getElementById('signout-btn')?.addEventListener('click', async () => {
     await store.signOut();
+    location.hash = ADMIN_HASH;
     renderLogin();
   });
   renderNav();
@@ -98,7 +116,9 @@ function renderRoute() {
   document.title = `${meta.title} — MB Engineering CRM`;
   view.innerHTML = `
     <div class="demo-note">${ui.icon('info')}
-      <div><strong>Live data.</strong> Records are stored in the company database and are shared by every signed-in user.</div>
+      <div>${session.user && session.user.role === 'readonly'
+        ? '<strong>Demo access — read-only.</strong> You are viewing the live company data. Every change is refused by the database.'
+        : '<strong>Live data.</strong> Records are stored in the company database and are shared by every signed-in user.'}</div>
     </div>` + screens.render(key);
   renderNav();
 }
@@ -174,8 +194,8 @@ function renderLogin(message) {
   appEl.innerHTML = `
     <div class="boot-inner login-card">
       <img class="boot-logo" src="assets/img/logo-white.svg" alt="MB Engineering — MEPIX">
-      <h1 style="font-size:18px;margin:14px 0 4px;color:#FFFFFF">Sign in</h1>
-      <p class="boot-text" style="margin-bottom:14px">Use the account your administrator created for you.</p>
+      <h1 style="font-size:18px;margin:14px 0 4px;color:#FFFFFF">Administrator sign-in</h1>
+      <p class="boot-text" style="margin-bottom:14px">Use your own account. The demo view is read-only.</p>
       <form id="login-form" style="display:grid;gap:10px;text-align:right">
         <label style="font-size:12.5px;color:#BCC0C7">Email
           <input id="login-email" type="email" required autocomplete="username"
@@ -199,6 +219,9 @@ function renderLogin(message) {
         <p id="login-error" style="color:#FFB4AB;font-size:12.5px;min-height:18px;margin:0">${esc(message || '')}</p>
         <button class="btn btn-primary" type="submit" style="justify-content:center">Sign in</button>
       </form>
+      <div style="margin-top:16px">
+        <button id="back-to-demo" type="button" style="background:none;border:0;padding:0;font:inherit;font-size:12px;color:#BCC0C7;cursor:pointer">← Back to the CRM (demo view)</button>
+      </div>
     </div>`;
 
   const pwInput = document.getElementById('login-password');
@@ -220,18 +243,25 @@ function renderLogin(message) {
   rememberBox.checked = auth.isRemembered();
   rememberBox.addEventListener('change', () => auth.setRemember(rememberBox.checked));
 
+  document.getElementById('back-to-demo').addEventListener('click', async () => {
+    await store.signOut();
+    location.hash = '#/projects';
+    await enterDemo();
+  });
+
   document.getElementById('login-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = e.target.querySelector('button[type=submit]');
     const err = document.getElementById('login-error');
     err.textContent = '';
+    auth.sessionOnly = false;
     auth.setRemember(rememberBox.checked);
     btn.disabled = true;
     btn.textContent = 'Signing in…';
     try {
       await store.signIn(document.getElementById('login-email').value.trim(), document.getElementById('login-password').value);
-      renderShell();
-      renderRoute();
+      if (location.hash === ADMIN_HASH) location.hash = '#/projects';
+      showApp();
     } catch (ex) {
       err.textContent = ex.message || 'Sign-in failed';
       btn.disabled = false;
@@ -248,20 +278,59 @@ function renderNotConfigured() {
   </div>`;
 }
 
+function showApp() {
+  renderShell();
+  renderRoute();
+  if (!location.hash || isAdminRoute()) location.hash = '#/projects';
+}
+
+async function enterDemo() {
+  const cfg = window.CRM_CONFIG || {};
+  appEl.className = 'boot';
+  appEl.innerHTML = `<div class="boot-inner">
+    <img class="boot-logo" src="assets/img/logo-white.svg" alt="MB Engineering — MEPIX">
+    <p class="boot-text">Opening the CRM…</p>
+  </div>`;
+  if (!cfg.demoEmail || !cfg.demoPassword) {
+    renderLogin('The demo account is not configured.');
+    return;
+  }
+  try {
+    auth.sessionOnly = true;
+    await store.signIn(cfg.demoEmail, cfg.demoPassword);
+    showApp();
+  } catch (ex) {
+    renderLogin('Demo access is unavailable right now. ' + (ex.message || ''));
+  }
+}
+
+function onRouteChange() {
+  if (isAdminRoute()) {
+    if (session.isAuthenticated && !isDemoSession()) { renderRoute(); return; }
+    renderLogin();
+    return;
+  }
+  if (session.isAuthenticated) renderRoute();
+}
+
 async function boot() {
   try {
     await store.init();
     if (!store.configured) { renderNotConfigured(); return; }
-    if (!session.isAuthenticated) { renderLogin(); return; }
-    renderShell();
-    renderRoute();
-    if (!location.hash) location.hash = '#/projects';
-    window.addEventListener('hashchange', renderRoute);
     document.addEventListener('crm:changed', () => {
       renderNav();
       if (currentKey() === 'reports') screens.setReportDate(document.getElementById('report-date')?.value || '');
     });
     store.onChange(() => renderNav());
+    window.addEventListener('hashchange', onRouteChange);
+
+    if (session.isAuthenticated && !(isDemoSession() && isAdminRoute())) {
+      showApp();
+      return;
+    }
+    if (isAdminRoute()) { renderLogin(); return; }
+    // The public root opens straight into the read-only demo session.
+    await enterDemo();
   } catch (err) {
     console.error(err);
     appEl.className = 'boot';
