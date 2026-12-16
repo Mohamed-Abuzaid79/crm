@@ -2,7 +2,7 @@
 // Phase 1: real Postgres (Supabase) behind the same API the screens already use.
 // Records stay in the app's camelCase shape; this file maps them to the database.
 
-import { db, auth, config } from './api.js';
+import { db, auth, config } from './api.js?v=7';
 
 export const session = {
   user: null,
