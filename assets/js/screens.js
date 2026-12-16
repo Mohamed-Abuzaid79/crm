@@ -1,8 +1,8 @@
 // screens.js — list / form / detail for clients, contacts, suppliers, projects and visits.
 
-import { store, sel, session, STAGE_NAMES, CURRENCIES, PRIORITIES, LOST_REASONS, NEXT_ACTIONS, RESPONSIBLE, projectIdIssues, followUpStatus, stageInfo } from './store.js';
-import * as ui from './ui.js';
-import { renderReports, dailyReportText, latestVisitDate } from './reports.js';
+import { store, sel, session, STAGE_NAMES, CURRENCIES, PRIORITIES, LOST_REASONS, NEXT_ACTIONS, RESPONSIBLE, projectIdIssues, followUpStatus, stageInfo } from './store.js?v=7';
+import * as ui from './ui.js?v=7';
+import { renderReports, dailyReportText, latestVisitDate } from './reports.js?v=7';
 
 const esc = ui.esc;
 
