@@ -97,6 +97,7 @@ function headers(extra = {}) {
     apikey: CFG.supabaseAnonKey,
     Authorization: `Bearer ${auth.accessToken || CFG.supabaseAnonKey}`,
     'Accept-Profile': CFG.schema,
+    'Content-Profile': CFG.schema,
     'Content-Type': 'application/json',
     ...extra,
   };
