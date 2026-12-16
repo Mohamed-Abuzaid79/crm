@@ -2,6 +2,39 @@
 // The anon key is public by design; row-level security on the server decides what a user may read or write.
 
 const SESSION_KEY = 'mbcrm.session.v1';
+const REMEMBER_KEY = 'mbcrm.remember.v1';
+
+function safeGet(box, key) {
+  try { return box.getItem(key); } catch (e) { return null; }
+}
+
+function safeSet(box, key, value) {
+  try {
+    if (value === null) box.removeItem(key);
+    else box.setItem(key, value);
+  } catch (e) { /* storage unavailable (private mode, quota) */ }
+}
+
+// "Remember my login details": on = the session is kept in localStorage and
+// survives closing the browser; off = sessionStorage, so it lives only as long
+// as this browser session.
+export const remember = {
+  get() {
+    return safeGet(localStorage, REMEMBER_KEY) !== '0';
+  },
+
+  set(on) {
+    const raw = safeGet(localStorage, SESSION_KEY) ?? safeGet(sessionStorage, SESSION_KEY);
+    safeSet(localStorage, REMEMBER_KEY, on ? '1' : '0');
+    safeSet(localStorage, SESSION_KEY, null);
+    safeSet(sessionStorage, SESSION_KEY, null);
+    if (raw) safeSet(on ? localStorage : sessionStorage, SESSION_KEY, raw);
+  },
+
+  box() {
+    return this.get() ? localStorage : sessionStorage;
+  },
+};
 
 export const config = {
   url: window.CRM_CONFIG?.supabaseUrl || '',
@@ -12,20 +45,31 @@ export const auth = {
   session: null,
 
   load() {
+    const box = remember.box();
+    const other = box === localStorage ? sessionStorage : localStorage;
+    let raw = null;
     try {
-      const raw = localStorage.getItem(SESSION_KEY);
+      raw = box.getItem(SESSION_KEY);
       this.session = raw ? JSON.parse(raw) : null;
     } catch (e) {
       this.session = null;
     }
+    // Drop a stale copy in the other storage so the remember choice wins.
+    safeSet(other, SESSION_KEY, null);
     return this.session;
   },
 
   save(session) {
     this.session = session;
-    if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-    else localStorage.removeItem(SESSION_KEY);
+    const box = remember.box();
+    const other = box === localStorage ? sessionStorage : localStorage;
+    safeSet(box, SESSION_KEY, session ? JSON.stringify(session) : null);
+    safeSet(other, SESSION_KEY, null);
   },
+
+  isRemembered() { return remember.get(); },
+
+  setRemember(on) { remember.set(!!on); },
 
   get accessToken() { return this.session?.access_token || ''; },
   get userId() { return this.session?.user?.id || ''; },

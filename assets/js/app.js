@@ -1,8 +1,9 @@
 // app.js — shell, routing and events.
 
-import { store, session } from './store.js?v=7';
-import * as ui from './ui.js?v=7';
-import * as screens from './screens.js?v=7';
+import { store, session } from './store.js?v=8';
+import { auth } from './api.js?v=8';
+import * as ui from './ui.js?v=8';
+import * as screens from './screens.js?v=8';
 
 const NAV = [
   { key: 'clients', label: 'Clients', icon: 'clients', title: 'Clients', sub: 'One record per client, with its contacts and projects' },
@@ -173,27 +174,58 @@ function renderLogin(message) {
   appEl.innerHTML = `
     <div class="boot-inner login-card">
       <img class="boot-logo" src="assets/img/logo-white.svg" alt="MB Engineering — MEPIX">
-      <h1 style="font-size:18px;margin:14px 0 4px;color:#00142D">Sign in</h1>
+      <h1 style="font-size:18px;margin:14px 0 4px;color:#FFFFFF">Sign in</h1>
       <p class="boot-text" style="margin-bottom:14px">Use the account your administrator created for you.</p>
       <form id="login-form" style="display:grid;gap:10px;text-align:right">
-        <label style="font-size:12.5px;color:#5A6674">Email
+        <label style="font-size:12.5px;color:#BCC0C7">Email
           <input id="login-email" type="email" required autocomplete="username"
                  style="width:100%;margin-top:4px;padding:10px 12px;border:1px solid #D5DCE4;border-radius:8px;font:inherit">
         </label>
-        <label style="font-size:12.5px;color:#5A6674">Password
-          <input id="login-password" type="password" required autocomplete="current-password"
-                 style="width:100%;margin-top:4px;padding:10px 12px;border:1px solid #D5DCE4;border-radius:8px;font:inherit">
+        <label style="font-size:12.5px;color:#BCC0C7">Password
+          <span style="position:relative;display:block;margin-top:4px">
+            <input id="login-password" type="password" required autocomplete="current-password"
+                   style="width:100%;padding:10px 44px 10px 12px;border:1px solid #D5DCE4;border-radius:8px;font:inherit;box-sizing:border-box">
+            <button id="toggle-password" type="button" aria-label="Show password" aria-pressed="false" title="Show password"
+                    style="position:absolute;top:50%;right:4px;transform:translateY(-50%);width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;cursor:pointer;color:#5A6674;border-radius:6px;padding:0">
+              <svg id="eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>
+              <svg id="eye-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/><path d="M3 3l18 18"/></svg>
+            </button>
+          </span>
         </label>
-        <p id="login-error" style="color:#B3261E;font-size:12.5px;min-height:18px;margin:0">${esc(message || '')}</p>
+        <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:#BCC0C7;cursor:pointer">
+          <input id="login-remember" type="checkbox" style="width:16px;height:16px;margin:0;accent-color:#00142D;flex:0 0 auto">
+          <span>Remember my login details</span>
+        </label>
+        <p id="login-error" style="color:#FFB4AB;font-size:12.5px;min-height:18px;margin:0">${esc(message || '')}</p>
         <button class="btn btn-primary" type="submit" style="justify-content:center">Sign in</button>
       </form>
     </div>`;
 
+  const pwInput = document.getElementById('login-password');
+  const eyeBtn = document.getElementById('toggle-password');
+  const eyeOpen = document.getElementById('eye-open');
+  const eyeOff = document.getElementById('eye-off');
+  eyeBtn.addEventListener('click', () => {
+    const show = pwInput.type === 'password';
+    pwInput.type = show ? 'text' : 'password';
+    eyeBtn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    eyeBtn.setAttribute('title', show ? 'Hide password' : 'Show password');
+    eyeBtn.setAttribute('aria-pressed', show ? 'true' : 'false');
+    eyeOpen.style.display = show ? 'none' : '';
+    eyeOff.style.display = show ? '' : 'none';
+    pwInput.focus();
+  });
+
+  const rememberBox = document.getElementById('login-remember');
+  rememberBox.checked = auth.isRemembered();
+  rememberBox.addEventListener('change', () => auth.setRemember(rememberBox.checked));
+
   document.getElementById('login-form').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const btn = e.target.querySelector('button');
+    const btn = e.target.querySelector('button[type=submit]');
     const err = document.getElementById('login-error');
     err.textContent = '';
+    auth.setRemember(rememberBox.checked);
     btn.disabled = true;
     btn.textContent = 'Signing in…';
     try {
