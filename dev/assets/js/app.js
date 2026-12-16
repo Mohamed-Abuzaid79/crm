@@ -1,16 +1,16 @@
 // app.js — application shell: session, navigation, router, global search, notifications.
-import { auth, db, config, remember } from './api.js?v=3';
-import { t, setLang, lang, dir, LANGS } from './i18n.js?v=3';
-import * as ui from './ui.js?v=3';
-import { state, loadSession, loadRefs, canWrite, isSuperAdmin, me, setting } from './store.js?v=3';
-import * as authScreen from './screens/auth.js?v=3';
-import * as dashboard from './screens/dashboard.js?v=3';
-import * as crm from './screens/crm.js?v=3';
-import * as projects from './screens/projects.js?v=3';
-import * as ops from './screens/ops.js?v=3';
-import * as commercial from './screens/commercial.js?v=3';
-import * as management from './screens/management.js?v=3';
-import * as admin from './screens/admin.js?v=3';
+import { auth, db, config, remember } from './api.js?v=4';
+import { t, setLang, lang, dir, LANGS } from './i18n.js?v=4';
+import * as ui from './ui.js?v=4';
+import { state, loadSession, loadRefs, canWrite, isSuperAdmin, me, setting } from './store.js?v=4';
+import * as authScreen from './screens/auth.js?v=4';
+import * as dashboard from './screens/dashboard.js?v=4';
+import * as crm from './screens/crm.js?v=4';
+import * as projects from './screens/projects.js?v=4';
+import * as ops from './screens/ops.js?v=4';
+import * as commercial from './screens/commercial.js?v=4';
+import * as management from './screens/management.js?v=4';
+import * as admin from './screens/admin.js?v=4';
 
 const NAV = [
   { group: 'nav_main', items: [
@@ -268,11 +268,17 @@ async function render() {
   const app = document.getElementById('app');
   if (!auth.isAuthenticated) {
     const inv = location.hash.match(/^#\/invite\/(.+)$/);
-    app.className = '';
-    app.innerHTML = '';
-    if (inv) await authScreen.renderInvite(app, inv[1]);
-    else authScreen.renderLogin(app);
-    return;
+    const wantsLogin = /login/.test(location.hash) || /login/.test(location.search);
+    if (!inv && !wantsLogin && config.gateAuth === false && config.devSession) {
+      try { await auth.signIn(config.devSession.email, config.devSession.password); } catch (e) { /* fall through to the sign-in screen */ }
+    }
+    if (!auth.isAuthenticated) {
+      app.className = '';
+      app.innerHTML = '';
+      if (inv) await authScreen.renderInvite(app, inv[1]);
+      else authScreen.renderLogin(app);
+      return;
+    }
   }
   if (!state.user) {
     app.className = 'boot';
