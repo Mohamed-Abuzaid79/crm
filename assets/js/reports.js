@@ -158,7 +158,6 @@ export function renderReports() {
         <div class="row-actions">
           <button class="btn btn-ghost btn-sm" type="button" data-action="export">${ui.icon('download')} Export backup (JSON)</button>
           <button class="btn btn-ghost btn-sm" type="button" data-action="import">${ui.icon('upload')} Import backup</button>
-          <button class="btn btn-danger btn-sm" type="button" data-action="reset">${ui.icon('refresh')} Restore demo data</button>
           <input type="file" id="import-file" accept="application/json,.json" hidden>
         </div>
       </div>
