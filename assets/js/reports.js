@@ -1,7 +1,7 @@
 // reports.js — dashboard figures (same numbers as the workbook) and the visit report.
 
-import { store, sel, stageInfo, followUpStatus, STAGES } from './store.js';
-import * as ui from './ui.js';
+import { store, sel, stageInfo, followUpStatus, STAGES } from './store.js?v=7';
+import * as ui from './ui.js?v=7';
 
 const esc = ui.esc;
 
