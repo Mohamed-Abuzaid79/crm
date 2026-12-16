@@ -1,5 +1,5 @@
 MB Engineering · MEPiX — CRM inspection copy (sanitised)
-Snapshot as of 16 December 2026, 15:46 (Cairo). Static text, no JavaScript.
+Snapshot as of 16 December 2026, 15:47 (Cairo). Static text, no JavaScript.
 Counts: Clients 279 · Contacts 277 · Projects 216 · Suppliers 28 · Visits 0
 All names, phones, emails, codes and amounts are placeholders.
 
