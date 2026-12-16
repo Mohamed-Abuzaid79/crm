@@ -1,5 +1,5 @@
 // ui.js — shared interface helpers: formatting, tables, dialogs, forms, toasts.
-import { t, locale, dir } from './i18n.js?v=6';
+import { t, locale, dir } from './i18n.js?v=7';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -195,13 +195,8 @@ export function tabs(items, active, name = 'tabs') {
   return `<div class="tabs" data-tabs="${name}">${items.map((it) => `<button class="tab ${it.key === active ? 'active' : ''}" data-tab="${esc(it.key)}">${esc(it.label)}${it.count !== undefined ? ` <span class="tab-count">${it.count}</span>` : ''}</button>`).join('')}</div>`;
 }
 
-export function printHtml(html, title = 'Document') {
-  const frame = document.createElement('iframe');
-  frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
-  document.body.appendChild(frame);
-  const doc = frame.contentDocument;
-  doc.open();
-  doc.write(`<!doctype html><html dir="${dir()}"><head><meta charset="utf-8"><title>${esc(title)}</title>
+function docShell(html, title) {
+  return `<!doctype html><html dir="${dir()}"><head><meta charset="utf-8"><title>${esc(title)}</title>
   <style>
     @page { size: A4; margin: 16mm 14mm; }
     *{box-sizing:border-box}
@@ -221,12 +216,34 @@ export function printHtml(html, title = 'Document') {
     .doc-foot{margin-top:18px;border-top:1px solid #dfe4ea;padding-top:6px;font-size:9.5px;color:#7a8899;display:flex;justify-content:space-between}
     .muted{color:#66788a}
     ul{margin:4px 0 8px;padding-${dir() === 'rtl' ? 'right' : 'left'}:18px}
-  </style></head><body>${html}</body></html>`);
+  </style></head><body>${html}</body></html>`;
+}
+
+export function printHtml(html, title = 'Document') {
+  const markup = docShell(html, title);
+  const frame = document.createElement('iframe');
+  frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
+  document.body.appendChild(frame);
+  const doc = frame.contentDocument;
+  doc.open();
+  doc.write(markup);
   doc.close();
   setTimeout(() => {
-    try { frame.contentWindow.focus(); frame.contentWindow.print(); } catch (e) { /* user can print manually */ }
+    try { frame.contentWindow.focus(); frame.contentWindow.print(); } catch (e) { /* the browser refused; the report can be opened instead */ }
     setTimeout(() => frame.remove(), 60000);
   }, 350);
+}
+
+// Open the same document in a new tab, where it can be read, printed or saved as PDF
+// even when the browser blocks the print dialog on a hidden frame.
+export function openHtml(html, title = 'Document') {
+  const markup = docShell(html, title);
+  const blob = new Blob([markup], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const w = window.open(url, '_blank');
+  if (!w) { printHtml(html, title); return false; }
+  setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 120000);
+  return true;
 }
 
 export function attachFiles({ entityType, entityId, onDone, accept = '.pdf,.doc,.docx,.xls,.xlsx,.csv,.jpg,.jpeg,.png,.webp,.mp4,.txt' }) {

@@ -1,11 +1,11 @@
 // screens/management.js — pipeline, targets, reports centre and daily team reports.
-import { db, rpc } from '../api.js?v=6';
-import { t } from '../i18n.js?v=6';
-import * as ui from '../ui.js?v=6';
-import * as ch from '../charts.js?v=6';
-import { toCSV, toExcel, tableColumnsForPrint } from '../export.js?v=6';
-import { state, canWrite, isSuperAdmin, me, clientName, supplierName, userName, userOptions, activeUsers, stageInfo, company, currencyOptions } from '../store.js?v=6';
-import { pageHead, ccyLines } from './dashboard.js?v=6';
+import { db, rpc } from '../api.js?v=7';
+import { t } from '../i18n.js?v=7';
+import * as ui from '../ui.js?v=7';
+import * as ch from '../charts.js?v=7';
+import { toCSV, toExcel, tableColumnsForPrint } from '../export.js?v=7';
+import { state, canWrite, isSuperAdmin, me, clientName, supplierName, userName, userOptions, activeUsers, stageInfo, company, currencyOptions } from '../store.js?v=7';
+import { pageHead, ccyLines } from './dashboard.js?v=7';
 
 const OPEN = (p) => stageInfo(p.stage).is_open;
 const WON = (p) => ['Closed – Won', 'Order Won', 'Under Execution', 'Delivered'].includes(p.stage);
@@ -342,21 +342,26 @@ export async function renderDailyReports(el) {
           ${auto ? `<div class="kpis">${Object.entries(auto.counts || {}).map(([k, v]) => ui.kpi(k.replace(/_/g, ' '), ui.fmtNum(v))).join('')}</div>
             <h4 class="mini-head">${ui.esc(t('system_recorded'))}</h4>
             ${auto.items && auto.items.length ? `<div class="timeline">${auto.items.map((a) => `<div class="tl-item"><div class="tl-head"><b>${ui.esc(a.type)}</b><time>${new Date(a.occurred_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</time></div><p>${ui.esc(a.subject || '')}${a.customer_name ? ' · ' + ui.esc(a.customer_name) : ''}</p></div>`).join('')}</div>` : `<p class="muted small">—</p>`}
-            <button class="btn gold" id="printDaily" style="margin-top:10px">${ui.esc(t('print_pdf'))}</button>` : ''}`)}</div>
+            <div class="toolbar" style="margin-top:10px;gap:8px">
+              <button class="btn gold" id="printDaily">${ui.esc(t('print_pdf'))}</button>
+              <button class="btn" id="openDaily">Open report</button>
+            </div>` : ''}`)}</div>
       </div>`;
     el.querySelector('#empSel').onchange = (e) => { selUser = e.target.value; drawTeam(); };
     el.querySelector('#teamDate').onchange = (e) => { selDate = e.target.value; drawTeam(); };
-    el.querySelector('#printDaily')?.addEventListener('click', () => {
+    const dailyDoc = () => {
       const co = company();
       const c = auto.counts || {};
-      ui.printHtml(`<div class="doc-head"><div><div class="doc-brand">MB ENGINEERING <span>– MEPiX</span></div>
+      return `<div class="doc-head"><div><div class="doc-brand">MB ENGINEERING <span>– MEPiX</span></div>
         <div style="font-size:10px;color:#5a6a7a">${ui.esc(co.address || '')}</div></div>
         <div class="doc-meta"><b>DAILY SALES ACTIVITY REPORT</b><br>${ui.fmtDate(selDate)}<br>${ui.esc(userName(selUser))}</div></div>
         <table><tbody>${Object.entries(c).map(([k, v]) => `<tr><th style="width:60%">${ui.esc(k.replace(/_/g, ' '))}</th><td>${v}</td></tr>`).join('')}</tbody></table>
         <h2>Recorded activity</h2>
         <ul>${(auto.items || []).map((a) => `<li>${ui.esc(a.type)} — ${ui.esc(a.subject || '')}${a.customer_name ? ' (' + ui.esc(a.customer_name) + ')' : ''}</li>`).join('') || '<li>—</li>'}</ul>
-        <div class="doc-foot"><span>${ui.esc(t('system_recorded'))}</span><span>${ui.fmtDate(ui.today())}</span></div>`, 'Daily report');
-    });
+        <div class="doc-foot"><span>${ui.esc(t('system_recorded'))}</span><span>${ui.fmtDate(ui.today())}</span></div>`;
+    };
+    el.querySelector('#printDaily')?.addEventListener('click', () => ui.printHtml(dailyDoc(), 'Daily report'));
+    el.querySelector('#openDaily')?.addEventListener('click', () => ui.openHtml(dailyDoc(), 'Daily report'));
   };
 
   if (tab === 'team') await drawTeam(); else await drawMine();

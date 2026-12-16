@@ -12,8 +12,9 @@ window.CRM_CONFIG = {
   // full-access session. Set gateAuth:true and delete devSession to bring the sign-in screen back.
   gateAuth: false,
   devSession: { email: 'dev@mbmepix.local', password: 'DevAccess-MEPiX-2026' },
-  // Read-only public demo (kept at the owner's request until the review is finished).
-  // To close it: delete this block, delete the demo row in Administration > Users,
-  // and set settings.demo = {"enabled": false}.
-  demo: { email: 'demo@mbmepix.local', password: 'Demo-WocBIaUXcU6dHWVK' }
+  // Read-only demo account (kept at the owner's request until the review is finished).
+  // Its password is NOT stored in this file: it is set by an administrator in
+  // Administration > Users, and the demo signs in through the normal sign-in screen.
+  // To close it: set settings.demo = {"enabled": false} and delete the demo row in Users.
+  demo: { email: 'demo@mbmepix.local' }
 };

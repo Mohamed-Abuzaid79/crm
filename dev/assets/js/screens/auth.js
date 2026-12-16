@@ -1,7 +1,7 @@
 // screens/auth.js — sign in, first-time invite and password setup.
-import { auth, config, remember, rpc } from '../api.js?v=6';
-import { t, lang, setLang } from '../i18n.js?v=6';
-import * as ui from '../ui.js?v=6';
+import { auth, config, remember, rpc } from '../api.js?v=7';
+import { t, lang, setLang } from '../i18n.js?v=7';
+import * as ui from '../ui.js?v=7';
 
 function heroSide() {
   return `<div class="auth-hero">
@@ -24,7 +24,7 @@ function heroSide() {
 
 export function renderLogin(root) {
   root.className = '';
-  const demo = config.demo;
+  const demo = config.demo && config.demo.password ? config.demo : null;
   root.innerHTML = `<div class="auth">
     ${heroSide()}
     <div class="auth-form">
