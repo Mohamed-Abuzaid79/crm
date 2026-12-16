@@ -1,10 +1,10 @@
 // screens/admin.js — users, system settings, audit log, import/export, backup.
-import { db, rpc, auth, config } from '../api.js?v=9';
-import { t } from '../i18n.js?v=9';
-import * as ui from '../ui.js?v=9';
-import { toCSV, toExcel, toJSON } from '../export.js?v=9';
-import { state, canWrite, isSuperAdmin, me, loadRefs, userName } from '../store.js?v=9';
-import { pageHead } from './dashboard.js?v=9';
+import { db, rpc, auth, config } from '../api.js?v=11';
+import { t } from '../i18n.js?v=11';
+import * as ui from '../ui.js?v=11';
+import { toCSV, toExcel, toJSON } from '../export.js?v=11';
+import { state, canWrite, isSuperAdmin, me, loadRefs, userName } from '../store.js?v=11';
+import { pageHead } from './dashboard.js?v=11';
 
 function inviteUrl(token) { return `${location.origin}${location.pathname}#/invite/${token}`; }
 
@@ -12,6 +12,7 @@ function inviteUrl(token) { return `${location.origin}${location.pathname}#/invi
 export async function renderUsers(el) {
   if (!isSuperAdmin()) { el.innerHTML = ui.emptyState(t('permission_denied')); return; }
   const users = await db.select('app_users', { order: 'display_name.asc' });
+  const roleOpts = [{ value: 'full_access', label: t('full_access') }, { value: 'super_admin', label: t('super_admin') }, { value: 'readonly', label: t('readonly') }];
   el.innerHTML = `${pageHead(t('users_title'), `${users.length}`, `<button class="btn primary" id="newUser">＋ ${ui.esc(t('user_new'))}</button>`)}
     <section class="card">${ui.table({
       columns: [
@@ -20,37 +21,63 @@ export async function renderUsers(el) {
         { label: t('role'), render: (r) => ui.badge(t(r.role), r.role === 'super_admin' ? 'gold' : r.role === 'full_access' ? 'blue' : 'neutral') },
         { label: t('status'), render: (r) => ui.badge(r.is_active ? t('active') : t('inactive'), r.is_active ? 'green' : 'neutral') },
         { label: '', align: 'num', render: (r) => `<div class="btn-row" style="justify-content:flex-end">
+            <button class="btn sm ghost" data-edit="${r.id}">${ui.esc(t('edit'))}</button>
             <button class="btn sm ghost" data-reset="${r.id}">${ui.esc(t('reset_password'))}</button>
             <button class="btn sm ghost" data-toggle="${r.id}">${ui.esc(r.is_active ? t('deactivate') : t('activate'))}</button>
+            <button class="btn sm ghost" data-del="${r.id}">${ui.esc(t('delete'))}</button>
           </div>` },
       ], rows: users,
     })}</section>`;
-  el.querySelector('#newUser')?.addEventListener('click', () => {
+
+  const accountForm = (u) => {
     ui.formDialog({
-      title: t('user_new'),
+      title: u ? `${t('edit')} — ${u.display_name}` : t('user_new'),
       fields: [
         { name: 'display_name', label: t('name'), required: true },
         { name: 'initials', label: t('initials'), required: true, hint: 'e.g. MA — used inside project codes' },
         { name: 'email', label: t('email_address'), type: 'email', required: true },
         { name: 'job_title', label: t('job_title') },
-        { name: 'role', label: t('role'), type: 'select', options: [{ value: 'full_access', label: t('full_access') }, { value: 'super_admin', label: t('super_admin') }, { value: 'readonly', label: t('readonly') }] },
+        { name: 'role', label: t('role'), type: 'select', options: roleOpts },
+        { name: 'password', label: t('password'), type: 'password', required: !u, hint: u ? 'Leave empty to keep the current password' : 'At least 8 characters. He signs in with it directly.' },
       ],
+      values: u
+        ? { display_name: u.display_name, initials: u.initials, email: u.email, job_title: u.job_title || '', role: u.role, password: '' }
+        : { role: 'full_access' },
       onSubmit: async (d) => {
-        const res = await rpc('admin_create_user', {
-          p_email: d.email, p_display_name: d.display_name, p_initials: d.initials, p_role: d.role, p_job_title: d.job_title || null,
-        });
+        if (u) {
+          await rpc('admin_update_user', {
+            p_user_id: u.id, p_email: d.email, p_display_name: d.display_name, p_initials: d.initials,
+            p_role: d.role, p_job_title: d.job_title || null, p_password: d.password || null,
+          });
+        } else {
+          await rpc('admin_create_user', {
+            p_email: d.email, p_display_name: d.display_name, p_initials: d.initials,
+            p_role: d.role, p_job_title: d.job_title || null, p_password: d.password,
+          });
+        }
         await loadRefs(true);
-        showInvite(res.token, d.email);
+        ui.toast(t('saved'), 'ok');
         renderUsers(el);
       },
     });
-  });
-  el.querySelectorAll('[data-reset]').forEach((b) => b.addEventListener('click', async () => {
-    try {
-      const res = await rpc('admin_reset_password', { p_user_id: b.dataset.reset });
-      const u = users.find((x) => x.id === b.dataset.reset);
-      showInvite(res.token, u.email);
-    } catch (e) { ui.toast(e.message, 'err'); }
+  };
+
+  el.querySelector('#newUser')?.addEventListener('click', () => accountForm(null));
+  el.querySelectorAll('[data-edit]').forEach((b) => b.addEventListener('click', () => {
+    const u = users.find((x) => x.id === b.dataset.edit);
+    if (u) accountForm(u);
+  }));
+  el.querySelectorAll('[data-reset]').forEach((b) => b.addEventListener('click', () => {
+    const u = users.find((x) => x.id === b.dataset.reset);
+    if (!u) return;
+    ui.formDialog({
+      title: t('reset_password'),
+      fields: [{ name: 'password', label: t('new_password'), type: 'password', required: true, hint: u.email }],
+      onSubmit: async (d) => {
+        await rpc('admin_set_password', { p_user_id: u.id, p_password: d.password });
+        ui.toast(t('saved'), 'ok');
+      },
+    });
   }));
   el.querySelectorAll('[data-toggle]').forEach((b) => b.addEventListener('click', async () => {
     const u = users.find((x) => x.id === b.dataset.toggle);
@@ -58,6 +85,29 @@ export async function renderUsers(el) {
     await db.update('app_users', u.id, { is_active: !u.is_active });
     await loadRefs(true);
     renderUsers(el);
+  }));
+  el.querySelectorAll('[data-del]').forEach((b) => b.addEventListener('click', () => {
+    const u = users.find((x) => x.id === b.dataset.del);
+    if (!u) return;
+    if (u.id === me().id) { ui.toast(t('permission_denied'), 'err'); return; }
+    ui.modal({
+      title: t('delete'),
+      body: `<p>${ui.esc(t('confirm_delete'))}</p>
+        <p class="muted"><b>${ui.esc(u.display_name)}</b> · ${ui.esc(u.email || '')} · ${ui.esc(t(u.role))}</p>
+        <p class="hint">This removes the CRM account and its sign-in completely. The person can no longer sign in. This cannot be undone.</p>`,
+      actions: [
+        { label: t('cancel'), kind: 'ghost' },
+        { label: t('delete'), kind: 'primary', onClick: async ({ close }) => {
+          try {
+            await rpc('admin_delete_user', { p_user_id: u.id });
+            close();
+            await loadRefs(true);
+            ui.toast(t('deleted'), 'ok');
+            renderUsers(el);
+          } catch (e) { ui.toast(e.message || t('something_wrong'), 'err'); }
+        } },
+      ],
+    });
   }));
 }
 

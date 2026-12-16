@@ -1,28 +1,17 @@
-// api.js — Supabase access layer (auth + PostgREST). No external libraries.
-// The anon key is public by design; row-level security on the server decides what a user may read or write.
+// api.js — Supabase access layer (auth, PostgREST, storage, RPC) for the dev schema.
+const CFG = window.CRM_CONFIG;
+const SESSION_KEY = 'mepix.session.v1';
+const REMEMBER_KEY = 'mepix.remember.v1';
 
-const SESSION_KEY = 'mbcrm.session.v1';
-const REMEMBER_KEY = 'mbcrm.remember.v1';
-
-function safeGet(box, key) {
-  try { return box.getItem(key); } catch (e) { return null; }
-}
-
+function safeGet(box, key) { try { return box.getItem(key); } catch (e) { return null; } }
 function safeSet(box, key, value) {
-  try {
-    if (value === null) box.removeItem(key);
-    else box.setItem(key, value);
-  } catch (e) { /* storage unavailable (private mode, quota) */ }
+  try { if (value === null) box.removeItem(key); else box.setItem(key, value); } catch (e) { /* private mode */ }
 }
 
-// "Remember my login details": on = the session is kept in localStorage and
-// survives closing the browser; off = sessionStorage, so it lives only as long
-// as this browser session.
-export const remember = {
-  get() {
-    return safeGet(localStorage, REMEMBER_KEY) !== '0';
-  },
+export const config = CFG;
 
+export const remember = {
+  get() { return safeGet(localStorage, REMEMBER_KEY) !== '0'; },
   set(on) {
     const raw = safeGet(localStorage, SESSION_KEY) ?? safeGet(sessionStorage, SESSION_KEY);
     safeSet(localStorage, REMEMBER_KEY, on ? '1' : '0');
@@ -30,15 +19,7 @@ export const remember = {
     safeSet(sessionStorage, SESSION_KEY, null);
     if (raw) safeSet(on ? localStorage : sessionStorage, SESSION_KEY, raw);
   },
-
-  box() {
-    return this.get() ? localStorage : sessionStorage;
-  },
-};
-
-export const config = {
-  url: window.CRM_CONFIG?.supabaseUrl || '',
-  anonKey: window.CRM_CONFIG?.supabaseAnonKey || '',
+  box() { return this.get() ? localStorage : sessionStorage; },
 };
 
 export const auth = {
@@ -48,37 +29,23 @@ export const auth = {
   load() {
     const primary = remember.box();
     const secondary = primary === localStorage ? sessionStorage : localStorage;
-    let raw = null;
-    let fromSecondary = false;
+    let raw = null; let fromSecondary = false;
     try {
       raw = primary.getItem(SESSION_KEY);
-      if (!raw) {
-        raw = secondary.getItem(SESSION_KEY);
-        fromSecondary = !!raw;
-      }
+      if (!raw) { raw = secondary.getItem(SESSION_KEY); fromSecondary = !!raw; }
       this.session = raw ? JSON.parse(raw) : null;
-    } catch (e) {
-      this.session = null;
-    }
+    } catch (e) { this.session = null; }
     this.sessionOnly = fromSecondary;
     return this.session;
   },
 
   save(session) {
     this.session = session;
-    if (!session) {
-      safeSet(localStorage, SESSION_KEY, null);
-      safeSet(sessionStorage, SESSION_KEY, null);
-      return;
-    }
+    if (!session) { safeSet(localStorage, SESSION_KEY, null); safeSet(sessionStorage, SESSION_KEY, null); return; }
     const box = this.sessionOnly ? sessionStorage : remember.box();
     safeSet(box, SESSION_KEY, JSON.stringify(session));
     safeSet(box === localStorage ? sessionStorage : localStorage, SESSION_KEY, null);
   },
-
-  isRemembered() { return remember.get(); },
-
-  setRemember(on) { remember.set(!!on); },
 
   get accessToken() { return this.session?.access_token || ''; },
   get userId() { return this.session?.user?.id || ''; },
@@ -86,15 +53,15 @@ export const auth = {
   get isAuthenticated() { return !!this.session?.access_token; },
 
   async signIn(email, password) {
-    const res = await fetch(`${config.url}/auth/v1/token?grant_type=password`, {
+    const res = await fetch(`${CFG.supabaseUrl}/auth/v1/token?grant_type=password`, {
       method: 'POST',
-      headers: { apikey: config.anonKey, 'Content-Type': 'application/json' },
+      headers: { apikey: CFG.supabaseAnonKey, 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password }),
     });
     const body = await res.json().catch(() => ({}));
     if (!res.ok) {
       const msg = body.error_description || body.msg || body.error || 'Sign-in failed';
-      throw new Error(msg);
+      throw new Error(msg === 'Invalid login credentials' ? 'E_CREDENTIALS' : msg);
     }
     this.save(body);
     return body;
@@ -102,9 +69,9 @@ export const auth = {
 
   async refresh() {
     if (!this.session?.refresh_token) return null;
-    const res = await fetch(`${config.url}/auth/v1/token?grant_type=refresh_token`, {
+    const res = await fetch(`${CFG.supabaseUrl}/auth/v1/token?grant_type=refresh_token`, {
       method: 'POST',
-      headers: { apikey: config.anonKey, 'Content-Type': 'application/json' },
+      headers: { apikey: CFG.supabaseAnonKey, 'Content-Type': 'application/json' },
       body: JSON.stringify({ refresh_token: this.session.refresh_token }),
     });
     if (!res.ok) { this.save(null); return null; }
@@ -118,22 +85,26 @@ export const auth = {
     this.save(null);
     if (!token) return;
     try {
-      await fetch(`${config.url}/auth/v1/logout`, {
-        method: 'POST',
-        headers: { apikey: config.anonKey, Authorization: `Bearer ${token}` },
+      await fetch(`${CFG.supabaseUrl}/auth/v1/logout`, {
+        method: 'POST', headers: { apikey: CFG.supabaseAnonKey, Authorization: `Bearer ${token}` },
       });
     } catch (e) { /* offline logout is fine */ }
   },
 };
 
-async function request(path, options = {}, retry = true) {
-  const headers = {
-    apikey: config.anonKey,
-    Authorization: `Bearer ${auth.accessToken || config.anonKey}`,
+function headers(extra = {}) {
+  return {
+    apikey: CFG.supabaseAnonKey,
+    Authorization: `Bearer ${auth.accessToken || CFG.supabaseAnonKey}`,
+    'Accept-Profile': CFG.schema,
+    'Content-Profile': CFG.schema,
     'Content-Type': 'application/json',
-    ...(options.headers || {}),
+    ...extra,
   };
-  const res = await fetch(`${config.url}/rest/v1/${path}`, { ...options, headers });
+}
+
+async function request(path, options = {}, retry = true) {
+  const res = await fetch(`${CFG.supabaseUrl}/rest/v1/${path}`, { ...options, headers: headers(options.headers) });
   if (res.status === 401 && retry && auth.session?.refresh_token) {
     const refreshed = await auth.refresh();
     if (refreshed) return request(path, options, false);
@@ -143,55 +114,121 @@ async function request(path, options = {}, retry = true) {
   try { body = text ? JSON.parse(text) : null; } catch (e) { body = text; }
   if (!res.ok) {
     let message = body?.message || body?.hint || body?.details || `Request failed (${res.status})`;
-    if (res.status === 403 || /row-level security|permission denied/i.test(message)) {
-      message = 'Read-only access: this account cannot change data.';
-    }
+    if (res.status === 403 || /row-level security|permission denied/i.test(message)) message = 'E_READONLY';
     const err = new Error(message);
-    err.status = res.status;
-    err.body = body;
+    err.status = res.status; err.body = body;
     throw err;
   }
-  return body;
+  return { body, count: parseCount(res.headers.get('content-range')) };
+}
+
+function parseCount(range) {
+  if (!range) return null;
+  const total = range.split('/')[1];
+  return total && total !== '*' ? Number(total) : null;
+}
+
+function qs(params) {
+  return Object.entries(params)
+    .filter(([, v]) => v !== undefined && v !== null && v !== '')
+    .map(([k, v]) => `${k}=${encodeURIComponent(v)}`)
+    .join('&');
 }
 
 export const db = {
-  async select(table, { columns = '*', filters = '', order = '', limit = '' } = {}) {
-    const qs = [columns ? `select=${encodeURIComponent(columns)}` : '', filters, order, limit]
-      .filter(Boolean).join('&');
-    return request(`${table}?${qs}`);
+  /** select rows. opts: {columns, filter:{col:'eq.x'}, or, order, limit, offset, count} */
+  async select(table, opts = {}) {
+    const parts = [`select=${encodeURIComponent(opts.columns || '*')}`];
+    Object.entries(opts.filter || {}).forEach(([k, v]) => parts.push(`${k}=${encodeURIComponent(v)}`));
+    if (opts.or) parts.push(`or=${encodeURIComponent(opts.or)}`);
+    if (opts.order) parts.push(`order=${encodeURIComponent(opts.order)}`);
+    if (opts.limit) parts.push(`limit=${opts.limit}`);
+    if (opts.offset) parts.push(`offset=${opts.offset}`);
+    const head = opts.count ? { Prefer: 'count=exact' } : {};
+    const { body, count } = await request(`${table}?${parts.join('&')}`, { headers: head });
+    return opts.count ? { rows: body, count } : body;
+  },
+
+  async one(table, id, columns = '*') {
+    const rows = await request(`${table}?select=${encodeURIComponent(columns)}&id=eq.${encodeURIComponent(id)}`);
+    return (rows.body && rows.body[0]) || null;
   },
 
   async insert(table, rows) {
-    return request(table, {
-      method: 'POST',
-      headers: { Prefer: 'return=representation' },
+    const { body } = await request(table, {
+      method: 'POST', headers: { Prefer: 'return=representation' },
       body: JSON.stringify(Array.isArray(rows) ? rows : [rows]),
     });
+    return Array.isArray(body) ? body[0] : body;
   },
 
   async update(table, id, patch) {
-    return request(`${table}?id=eq.${encodeURIComponent(id)}`, {
-      method: 'PATCH',
-      headers: { Prefer: 'return=representation' },
-      body: JSON.stringify(patch),
+    const { body } = await request(`${table}?id=eq.${encodeURIComponent(id)}`, {
+      method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify(patch),
     });
+    return Array.isArray(body) ? body[0] : body;
   },
 
   async remove(table, id) {
-    return request(`${table}?id=eq.${encodeURIComponent(id)}`, { method: 'DELETE' });
+    await request(`${table}?id=eq.${encodeURIComponent(id)}`, { method: 'DELETE' });
+    return true;
   },
 
-  async count(table, filters = '') {
-    const qs = ['select=id', filters].filter(Boolean).join('&');
-    const res = await fetch(`${config.url}/rest/v1/${table}?${qs}`, {
-      method: 'HEAD',
-      headers: {
-        apikey: config.anonKey,
-        Authorization: `Bearer ${auth.accessToken || config.anonKey}`,
-        Prefer: 'count=exact',
-      },
+  async count(table, filter = {}) {
+    const parts = ['select=id'];
+    Object.entries(filter).forEach(([k, v]) => parts.push(`${k}=${encodeURIComponent(v)}`));
+    const { count } = await request(`${table}?${parts.join('&')}`, { headers: { Prefer: 'count=exact' }, method: 'HEAD' });
+    return count || 0;
+  },
+};
+
+export async function rpc(fn, args = {}) {
+  const { body } = await request(`rpc/${fn}`, { method: 'POST', body: JSON.stringify(args) });
+  return body;
+}
+
+export const storage = {
+  path(entity, id, file) {
+    const safe = file.name.replace(/[^\w.\-]+/g, '_').slice(-80);
+    return `${entity}/${id}/${Date.now()}-${safe}`;
+  },
+  async upload(path, file, onProgress) {
+    // Supabase storage does not expose progress without XHR; use XHR for progress.
+    return new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', `${CFG.supabaseUrl}/storage/v1/object/${CFG.storageBucket}/${path}`);
+      xhr.setRequestHeader('apikey', CFG.supabaseAnonKey);
+      xhr.setRequestHeader('Authorization', `Bearer ${auth.accessToken}`);
+      xhr.setRequestHeader('x-upsert', 'true');
+      xhr.setRequestHeader('Content-Type', file.type || 'application/octet-stream');
+      xhr.upload.onprogress = (e) => { if (onProgress && e.lengthComputable) onProgress(Math.round((e.loaded / e.total) * 100)); };
+      xhr.onload = () => (xhr.status >= 200 && xhr.status < 300)
+        ? resolve(true)
+        : reject(new Error(`Upload failed (${xhr.status}) ${xhr.responseText || ''}`));
+      xhr.onerror = () => reject(new Error('Upload failed'));
+      xhr.send(file);
     });
-    const range = res.headers.get('content-range') || '';
-    return Number(range.split('/')[1] || 0);
+  },
+  async signedUrl(path, seconds = 600) {
+    const res = await fetch(`${CFG.supabaseUrl}/storage/v1/object/sign/${CFG.storageBucket}/${path}`, {
+      method: 'POST', headers: headers(), body: JSON.stringify({ expiresIn: seconds }),
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(body.message || 'Could not create a link');
+    return `${CFG.supabaseUrl}/storage/v1${body.signedURL}`;
+  },
+  async download(path, fileName) {
+    const url = await storage.signedUrl(path, 300);
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('Download failed');
+    const blob = await res.blob();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = fileName || path.split('/').pop();
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  },
+  async remove(path) {
+    await fetch(`${CFG.supabaseUrl}/storage/v1/object/${CFG.storageBucket}/${path}`, { method: 'DELETE', headers: headers() });
   },
 };

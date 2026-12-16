@@ -1,345 +1,340 @@
-// app.js — shell, routing and events.
-
-import { store, session } from './store.js?v=8';
-import { auth } from './api.js?v=8';
-import * as ui from './ui.js?v=8';
-import * as screens from './screens.js?v=8';
+// app.js — application shell: session, navigation, router, global search, notifications.
+import { auth, db, config, remember } from './api.js?v=11';
+import { t, setLang, lang, dir, LANGS } from './i18n.js?v=11';
+import * as ui from './ui.js?v=11';
+import { state, loadSession, loadRefs, canWrite, isSuperAdmin, me, setting } from './store.js?v=11';
+import * as authScreen from './screens/auth.js?v=11';
+import * as dashboard from './screens/dashboard.js?v=11';
+import * as crm from './screens/crm.js?v=11';
+import * as projects from './screens/projects.js?v=11';
+import * as ops from './screens/ops.js?v=11';
+import * as commercial from './screens/commercial.js?v=11';
+import * as management from './screens/management.js?v=11';
+import * as admin from './screens/admin.js?v=11';
 
 const NAV = [
-  { key: 'clients', label: 'Clients', icon: 'clients', title: 'Clients', sub: 'One record per client, with its contacts and projects' },
-  { key: 'contacts', label: 'Contacts', icon: 'contacts', title: 'Contacts', sub: 'Many contacts per client' },
-  { key: 'projects', label: 'Projects', icon: 'projects', title: 'Projects', sub: 'Project ID: client code / responsible / number — projects are never merged' },
-  { key: 'suppliers', label: 'Suppliers', icon: 'suppliers', title: 'Suppliers', sub: 'Manufacturers we buy from — no supplier codes' },
-  { key: 'visits', label: 'Visits', icon: 'visits', title: 'Visits', sub: 'Visit report: company and contact details, card photo, what happened' },
-  { key: 'reports', label: 'Reports', icon: 'reports', title: 'Reports', sub: 'Same figures as the workbook, plus the daily visit report' },
+  { group: 'nav_main', items: [
+    { key: 'dashboard', label: 'nav_dashboard', icon: '◧' },
+    { key: 'my', label: 'nav_my', icon: '◉' },
+  ] },
+  { group: 'nav_sales', items: [
+    { key: 'clients', label: 'nav_clients', icon: '▤' },
+    { key: 'contacts', label: 'nav_contacts', icon: '☏' },
+    { key: 'projects', label: 'nav_projects', icon: '◆' },
+    { key: 'pipeline', label: 'nav_pipeline', icon: '⤢' },
+    { key: 'followups', label: 'nav_followups', icon: '↻' },
+    { key: 'visits', label: 'nav_visits', icon: '⌖' },
+    { key: 'activities', label: 'nav_activities', icon: '≡' },
+    { key: 'calendar', label: 'nav_calendar', icon: '▦' },
+  ] },
+  { group: 'nav_commercial', items: [
+    { key: 'quotations', label: 'nav_quotations', icon: '❑' },
+    { key: 'suppliers', label: 'nav_suppliers', icon: '⌂' },
+    { key: 'machines', label: 'nav_machines', icon: '⚙' },
+  ] },
+  { group: 'nav_mgmt', items: [
+    { key: 'daily', label: 'nav_daily', icon: '✎' },
+    { key: 'targets', label: 'nav_targets', icon: '◎' },
+    { key: 'reports', label: 'nav_reports', icon: '▥' },
+  ] },
+  { group: 'nav_docs', items: [{ key: 'documents', label: 'nav_documents', icon: '🗀' }] },
+  { group: 'nav_admin', items: [
+    { key: 'admin/users', label: 'nav_users', icon: '☗' },
+    { key: 'admin/settings', label: 'nav_settings', icon: '⚒' },
+    { key: 'admin/audit', label: 'nav_audit', icon: '⧉' },
+    { key: 'admin/data', label: 'nav_data', icon: '⇅' },
+    { key: 'admin/backup', label: 'nav_backup', icon: '⛁' },
+  ] },
 ];
 
-const COUNTS = { clients: 'clients', contacts: 'contacts', projects: 'projects', suppliers: 'suppliers', visits: 'visits' };
+const ROUTES = [
+  ['dashboard', () => dashboard.renderDashboard],
+  ['my', () => dashboard.renderMyWorkspace],
+  ['clients', () => crm.renderClients],
+  ['clients/:id', () => crm.renderClientDetail],
+  ['contacts', () => crm.renderContacts],
+  ['projects', () => projects.renderProjects],
+  ['projects/new', () => projects.renderProjectWizard],
+  ['projects/:id', () => projects.renderProjectDetail],
+  ['pipeline', () => management.renderPipeline],
+  ['followups', () => ops.renderFollowUps],
+  ['visits', () => ops.renderVisits],
+  ['visits/new', () => ops.renderVisitForm],
+  ['visits/:id', () => ops.renderVisitForm],
+  ['activities', () => ops.renderActivities],
+  ['calendar', () => ops.renderCalendar],
+  ['quotations', () => commercial.renderQuotations],
+  ['quotations/:id', () => commercial.renderQuotationDetail],
+  ['suppliers', () => commercial.renderSuppliers],
+  ['suppliers/:id', () => commercial.renderSupplierDetail],
+  ['machines', () => commercial.renderMachines],
+  ['documents', () => commercial.renderDocuments],
+  ['daily', () => management.renderDailyReports],
+  ['targets', () => management.renderTargets],
+  ['reports', () => management.renderReports],
+  ['admin/users', () => admin.renderUsers],
+  ['admin/settings', () => admin.renderSettings],
+  ['admin/audit', () => admin.renderAudit],
+  ['admin/data', () => admin.renderData],
+  ['admin/backup', () => admin.renderBackup],
+  ['search', () => dashboard.renderSearchResults],
+];
 
-const appEl = document.getElementById('app');
-const esc = ui.esc;
+let unread = 0;
 
-const ADMIN_HASH = '#/admin';
-
-function isAdminRoute() {
-  return (location.hash || '').replace(/\?.*$/, '') === ADMIN_HASH;
+function parseHash() {
+  const raw = location.hash.replace(/^#\/?/, '');
+  const [pathPart, queryPart] = raw.split('?');
+  const parts = pathPart.split('/').filter(Boolean);
+  const params = Object.fromEntries(new URLSearchParams(queryPart || ''));
+  for (const [pattern, load] of ROUTES) {
+    const segs = pattern.split('/');
+    if (segs.length !== parts.length) continue;
+    const captured = {};
+    let ok = true;
+    segs.forEach((s, i) => {
+      if (s.startsWith(':')) captured[s.slice(1)] = decodeURIComponent(parts[i]);
+      else if (s !== parts[i]) ok = false;
+    });
+    if (ok) return { route: pattern, key: parts[0], params: { ...captured, ...params }, load };
+  }
+  return { route: '', key: '', params: {}, load: null };
 }
 
-function isDemoSession() {
-  return !!(session.user && session.user.role === 'readonly');
-}
-
-function currentKey() {
-  const raw = (location.hash || '').replace(/^#\/?/, '').split('?')[0];
-  return NAV.some((n) => n.key === raw) ? raw : 'clients';
-}
-
-function renderShell() {
-  const user = session.user || { name: '—', initials: '—', roleLabel: 'User' };
-  appEl.className = '';
-  appEl.innerHTML = `
-    <div class="shell">
-      <aside class="sidebar">
-        <div class="brand">
-          <img src="assets/img/logo-white.svg" alt="MB Engineering — MEPIX">
-          <span class="brand-caption">CRM</span>
-        </div>
-        <nav class="nav" id="nav" aria-label="Screens"></nav>
-        <div class="sidebar-foot">
-          <div class="user-chip" title="Auto sign-in — permissions deferred">
-            <div class="user-avatar">${esc(user.initials || '—')}</div>
-            <div class="user-meta">
-              <span class="user-name">${esc(user.name)}</span>
-              <span class="user-role">${esc(user.roleLabel || '')}</span>
-            </div>
-            ${isDemoSession()
-              ? '<button class="user-lock" type="button" id="admin-link" title="Administrator sign-in">Admin sign-in</button>'
-              : '<button class="user-lock" type="button" id="signout-btn" title="Sign out">Sign out</button>'}
-          </div>
-        </div>
-      </aside>
-      <div class="main">
-        <header class="topbar">
-          <div>
-            <h1 class="page-title" id="page-title"></h1>
-            <p class="page-sub" id="page-sub"></p>
-          </div>
-          <div class="topbar-actions">
-            <button class="btn btn-ghost btn-sm" type="button" id="about-btn">${ui.icon('info')} About</button>
-          </div>
-        </header>
-        <main class="view" id="view"></main>
-      </div>
-    </div>`;
-
-  document.getElementById('about-btn').addEventListener('click', screens.openAbout);
-  document.getElementById('admin-link')?.addEventListener('click', async () => {
-    await store.signOut();
-    location.hash = ADMIN_HASH;
-    renderLogin();
-  });
-  document.getElementById('signout-btn')?.addEventListener('click', async () => {
-    await store.signOut();
-    location.hash = ADMIN_HASH;
-    renderLogin();
-  });
-  renderNav();
-  document.getElementById('nav').addEventListener('click', (e) => {
-    const item = e.target.closest('[data-nav]');
-    if (item) location.hash = `#/${item.dataset.nav}`;
-  });
-  bindView();
-}
-
-function renderNav() {
-  const nav = document.getElementById('nav');
-  if (!nav) return;
-  const counts = store.counts();
-  const active = currentKey();
-  nav.innerHTML = `<div class="nav-label">Screens</div>` + NAV.map((item) => {
-    const n = COUNTS[item.key] ? counts[COUNTS[item.key]] : null;
-    return `<button class="nav-item${item.key === active ? ' is-active' : ''}" type="button" data-nav="${item.key}">
-      ${ui.icon(item.icon)}<span>${esc(item.label)}</span>${n == null ? '' : `<span class="nav-count">${n}</span>`}
-    </button>`;
+function navHtml() {
+  return NAV.map((g) => {
+    if (g.group === 'nav_admin' && !isSuperAdmin()) return '';
+    const items = g.items.map((it) => `<a class="nav-item" href="#/${it.key}" data-nav="${it.key}"><span class="nav-ico">${it.icon}</span><span class="nav-txt">${ui.esc(t(it.label))}</span></a>`).join('');
+    return `<div class="nav-group"><div class="nav-title">${ui.esc(t(g.group))}</div>${items}</div>`;
   }).join('');
 }
 
-function renderRoute() {
-  const key = currentKey();
-  const meta = NAV.find((n) => n.key === key);
-  const title = document.getElementById('page-title');
-  const sub = document.getElementById('page-sub');
-  const view = document.getElementById('view');
-  if (!view) return;
-  title.textContent = meta.title;
-  sub.textContent = meta.sub;
-  document.title = `${meta.title} — MB Engineering CRM`;
-  view.innerHTML = `
-    <div class="demo-note">${ui.icon('info')}
-      <div>${session.user && session.user.role === 'readonly'
-        ? '<strong>Demo access — read-only.</strong> You are viewing the live company data. Every change is refused by the database.'
-        : '<strong>Live data.</strong> Records are stored in the company database and are shared by every signed-in user.'}</div>
-    </div>` + screens.render(key);
-  renderNav();
-}
-
-const debouncedSearch = ui.debounce((key, value) => screens.setQuery(key, value), 180);
-
-function bindView() {
-  const view = document.getElementById('view');
-
-  view.addEventListener('click', async (e) => {
-    const btn = e.target.closest('[data-action]');
-    if (!btn) return;
-    const key = currentKey();
-    switch (btn.dataset.action) {
-      case 'new': screens.openForm(key, null); break;
-      case 'row': screens.openDetail(key, btn.dataset.id); break;
-      case 'filter': screens.setFilter(key, btn.dataset.value || ''); break;
-      case 'report-refresh': {
-        const d = document.getElementById('report-date');
-        screens.setReportDate(d ? d.value : '');
-        ui.toast('Report updated');
-        break;
-      }
-      case 'report-copy': {
-        const ok = await ui.copyText(screens.currentReportText());
-        ui.toast(ok ? 'Report copied' : 'Copy failed — select the text and copy it manually', ok ? 'ok' : 'error');
-        break;
-      }
-      case 'export': await exportData(); break;
-      case 'import': document.getElementById('import-file')?.click(); break;
-      default: break;
-    }
-  });
-
-  view.addEventListener('input', (e) => {
-    const key = currentKey();
-    if (e.target.id === 'q') debouncedSearch(key, e.target.value);
-    if (e.target.id === 'report-date') screens.setReportDate(e.target.value);
-  });
-
-  view.addEventListener('change', async (e) => {
-    if (e.target.id !== 'import-file') return;
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    try {
-      const payload = JSON.parse(await file.text());
-      await store.importData(payload);
-      ui.toast('Backup imported');
-      renderRoute();
-    } catch (err) {
-      console.error(err);
-      ui.toast(err.message || 'Import failed', 'error');
-    } finally { e.target.value = ''; }
-  });
-}
-
-async function exportData() {
-  const payload = await store.exportData();
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `mb-crm-backup-${ui.todayISO()}.json`;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
-  ui.toast('Backup exported');
-}
-
-
-
-function renderLogin(message) {
-  appEl.className = 'boot';
-  appEl.innerHTML = `
-    <div class="boot-inner login-card">
-      <img class="boot-logo" src="assets/img/logo-white.svg" alt="MB Engineering — MEPIX">
-      <h1 style="font-size:18px;margin:14px 0 4px;color:#FFFFFF">Administrator sign-in</h1>
-      <p class="boot-text" style="margin-bottom:14px">Use your own account. The demo view is read-only.</p>
-      <form id="login-form" style="display:grid;gap:10px;text-align:right">
-        <label style="font-size:12.5px;color:#BCC0C7">Email
-          <input id="login-email" type="email" required autocomplete="username"
-                 style="width:100%;margin-top:4px;padding:10px 12px;border:1px solid #D5DCE4;border-radius:8px;font:inherit">
-        </label>
-        <label style="font-size:12.5px;color:#BCC0C7">Password
-          <span style="position:relative;display:block;margin-top:4px">
-            <input id="login-password" type="password" required autocomplete="current-password"
-                   style="width:100%;padding:10px 44px 10px 12px;border:1px solid #D5DCE4;border-radius:8px;font:inherit;box-sizing:border-box">
-            <button id="toggle-password" type="button" aria-label="Show password" aria-pressed="false" title="Show password"
-                    style="position:absolute;top:50%;right:4px;transform:translateY(-50%);width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;cursor:pointer;color:#5A6674;border-radius:6px;padding:0">
-              <svg id="eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>
-              <svg id="eye-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/><path d="M3 3l18 18"/></svg>
-            </button>
-          </span>
-        </label>
-        <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:#BCC0C7;cursor:pointer">
-          <input id="login-remember" type="checkbox" style="width:16px;height:16px;margin:0;accent-color:#00142D;flex:0 0 auto">
-          <span>Remember my login details</span>
-        </label>
-        <p id="login-error" style="color:#FFB4AB;font-size:12.5px;min-height:18px;margin:0">${esc(message || '')}</p>
-        <button class="btn btn-primary" type="submit" style="justify-content:center">Sign in</button>
-      </form>
-      <div style="margin-top:16px">
-        <button id="back-to-demo" type="button" style="background:none;border:0;padding:0;font:inherit;font-size:12px;color:#BCC0C7;cursor:pointer">← Back to the CRM (demo view)</button>
+function shellHtml() {
+  const u = me();
+  return `
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#/dashboard">
+        <img src="assets/img/logo-white.svg" alt="MEPiX" class="brand-logo">
+        <span class="brand-env">${ui.esc(t('dev_badge'))}</span>
+      </a>
+      <nav class="nav">${navHtml()}</nav>
+      <div class="sidebar-foot">
+        <button class="lang-btn" id="langBtn">${lang() === 'en' ? 'العربية' : 'English'}</button>
+        <span class="ver">v${config.version}</span>
       </div>
-    </div>`;
-
-  const pwInput = document.getElementById('login-password');
-  const eyeBtn = document.getElementById('toggle-password');
-  const eyeOpen = document.getElementById('eye-open');
-  const eyeOff = document.getElementById('eye-off');
-  eyeBtn.addEventListener('click', () => {
-    const show = pwInput.type === 'password';
-    pwInput.type = show ? 'text' : 'password';
-    eyeBtn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
-    eyeBtn.setAttribute('title', show ? 'Hide password' : 'Show password');
-    eyeBtn.setAttribute('aria-pressed', show ? 'true' : 'false');
-    eyeOpen.style.display = show ? 'none' : '';
-    eyeOff.style.display = show ? '' : 'none';
-    pwInput.focus();
-  });
-
-  const rememberBox = document.getElementById('login-remember');
-  rememberBox.checked = auth.isRemembered();
-  rememberBox.addEventListener('change', () => auth.setRemember(rememberBox.checked));
-
-  document.getElementById('back-to-demo').addEventListener('click', async () => {
-    await store.signOut();
-    location.hash = '#/projects';
-    await enterDemo();
-  });
-
-  document.getElementById('login-form').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const btn = e.target.querySelector('button[type=submit]');
-    const err = document.getElementById('login-error');
-    err.textContent = '';
-    auth.sessionOnly = false;
-    auth.setRemember(rememberBox.checked);
-    btn.disabled = true;
-    btn.textContent = 'Signing in…';
-    try {
-      await store.signIn(document.getElementById('login-email').value.trim(), document.getElementById('login-password').value);
-      if (location.hash === ADMIN_HASH) location.hash = '#/projects';
-      showApp();
-    } catch (ex) {
-      err.textContent = ex.message || 'Sign-in failed';
-      btn.disabled = false;
-      btn.textContent = 'Sign in';
-    }
-  });
-}
-
-function renderNotConfigured() {
-  appEl.className = 'boot';
-  appEl.innerHTML = `<div class="boot-inner">
-    <img class="boot-logo" src="assets/img/logo-white.svg" alt="MB Engineering — MEPIX">
-    <p class="boot-text">The database is not configured yet (assets/js/config.js).</p>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+        <div class="search-box">
+          <input id="globalSearch" type="search" placeholder="${ui.esc(t('search_all'))}" autocomplete="off">
+          <div class="search-results" id="searchResults"></div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" id="notifBtn" aria-label="${ui.esc(t('notifications'))}">🔔<span class="notif-dot" id="notifDot" hidden></span></button>
+          <div class="user-chip" id="userChip">
+            <span class="avatar">${ui.esc(u?.initials || '—')}</span>
+            <span class="user-meta"><b>${ui.esc(u?.display_name || '')}</b><small>${ui.esc(t(u?.role || 'readonly'))}</small></span>
+          </div>
+          <div class="menu-pop" id="userMenu" hidden>
+            <div class="menu-head">${ui.esc(u?.email || '')}</div>
+            <button data-act="profile">${ui.esc(t('profile'))}</button>
+            <button data-act="logout">${ui.esc(t('sign_out'))}</button>
+          </div>
+        </div>
+      </header>
+      <main class="content" id="content"></main>
+    </div>
+    <div class="scrim" id="scrim"></div>
+  </div>
+  <div class="notif-panel" id="notifPanel" hidden>
+    <header><h3>${ui.esc(t('notifications'))}</h3><button class="btn sm ghost" id="markAllRead">${ui.esc(t('mark_all_read'))}</button></header>
+    <div class="notif-list" id="notifList"></div>
   </div>`;
 }
 
-function showApp() {
-  renderShell();
-  renderRoute();
-  if (!location.hash || isAdminRoute()) location.hash = '#/projects';
-}
+function wireShell() {
+  const menuBtn = document.getElementById('menuBtn');
+  const sidebar = document.getElementById('sidebar');
+  const scrim = document.getElementById('scrim');
+  const closeNav = () => { sidebar.classList.remove('open'); scrim.classList.remove('show'); };
+  menuBtn?.addEventListener('click', () => { sidebar.classList.toggle('open'); scrim.classList.toggle('show'); });
+  scrim?.addEventListener('click', closeNav);
+  document.querySelectorAll('.nav-item').forEach((a) => a.addEventListener('click', closeNav));
 
-async function enterDemo() {
-  const cfg = window.CRM_CONFIG || {};
-  appEl.className = 'boot';
-  appEl.innerHTML = `<div class="boot-inner">
-    <img class="boot-logo" src="assets/img/logo-white.svg" alt="MB Engineering — MEPIX">
-    <p class="boot-text">Opening the CRM…</p>
-  </div>`;
-  if (!cfg.demoEmail || !cfg.demoPassword) {
-    renderLogin('The demo account is not configured.');
-    return;
-  }
-  try {
-    auth.sessionOnly = true;
-    await store.signIn(cfg.demoEmail, cfg.demoPassword);
-    showApp();
-  } catch (ex) {
-    renderLogin('Demo access is unavailable right now. ' + (ex.message || ''));
-  }
-}
+  document.getElementById('langBtn')?.addEventListener('click', () => {
+    setLang(lang() === 'en' ? 'ar' : 'en');
+    render();
+  });
 
-function onRouteChange() {
-  if (isAdminRoute()) {
-    if (session.isAuthenticated && !isDemoSession()) { renderRoute(); return; }
-    renderLogin();
-    return;
-  }
-  if (session.isAuthenticated) renderRoute();
-}
-
-async function boot() {
-  try {
-    await store.init();
-    if (!store.configured) { renderNotConfigured(); return; }
-    document.addEventListener('crm:changed', () => {
-      renderNav();
-      if (currentKey() === 'reports') screens.setReportDate(document.getElementById('report-date')?.value || '');
+  const chip = document.getElementById('userChip');
+  const menu = document.getElementById('userMenu');
+  chip?.addEventListener('click', (e) => { e.stopPropagation(); menu.hidden = !menu.hidden; });
+  document.addEventListener('click', () => { if (menu) menu.hidden = true; });
+  menu?.querySelector('[data-act="logout"]')?.addEventListener('click', async () => {
+    await auth.signOut();
+    location.hash = '';
+    render();
+  });
+  menu?.querySelector('[data-act="profile"]')?.addEventListener('click', () => {
+    const u = me();
+    ui.modal({
+      title: t('profile'), size: 'sm',
+      body: `<div class="kv-list">
+        <div><span>${ui.esc(t('name'))}</span><b>${ui.esc(u.display_name)}</b></div>
+        <div><span>${ui.esc(t('email_address'))}</span><b>${ui.esc(u.email)}</b></div>
+        <div><span>${ui.esc(t('role'))}</span><b>${ui.esc(t(u.role))}</b></div>
+        <div><span>${ui.esc(t('initials'))}</span><b>${ui.esc(u.initials)}</b></div>
+        <div><span>${ui.esc(t('remember'))}</span><b>${remember.get() ? t('yes') : t('no')}</b></div>
+      </div>`,
+      actions: [{ label: t('close'), kind: 'ghost' }],
     });
-    store.onChange(() => renderNav());
-    window.addEventListener('hashchange', onRouteChange);
+  });
 
-    if (session.isAuthenticated && !(isDemoSession() && isAdminRoute())) {
-      showApp();
+  wireSearch();
+  wireNotifications();
+}
+
+function wireSearch() {
+  const input = document.getElementById('globalSearch');
+  const box = document.getElementById('searchResults');
+  if (!input) return;
+  const run = ui.debounce(async () => {
+    const q = input.value.trim();
+    if (q.length < 2) { box.classList.remove('show'); box.innerHTML = ''; return; }
+    try {
+      const rows = await db.select('rpc/global_search', {}).catch(() => null); // not used
+      const res = await (await import('./api.js')).rpc('global_search', { p_q: q });
+      if (!res || !res.length) { box.innerHTML = `<div class="sr-empty">${ui.esc(t('no_results'))}</div>`; box.classList.add('show'); return; }
+      box.innerHTML = res.map((r) => `<a class="sr-item" href="#/${r.screen}${r.kind === 'client' ? '/' + r.id : r.kind === 'project' ? '/' + r.id : ''}">
+        <span class="sr-kind">${ui.esc(r.kind)}</span>
+        <span class="sr-label">${ui.esc(r.label)}</span>
+        <span class="sr-sub">${ui.esc(r.sub || '')}</span></a>`).join('');
+      box.classList.add('show');
+    } catch (e) { box.classList.remove('show'); }
+  }, 280);
+  input.addEventListener('input', run);
+  input.addEventListener('focus', () => { if (box.innerHTML) box.classList.add('show'); });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.search-box')) box.classList.remove('show'); });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { const first = box.querySelector('a'); if (first) { location.hash = first.getAttribute('href'); box.classList.remove('show'); input.value = ''; } }
+  });
+}
+
+async function wireNotifications() {
+  const btn = document.getElementById('notifBtn');
+  const panel = document.getElementById('notifPanel');
+  const list = document.getElementById('notifList');
+  const dot = document.getElementById('notifDot');
+  const load = async () => {
+    try {
+      const rows = await db.select('notifications', { filter: { user_id: `eq.${me().id}` }, order: 'created_at.desc', limit: 30 });
+      unread = rows.filter((r) => !r.read_at).length;
+      if (dot) dot.hidden = unread === 0;
+      list.innerHTML = rows.length ? rows.map((n) => `<div class="notif ${n.read_at ? '' : 'unread'}" data-id="${n.id}" data-entity="${n.entity_type || ''}" data-eid="${n.entity_id || ''}">
+          <b>${ui.esc(n.title)}</b><p>${ui.esc(n.body || '')}</p><small>${ui.fmtDateTime(n.created_at)}</small></div>`).join('')
+        : `<p class="muted small pad">${ui.esc(t('no_notifications'))}</p>`;
+      list.querySelectorAll('.notif').forEach((n) => n.addEventListener('click', async () => {
+        if (n.classList.contains('unread')) { await db.update('notifications', n.dataset.id, { read_at: new Date().toISOString() }).catch(() => {}); n.classList.remove('unread'); }
+        const map = { project: 'projects', visit: 'visits', quotation: 'quotations', customer: 'clients' };
+        if (map[n.dataset.entity] && n.dataset.eid) location.hash = `#/${map[n.dataset.entity]}/${n.dataset.eid}`;
+        panel.hidden = true;
+      }));
+    } catch (e) { /* notifications are optional */ }
+  };
+  btn?.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    panel.hidden = !panel.hidden;
+    if (!panel.hidden) await load();
+  });
+  document.addEventListener('click', (e) => { if (!e.target.closest('#notifPanel') && !e.target.closest('#notifBtn')) panel.hidden = true; });
+  document.getElementById('markAllRead')?.addEventListener('click', async () => {
+    const rows = await db.select('notifications', { filter: { user_id: `eq.${me().id}`, read_at: 'is.null' } });
+    await Promise.all(rows.map((r) => db.update('notifications', r.id, { read_at: new Date().toISOString() }).catch(() => {})));
+    await load();
+  });
+  await load();
+}
+
+function setActiveNav(key) {
+  document.querySelectorAll('.nav-item').forEach((a) => {
+    const k = a.dataset.nav;
+    a.classList.toggle('active', k === key || (key.startsWith('admin') && k === key));
+  });
+}
+
+async function render() {
+  const app = document.getElementById('app');
+  if (!auth.isAuthenticated) {
+    const inv = location.hash.match(/^#\/invite\/(.+)$/);
+    const wantsLogin = /login/.test(location.hash) || /login/.test(location.search);
+    if (!auth.isAuthenticated) {
+      app.className = '';
+      app.innerHTML = '';
+      if (inv) await authScreen.renderInvite(app, inv[1]);
+      else authScreen.renderLogin(app);
       return;
     }
-    if (isAdminRoute()) { renderLogin(); return; }
-    // The public root opens straight into the read-only demo session.
-    await enterDemo();
-  } catch (err) {
-    console.error(err);
-    appEl.className = 'boot';
-    appEl.innerHTML = `<div class="boot-inner">
-      <img class="boot-logo" src="assets/img/logo-white.svg" alt="MB Engineering — MEPIX">
-      <p class="boot-text">Could not start: ${esc(err.message || err)}</p>
-      <p class="boot-text" style="margin-top:8px">Reload the page or open it in another browser.</p>
-    </div>`;
   }
+  if (!state.user) {
+    app.className = 'boot';
+    app.innerHTML = `<div class="boot-inner"><img class="boot-logo" src="assets/img/logo-white.svg" alt=""><p class="boot-text">${ui.esc(t('loading'))}</p></div>`;
+    try { await loadSession(); } catch (e) { /* handled below */ }
+    if (!state.user) {
+      const tried = auth.email || '';
+      app.innerHTML = `<div class="boot-inner">
+        <img class="boot-logo" src="assets/img/logo-white.svg" alt="">
+        <p class="boot-msg">${ui.esc(t('no_account'))}</p>
+        ${tried ? `<p class="boot-sub">${ui.esc(tried)}</p>` : ''}
+        <div class="boot-actions">
+          <button class="btn" id="bootOut">${ui.esc(t('sign_out'))}</button>
+          <button class="btn gold" id="bootRetry">${ui.esc(t('retry'))}</button>
+        </div>
+      </div>`;
+      app.querySelector('#bootOut')?.addEventListener('click', async () => { try { await auth.signOut(); } catch (e) {} location.hash = '#/login'; location.reload(); });
+      app.querySelector('#bootRetry')?.addEventListener('click', () => location.reload());
+      return;
+    }
+    await loadRefs();
+  }
+  document.documentElement.dir = dir();
+  const current = parseHash();
+  const isFirst = !document.querySelector('.shell');
+  if (isFirst) {
+    app.className = '';
+    app.innerHTML = shellHtml();
+    wireShell();
+  } else {
+    document.querySelector('.nav')?.replaceChildren();
+    document.querySelector('.nav')?.insertAdjacentHTML('beforeend', navHtml());
+  }
+  setActiveNav(current.key);
+  const content = document.getElementById('content');
+  content.innerHTML = `<div class="page-loading">${ui.esc(t('loading'))}</div>`;
+  const target = current.load ? current.load() : dashboard.renderDashboard;
+  try {
+    await target(content, current.params);
+  } catch (e) {
+    console.error(e);
+    content.innerHTML = `<div class="panel"><h2>${ui.esc(t('something_wrong'))}</h2><p class="muted">${ui.esc(e.message || '')}</p>
+      <button class="btn primary" onclick="location.reload()">${ui.esc(t('retry'))}</button></div>`;
+  }
+  window.scrollTo({ top: 0 });
 }
 
-boot();
+window.addEventListener('hashchange', render);
+window.addEventListener('DOMContentLoaded', async () => {
+  const qLang = new URLSearchParams(location.search).get('lang');
+  if (qLang && LANGS[qLang]) setLang(qLang);
+  else setLang(lang());
+  auth.load();
+  const inviteMatch = location.hash.match(/^#\/invite\/(.+)$/);
+  if (inviteMatch) {
+    await authScreen.renderInvite(document.getElementById('app'), inviteMatch[1]);
+    return;
+  }
+  await render();
+});
+
+export { render };

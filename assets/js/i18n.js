@@ -34,7 +34,7 @@ const en = {
   // auth
   sign_in: 'Sign in', email_address: 'Email address', password: 'Password', remember: 'Keep me signed in',
   sign_out: 'Sign out', demo_login: 'Open the read-only demo', signing_in: 'Signing in…',
-  bad_credentials: 'Wrong email or password', no_account: 'Accounts are created by a system administrator.',
+  bad_credentials: 'Wrong email or password', no_account: 'This email has no CRM account yet. Ask the system administrator to add it, or sign out and use your company address.',
   set_password: 'Set your password', new_password: 'New password', repeat_password: 'Repeat password',
   password_hint: 'At least 10 characters', password_mismatch: 'The two passwords do not match',
   invite_invalid: 'This link is no longer valid. Ask an administrator for a new one.',
@@ -172,7 +172,7 @@ const ar = {
   something_wrong: 'حدث خطأ', retry: 'حاول مرة أخرى', unsaved: 'فيه تغييرات غير محفوظة',
   sign_in: 'تسجيل الدخول', email_address: 'الإيميل', password: 'الباسورد', remember: 'خليني مسجل',
   sign_out: 'خروج', demo_login: 'الدخول على الديمو (قراءة فقط)', signing_in: 'جار الدخول…',
-  bad_credentials: 'الإيميل أو الباسورد غير صحيح', no_account: 'الحسابات بتتعمل من مسؤول النظام.',
+  bad_credentials: 'الإيميل أو الباسورد غير صحيح', no_account: 'الإيميل ده مش مربوط بحساب على النظام. اطلب من مسؤول النظام إضافته، أو اخرج وادخل بإيميل الشركة.',
   set_password: 'حدد الباسورد', new_password: 'باسورد جديد', repeat_password: 'تأكيد الباسورد',
   password_hint: '10 حروف على الأقل', password_mismatch: 'الباسوردين مش متطابقين',
   invite_invalid: 'اللينك ده انتهى. اطلب لينك جديد من المسؤول.',

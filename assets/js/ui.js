@@ -1,175 +1,283 @@
-// ui.js — formatting, icons, modals, toasts.
+// ui.js — shared interface helpers: formatting, tables, dialogs, forms, toasts.
+import { t, locale, dir } from './i18n.js?v=11';
 
-export function esc(value) {
-  return String(value == null ? '' : value)
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-}
+const EYE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5 5.5 12 5.5 22.5 12 22.5 12 19 18.5 12 18.5 1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>';
+const EYE_OFF = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 6.1A9.7 9.7 0 0 1 12 6c7 0 10.5 6 10.5 6a17 17 0 0 1-3.3 4"/><path d="M6.3 7.8A16.6 16.6 0 0 0 1.5 12S5 18 12 18c1.4 0 2.7-.2 3.8-.6"/></svg>';
+document.addEventListener('click', (ev) => {
+  const b = ev.target && ev.target.closest ? ev.target.closest('.pw-eye') : null;
+  if (!b) return;
+  ev.preventDefault();
+  const box = b.parentElement; const inp = box && box.querySelector('input');
+  if (!inp) return;
+  const show = inp.type === 'password';
+  inp.type = show ? 'text' : 'password';
+  b.innerHTML = show ? EYE_OFF : EYE;
+  b.classList.toggle('on', show);
+  b.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+});
 
-const longFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-const numFmt = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-export function parseDate(iso) {
-  if (!iso) return null;
-  const d = new Date(String(iso).slice(0, 10) + 'T00:00:00');
-  return Number.isNaN(d.getTime()) ? null : d;
-}
-
-export function fmtDate(iso) {
-  const d = parseDate(iso);
-  return d ? longFmt.format(d) : '—';
-}
-
-export function fmtShort(iso) {
-  const d = parseDate(iso);
+export const fmtDate = (d) => {
   if (!d) return '—';
-  const dd = String(d.getDate()).padStart(2, '0');
-  const mm = String(d.getMonth() + 1).padStart(2, '0');
-  return `${dd}/${mm}/${d.getFullYear()}`;
-}
-
-export function fmtNum(n) { return n == null || n === '' ? '—' : numFmt.format(Number(n)); }
-
-export function fmtMoney(value, currency) {
-  if (value == null || value === '') return '—';
-  return `${numFmt.format(Number(value))}${currency ? ' ' + currency : ''}`;
-}
-
-export function todayISO() {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-}
-
-export function dayDiff(isoA, isoB) {
-  const a = parseDate(isoA); const b = parseDate(isoB);
-  if (!a || !b) return null;
-  return Math.round((a - b) / 86400000);
-}
-
-export function debounce(fn, wait = 200) {
-  let t = null;
-  return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), wait); };
-}
-
-const TONES = {
-  'New Project': 'blue', 'Initial Discussion': 'blue', 'Technical Evaluation': 'blue',
-  'Offer Requested': 'gold', 'Offer Sent': 'gold', 'Negotiation': 'gold',
-  'Order Won': 'green', 'Under Execution': 'teal', 'Delivered': 'teal',
-  'Closed – Won': 'green', 'Closed – Lost': 'red', 'On Hold': 'gray',
-  High: 'red', Medium: 'gold', Low: 'gray',
-  Overdue: 'red', 'Due soon': 'gold', Scheduled: 'green', Closed: 'gray', 'No follow-up set': 'gray',
+  const dt = typeof d === 'string' ? new Date(d.length <= 10 ? d + 'T00:00:00' : d) : d;
+  if (isNaN(dt)) return '—';
+  return dt.toLocaleDateString(locale(), { day: '2-digit', month: 'short', year: 'numeric' });
 };
-
-export function badge(label, toneOverride) {
-  if (!label) return '<span class="badge badge-gray">—</span>';
-  const tone = toneOverride || TONES[label] || 'gray';
-  return `<span class="badge badge-${tone}">${esc(label)}</span>`;
-}
-
-const PATHS = {
-  clients: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
-  contacts: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
-  projects: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
-  suppliers: '<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/>',
-  visits: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
-  reports: '<path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="4" width="3" height="14"/>',
-  search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
-  plus: '<path d="M12 5v14M5 12h14"/>',
-  edit: '<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/>',
-  trash: '<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
-  close: '<path d="M18 6 6 18M6 6l12 12"/>',
-  check: '<path d="M20 6 9 17l-5-5"/>',
-  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
-  copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
-  download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/>',
-  upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/>',
-  refresh: '<path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/>',
-  inbox: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
-  alert: '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/>',
-  camera: '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
-  card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/>',
+export const fmtDateTime = (d) => {
+  if (!d) return '—';
+  const dt = new Date(d);
+  if (isNaN(dt)) return '—';
+  return dt.toLocaleString(locale(), { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 };
+export const fmtNum = (n, digits = 0) => (n === null || n === undefined || n === '' ? '—' : Number(n).toLocaleString(locale(), { minimumFractionDigits: digits, maximumFractionDigits: digits }));
+export const fmtMoney = (v, ccy) => {
+  if (v === null || v === undefined || v === '') return '—';
+  const n = Number(v);
+  const sym = { USD: '$', EUR: '€', EGP: 'E£' }[ccy] || '';
+  return `${sym}${n.toLocaleString(locale(), { maximumFractionDigits: 0 })}`;
+};
+export const today = () => new Date().toISOString().slice(0, 10);
+export const monthStart = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1).toISOString().slice(0, 10); };
+export const addDays = (dateStr, n) => { const d = new Date(dateStr + 'T00:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
 
-export function icon(name, cls = '') {
-  const p = PATHS[name] || PATHS.info;
-  return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+export function toast(message, type = 'ok', ms = 3800) {
+  let box = document.querySelector('.toast-stack');
+  if (!box) { box = document.createElement('div'); box.className = 'toast-stack'; document.body.appendChild(box); }
+  const node = document.createElement('div');
+  node.className = `toast toast-${type}`;
+  node.innerHTML = `<span class="toast-dot"></span><span>${esc(message)}</span>`;
+  box.appendChild(node);
+  setTimeout(() => { node.classList.add('out'); setTimeout(() => node.remove(), 300); }, ms);
 }
 
-let toastHost = null;
-export function toast(message, type = 'ok') {
-  if (!toastHost) { toastHost = document.createElement('div'); toastHost.className = 'toast-host'; document.body.appendChild(toastHost); }
-  const el = document.createElement('div');
-  el.className = `toast${type === 'error' ? ' is-error' : ''}`;
-  el.innerHTML = `${icon(type === 'error' ? 'alert' : 'check')}<span>${esc(message)}</span>`;
-  toastHost.appendChild(el);
-  setTimeout(() => { el.style.transition = 'opacity .25s ease'; el.style.opacity = '0'; setTimeout(() => el.remove(), 260); }, 2600);
-}
-
-export function openModal({ title, sub = '', body, footer = '', wide = false, onMount }) {
-  const backdrop = document.createElement('div');
-  backdrop.className = 'modal-backdrop';
-  backdrop.innerHTML = `
-    <div class="modal${wide ? ' modal-wide' : ''}" role="dialog" aria-modal="true" aria-label="${esc(title)}">
-      <div class="modal-head">
-        <div><div class="modal-title">${esc(title)}</div>${sub ? `<div class="modal-sub">${esc(sub)}</div>` : ''}</div>
-        <button class="modal-close" type="button" data-close aria-label="Close">${icon('close')}</button>
-      </div>
+export function modal({ title, body, actions = [], size = 'md', onClose }) {
+  const wrap = document.createElement('div');
+  wrap.className = 'modal-wrap';
+  wrap.innerHTML = `
+    <div class="modal modal-${size}" role="dialog" aria-modal="true">
+      <header class="modal-head">
+        <h2>${esc(title)}</h2>
+        <button class="icon-btn" data-close aria-label="${esc(t('close'))}">✕</button>
+      </header>
       <div class="modal-body">${body}</div>
-      ${footer ? `<div class="modal-foot">${footer}</div>` : ''}
+      <footer class="modal-foot"></footer>
     </div>`;
-  document.body.appendChild(backdrop);
-  document.body.style.overflow = 'hidden';
-  const close = () => { backdrop.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', onKey); };
-  const onKey = (e) => { if (e.key === 'Escape') close(); };
-  document.addEventListener('keydown', onKey);
-  backdrop.addEventListener('click', (e) => { if (e.target === backdrop || e.target.closest('[data-close]')) close(); });
-  if (onMount) onMount(backdrop, close);
-  return { root: backdrop, close };
+  const foot = wrap.querySelector('.modal-foot');
+  const close = () => { wrap.classList.add('out'); setTimeout(() => wrap.remove(), 180); onClose && onClose(); };
+  actions.forEach((a) => {
+    const b = document.createElement('button');
+    b.className = `btn ${a.kind || 'ghost'}`;
+    b.textContent = a.label;
+    b.onclick = () => a.onClick ? a.onClick({ close, root: wrap }) : close();
+    foot.appendChild(b);
+  });
+  if (!actions.length) foot.remove();
+  wrap.querySelector('[data-close]').onclick = close;
+  wrap.addEventListener('click', (e) => { if (e.target === wrap) close(); });
+  document.body.appendChild(wrap);
+  return { close, root: wrap };
 }
 
-export function confirmDialog({ title = 'Confirm', message, confirmLabel = 'Confirm', danger = false }) {
+export function confirmDialog(message, title) {
   return new Promise((resolve) => {
-    const { root, close } = openModal({
-      title,
-      body: `<p style="font-size:13.5px;line-height:1.8;color:#22303F">${esc(message)}</p>`,
-      footer: `<button class="btn btn-ghost" type="button" data-cancel>Cancel</button>
-               <button class="btn ${danger ? 'btn-danger' : 'btn-primary'}" type="button" data-ok>${esc(confirmLabel)}</button>`,
+    const m = modal({
+      title: title || t('confirm_delete'), body: `<p class="muted">${esc(message)}</p>`, size: 'sm',
+      actions: [
+        { label: t('cancel'), kind: 'ghost', onClick: ({ close }) => { close(); resolve(false); } },
+        { label: t('save'), kind: 'primary', onClick: ({ close }) => { close(); resolve(true); } },
+      ],
+      onClose: () => resolve(false),
     });
-    root.querySelector('[data-cancel]').addEventListener('click', () => { close(); resolve(false); });
-    root.querySelector('[data-ok]').addEventListener('click', () => { close(); resolve(true); });
+    return m;
   });
 }
 
-export async function copyText(text) {
-  try { await navigator.clipboard.writeText(text); return true; }
-  catch (e) {
-    const ta = document.createElement('textarea');
-    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.select();
-    let ok = false;
-    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
-    ta.remove(); return ok;
-  }
+export function badge(text, tone = 'neutral') {
+  return `<span class="badge badge-${tone}">${esc(text)}</span>`;
+}
+export function stageTone(stage) {
+  const s = (stage || '').toLowerCase();
+  if (s.includes('won')) return 'green';
+  if (s.includes('lost')) return 'red';
+  if (s.includes('hold')) return 'amber';
+  if (s.includes('negotiation')) return 'gold';
+  if (s.includes('offer') || s.includes('technical') || s.includes('evaluation')) return 'blue';
+  return 'neutral';
+}
+export function priorityTone(p) {
+  return { Critical: 'red', High: 'amber', Medium: 'blue', Low: 'neutral' }[p] || 'neutral';
+}
+export function healthTone(h) {
+  return { Healthy: 'green', 'Needs Attention': 'amber', 'At Risk': 'red', Overdue: 'red', Won: 'green', Lost: 'neutral', Archived: 'neutral' }[h] || 'neutral';
 }
 
-// Read an image file, downscale it and return a JPEG data URL (kept in IndexedDB).
-export function readImageFile(file, maxSide = 1400) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onerror = () => reject(new Error('Could not read the image'));
-    reader.onload = () => {
-      const img = new Image();
-      img.onerror = () => reject(new Error('Could not open the image'));
-      img.onload = () => {
-        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.round(img.width * scale);
-        canvas.height = Math.round(img.height * scale);
-        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-        resolve(canvas.toDataURL('image/jpeg', 0.82));
-      };
-      img.src = reader.result;
-    };
-    reader.readAsDataURL(file);
+export function table({ columns, rows, empty, onRow, rowClass }) {
+  if (!rows || !rows.length) return emptyState(empty || t('no_results'));
+  const head = columns.map((c) => `<th class="${c.align || ''}${c.hideSm ? ' hide-sm' : ''}">${esc(c.label)}</th>`).join('');
+  const body = rows.map((r, i) => {
+    const tds = columns.map((c) => `<td class="${c.align || ''}${c.hideSm ? ' hide-sm' : ''}">${c.render ? c.render(r, i) : esc(r[c.key] ?? '—')}</td>`).join('');
+    return `<tr data-i="${i}" class="${rowClass ? rowClass(r) : ''}">${tds}</tr>`;
+  }).join('');
+  return `<div class="table-wrap"><table class="data"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+}
+
+export function bindTable(root, onRow) {
+  if (!onRow) return;
+  root.querySelectorAll('table.data tbody tr').forEach((tr) => {
+    tr.addEventListener('click', (e) => {
+      if (e.target.closest('a,button,input,select')) return;
+      onRow(Number(tr.dataset.i));
+    });
   });
+}
+
+export function pager({ page, pageSize, count, id = 'pager' }) {
+  const pages = Math.max(1, Math.ceil((count || 0) / pageSize));
+  const from = count ? (page - 1) * pageSize + 1 : 0;
+  const to = Math.min(count || 0, page * pageSize);
+  return `<div class="pager" id="${id}">
+    <span class="muted">${esc(t('showing'))} ${from}–${to} ${esc(t('of'))} ${count || 0}</span>
+    <div class="pager-btns">
+      <button class="btn sm ghost" data-page="${page - 1}" ${page <= 1 ? 'disabled' : ''}>${esc(t('prev'))}</button>
+      <span class="page-num">${page} / ${pages}</span>
+      <button class="btn sm ghost" data-page="${page + 1}" ${page >= pages ? 'disabled' : ''}>${esc(t('next'))}</button>
+    </div>
+  </div>`;
+}
+
+export function emptyState(text, icon = '▤') {
+  return `<div class="empty"><div class="empty-icon">${icon}</div><p>${esc(text)}</p></div>`;
+}
+
+export function kpi(label, value, sub, tone = '') {
+  return `<div class="kpi ${tone}"><div class="kpi-label">${esc(label)}</div><div class="kpi-value">${value}</div>${sub ? `<div class="kpi-sub">${sub}</div>` : ''}</div>`;
+}
+
+export function card(title, bodyHtml, actionsHtml = '', cls = '') {
+  return `<section class="card ${cls}"><header class="card-head"><h3>${esc(title)}</h3>${actionsHtml ? `<div class="card-actions">${actionsHtml}</div>` : ''}</header><div class="card-body">${bodyHtml}</div></section>`;
+}
+
+export function field({ name, label, type = 'text', value = '', options = [], required = false, placeholder = '', rows = 3, hint = '', step, min, max, disabled }) {
+  const id = `f_${name}`;
+  const lab = `<label for="${id}">${esc(label)}${required ? ' <span class="req">*</span>' : ''}</label>`;
+  let input;
+  if (type === 'textarea') input = `<textarea id="${id}" name="${name}" rows="${rows}" placeholder="${esc(placeholder)}" ${disabled ? 'disabled' : ''}>${esc(value ?? '')}</textarea>`;
+  else if (type === 'select') {
+    const opts = options.map((o) => {
+      const v = typeof o === 'string' ? o : o.value;
+      const l = typeof o === 'string' ? o : o.label;
+      return `<option value="${esc(v)}" ${String(v) === String(value ?? '') ? 'selected' : ''}>${esc(l)}</option>`;
+    }).join('');
+    input = `<select id="${id}" name="${name}" ${disabled ? 'disabled' : ''}>${opts}</select>`;
+  } else if (type === 'checkbox') {
+    input = `<label class="switch"><input id="${id}" name="${name}" type="checkbox" ${value ? 'checked' : ''}><span></span></label>`;
+  } else if (type === 'password') input = `<div class="pw"><input id="${id}" name="${name}" type="password" value="${esc(value ?? '')}" placeholder="${esc(placeholder)}" autocomplete="new-password" ${disabled ? 'disabled' : ''}><button type="button" class="pw-eye" tabindex="-1" aria-label="Show password" title="Show password">${EYE}</button></div>`;
+  else input = `<input id="${id}" name="${name}" type="${type}" value="${esc(value ?? '')}" placeholder="${esc(placeholder)}" ${step ? `step="${step}"` : ''} ${min !== undefined ? `min="${min}"` : ''} ${max !== undefined ? `max="${max}"` : ''} ${disabled ? 'disabled' : ''}>`;
+  return `<div class="field ${type === 'textarea' ? 'wide' : ''}">${lab}${input}${hint ? `<small class="hint">${esc(hint)}</small>` : ''}</div>`;
+}
+
+export function formDialog({ title, fields, values = {}, onSubmit, submitLabel, size = 'md', extraHtml = '' }) {
+  const body = `<form class="form-grid" id="dlgForm">${fields.map((f) => field({ ...f, value: values[f.name] ?? f.value ?? '' })).join('')}${extraHtml}</form>`;
+  const m = modal({
+    title, body, size,
+    actions: [
+      { label: t('cancel'), kind: 'ghost' },
+      {
+        label: submitLabel || t('save'), kind: 'primary', onClick: async ({ close, root }) => {
+          const form = root.querySelector('#dlgForm');
+          const data = {};
+          let bad = null;
+          fields.forEach((f) => {
+            const el = form.querySelector(`[name="${f.name}"]`);
+            let v = f.type === 'checkbox' ? el.checked : el.value;
+            if (f.type === 'number') v = v === '' ? null : Number(v);
+            if (f.required && (v === '' || v === null)) { bad = bad || f; el.classList.add('invalid'); }
+            data[f.name] = v;
+          });
+          if (bad) { toast(t('required') + ': ' + bad.label, 'err'); return; }
+          const btn = root.querySelector('.modal-foot .btn.primary');
+          btn.disabled = true; btn.textContent = t('loading');
+          try { await onSubmit(data, { close, root }); close(); }
+          catch (e) { toast(e.message || t('something_wrong'), 'err'); btn.disabled = false; btn.textContent = submitLabel || t('save'); }
+        },
+      },
+    ],
+  });
+  return m;
+}
+
+export function tabs(items, active, name = 'tabs') {
+  return `<div class="tabs" data-tabs="${name}">${items.map((it) => `<button class="tab ${it.key === active ? 'active' : ''}" data-tab="${esc(it.key)}">${esc(it.label)}${it.count !== undefined ? ` <span class="tab-count">${it.count}</span>` : ''}</button>`).join('')}</div>`;
+}
+
+function docShell(html, title) {
+  return `<!doctype html><html dir="${dir()}"><head><meta charset="utf-8"><title>${esc(title)}</title>
+  <style>
+    @page { size: A4; margin: 16mm 14mm; }
+    *{box-sizing:border-box}
+    body{font:12px/1.5 "Inter","Cairo",Arial,sans-serif;color:#10202f;margin:0}
+    .doc-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #00142D;padding-bottom:10px;margin-bottom:14px}
+    .doc-brand{font:600 17px "Montserrat",sans-serif;color:#00142D;letter-spacing:.02em}
+    .doc-brand span{color:#C99F4C}
+    .doc-meta{text-align:${dir() === 'rtl' ? 'left' : 'right'};font-size:10.5px;color:#5a6a7a;line-height:1.45}
+    h1{font:600 15px "Montserrat",sans-serif;margin:14px 0 8px;color:#00142D}
+    h2{font:600 12.5px "Montserrat",sans-serif;margin:14px 0 6px;color:#00142D;border-bottom:1px solid #e4e8ee;padding-bottom:3px}
+    table{width:100%;border-collapse:collapse;margin:6px 0 10px}
+    th,td{border:1px solid #dfe4ea;padding:5px 7px;text-align:${dir() === 'rtl' ? 'right' : 'left'};vertical-align:top}
+    th{background:#f4f6f9;font-weight:600;font-size:11px}
+    .kv{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}
+    .kv div{padding:2px 0;border-bottom:1px dotted #e6eaef}
+    .kv b{color:#44546a;font-weight:600}
+    .doc-foot{margin-top:18px;border-top:1px solid #dfe4ea;padding-top:6px;font-size:9.5px;color:#7a8899;display:flex;justify-content:space-between}
+    .muted{color:#66788a}
+    ul{margin:4px 0 8px;padding-${dir() === 'rtl' ? 'right' : 'left'}:18px}
+  </style></head><body>${html}</body></html>`;
+}
+
+export function printHtml(html, title = 'Document') {
+  const markup = docShell(html, title);
+  const frame = document.createElement('iframe');
+  frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
+  document.body.appendChild(frame);
+  const doc = frame.contentDocument;
+  doc.open();
+  doc.write(markup);
+  doc.close();
+  setTimeout(() => {
+    try { frame.contentWindow.focus(); frame.contentWindow.print(); } catch (e) { /* the browser refused; the report can be opened instead */ }
+    setTimeout(() => frame.remove(), 60000);
+  }, 350);
+}
+
+// Open the same document in a new tab, where it can be read, printed or saved as PDF
+// even when the browser blocks the print dialog on a hidden frame.
+export function openHtml(html, title = 'Document') {
+  const markup = docShell(html, title);
+  const blob = new Blob([markup], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const w = window.open(url, '_blank');
+  if (!w) { printHtml(html, title); return false; }
+  setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 120000);
+  return true;
+}
+
+export function attachFiles({ entityType, entityId, onDone, accept = '.pdf,.doc,.docx,.xls,.xlsx,.csv,.jpg,.jpeg,.png,.webp,.mp4,.txt' }) {
+  const input = document.createElement('input');
+  input.type = 'file'; input.multiple = true; input.accept = accept;
+  input.onchange = () => onDone(Array.from(input.files));
+  input.click();
+}
+
+export function debounce(fn, ms = 320) {
+  let h; return (...a) => { clearTimeout(h); h = setTimeout(() => fn(...a), ms); };
+}
+
+export function downloadBlob(content, filename, mime) {
+  const blob = content instanceof Blob ? content : new Blob([content], { type: mime });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
 }

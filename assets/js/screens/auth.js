@@ -1,7 +1,7 @@
 // screens/auth.js — sign in, first-time invite and password setup.
-import { auth, config, remember, rpc } from '../api.js?v=9';
-import { t, lang, setLang } from '../i18n.js?v=9';
-import * as ui from '../ui.js?v=9';
+import { auth, config, remember, rpc } from '../api.js?v=11';
+import { t, lang, setLang } from '../i18n.js?v=11';
+import * as ui from '../ui.js?v=11';
 
 function heroSide() {
   return `<div class="auth-hero">
@@ -34,7 +34,7 @@ export function renderLogin(root) {
         <div class="field"><label for="email">${ui.esc(t('email_address'))}</label>
           <input id="email" name="email" type="email" required autocomplete="username" placeholder="name@mbmpx.com"></div>
         <div class="field"><label for="password">${ui.esc(t('password'))}</label>
-          <input id="password" name="password" type="password" required autocomplete="current-password"></div>
+          <div class="pw"><input id="password" name="password" type="password" required autocomplete="current-password"><button type="button" class="pw-eye" tabindex="-1" aria-label="Show password"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5 5.5 12 5.5 22.5 12 22.5 12 19 18.5 12 18.5 1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg></button></div></div>
         <label class="check-row"><input type="checkbox" id="rememberMe" ${remember.get() ? 'checked' : ''}> <span>${ui.esc(t('remember'))}</span></label>
         <button class="btn primary" type="submit" id="loginBtn">${ui.esc(t('sign_in'))}</button>
         <div id="loginErr" class="auth-err" hidden></div>
@@ -81,10 +81,10 @@ export async function renderInvite(root, token) {
       <p class="sub" id="inviteWho">${ui.esc(t('loading'))}</p>
       <form id="inviteForm" class="hidden">
         <div class="field"><label for="pw1">${ui.esc(t('new_password'))}</label>
-          <input id="pw1" type="password" autocomplete="new-password" minlength="10" required>
+          <div class="pw"><input id="pw1" type="password" autocomplete="new-password" minlength="10" required><button type="button" class="pw-eye" tabindex="-1" aria-label="Show password"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5 5.5 12 5.5 22.5 12 22.5 12 19 18.5 12 18.5 1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg></button></div>
           <small class="hint">${ui.esc(t('password_hint'))}</small></div>
         <div class="field"><label for="pw2">${ui.esc(t('repeat_password'))}</label>
-          <input id="pw2" type="password" autocomplete="new-password" minlength="10" required></div>
+          <div class="pw"><input id="pw2" type="password" autocomplete="new-password" minlength="10" required><button type="button" class="pw-eye" tabindex="-1" aria-label="Show password"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5 5.5 12 5.5 22.5 12 22.5 12 19 18.5 12 18.5 1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg></button></div></div>
         <button class="btn primary" type="submit">${ui.esc(t('save'))}</button>
         <div id="inviteErr" class="auth-err" hidden></div>
       </form>
