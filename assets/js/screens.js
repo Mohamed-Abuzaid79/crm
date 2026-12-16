@@ -1,10 +1,15 @@
 // screens.js — list / form / detail for clients, contacts, suppliers, projects and visits.
 
-import { store, sel, session, STAGE_NAMES, CURRENCIES, PRIORITIES, LOST_REASONS, NEXT_ACTIONS, RESPONSIBLE, projectIdIssues, followUpStatus, stageInfo } from './store.js?v=7';
-import * as ui from './ui.js?v=7';
-import { renderReports, dailyReportText, latestVisitDate } from './reports.js?v=7';
+import { store, sel, session, STAGE_NAMES, CURRENCIES, PRIORITIES, LOST_REASONS, NEXT_ACTIONS, RESPONSIBLE, projectIdIssues, followUpStatus, stageInfo } from './store.js?v=8';
+import * as ui from './ui.js?v=8';
+import { renderReports, dailyReportText, latestVisitDate } from './reports.js?v=8';
 
 const esc = ui.esc;
+
+// Read-only sessions (the public demo) get no write controls at all.
+export function canWrite() {
+  return !!(session.user && session.user.role !== 'readonly');
+}
 
 /* ------------------------------------------------------------------ *
  * Screen definitions
@@ -267,7 +272,7 @@ export function render(key) {
   return `
     <div class="toolbar">
       <div class="search">${ui.icon('search')}<input id="q" type="search" autocomplete="off" placeholder="${esc(cfg.searchPlaceholder)}" value="${esc(st.q)}"></div>
-      <button class="btn btn-primary" type="button" data-action="new">${ui.icon('plus')} ${esc(label)}</button>
+      ${canWrite() ? `<button class="btn btn-primary" type="button" data-action="new">${ui.icon('plus')} ${esc(label)}</button>` : ''}
       <div class="chips" id="chips">${filterChips(key)}</div>
     </div>
     <div class="card">
@@ -349,13 +354,13 @@ export function openDetail(key, id) {
   const { root, close } = ui.openModal({
     title, sub: cfg.label, wide: true,
     body: `${warnings}<div class="detail-grid">${items}</div>${related}`,
-    footer: `<button class="btn btn-primary" type="button" data-edit>${ui.icon('edit')} Edit</button>
+    footer: `${canWrite() ? `<button class="btn btn-primary" type="button" data-edit>${ui.icon('edit')} Edit</button>
              <button class="btn btn-ghost" type="button" data-close>Close</button>
              <span class="spacer"></span>
-             <button class="btn btn-danger" type="button" data-del>${ui.icon('trash')} Delete</button>`,
+             <button class="btn btn-danger" type="button" data-del>${ui.icon('trash')} Delete</button>` : '<button class="btn btn-ghost" type="button" data-close>Close</button>'}`,
   });
-  root.querySelector('[data-edit]').addEventListener('click', () => { close(); openForm(key, rec); });
-  root.querySelector('[data-del]').addEventListener('click', async () => { close(); await deleteRecord(key, rec); });
+  root.querySelector('[data-edit]')?.addEventListener('click', () => { close(); openForm(key, rec); });
+  root.querySelector('[data-del]')?.addEventListener('click', async () => { close(); await deleteRecord(key, rec); });
 }
 
 /* ------------------------------------------------------------------ *
@@ -396,6 +401,7 @@ function fieldHTML(field, rec) {
 }
 
 export function openForm(key, rec) {
+  if (!canWrite()) { ui.toast('Read-only demo: changes are not allowed.', 'error'); return; }
   if (key === 'visits') { openVisitForm(rec); return; }
   const cfg = CFG[key];
   const isNew = !rec;
@@ -531,6 +537,7 @@ function visitFormHTML(draft) {
 }
 
 export function openVisitForm(rec) {
+  if (!canWrite()) { ui.toast('Read-only demo: changes are not allowed.', 'error'); return; }
   const isNew = !rec;
   const draft = rec ? { ...rec } : { date: ui.todayISO() };
   const { root, close } = ui.openModal({
@@ -623,13 +630,13 @@ export function openVisitDetail(id) {
       <div class="section-title">What happened</div>
       <p class="detail-val pre">${esc(rec.whatHappened || '—')}</p>
       ${rec.nextAction ? `<div class="section-title">Next step</div><p class="detail-val">${esc(rec.nextAction)}</p>` : ''}`,
-    footer: `<button class="btn btn-primary" type="button" data-edit>${ui.icon('edit')} Edit</button>
+    footer: `${canWrite() ? `<button class="btn btn-primary" type="button" data-edit>${ui.icon('edit')} Edit</button>
              <button class="btn btn-ghost" type="button" data-close>Close</button>
              <span class="spacer"></span>
-             <button class="btn btn-danger" type="button" data-del>${ui.icon('trash')} Delete</button>`,
+             <button class="btn btn-danger" type="button" data-del>${ui.icon('trash')} Delete</button>` : '<button class="btn btn-ghost" type="button" data-close>Close</button>'}`,
   });
-  root.querySelector('[data-edit]').addEventListener('click', () => { close(); openVisitForm(rec); });
-  root.querySelector('[data-del]').addEventListener('click', async () => { close(); await deleteRecord('visits', rec); });
+  root.querySelector('[data-edit]')?.addEventListener('click', () => { close(); openVisitForm(rec); });
+  root.querySelector('[data-del]')?.addEventListener('click', async () => { close(); await deleteRecord('visits', rec); });
 }
 
 /* ------------------------------------------------------------------ *
@@ -645,6 +652,7 @@ const DEPENDENTS = {
 };
 
 export async function deleteRecord(key, rec) {
+  if (!canWrite()) { ui.toast('Read-only demo: changes are not allowed.', 'error'); return; }
   const cfg = CFG[key];
   const blockers = [];
   for (const dep of (DEPENDENTS[cfg.entity] || [])) {
