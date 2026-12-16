@@ -1,0 +1,825 @@
+MB Engineering · MEPiX — CRM review snapshot
+Snapshot as of 16 December 2026, 15:37 (Cairo).
+Read-only copy of the live company database.
+
+Counts: Clients 279 · Contacts 277 · Projects 216 · Suppliers 28 · Visits 0
+
+== Clients (279 records) ==
+Code | Client | City | Country | Phone | Projects
+--------------------------------------------------------------------------------
+1 AS | CID Assiut | Asuit | Egypt |  | 0
+10AL | Pharco | Alexandria | Egypt | +20 2 813 8422 | 2
+10B | Ala`a El Sakaty | Badr | Egypt |  | 0
+10C | Elite Pharma | Cairo | Egypt |  | 0
+10OB | Marcyrl | Obour | Egypt | +20 2 2267 8596 | 2
+10OC | Nerhadou | 6th of October | Egypt | +202 3824 3043 | 4
+10R | Otsuka | 10th of Ramadan | Egypt |  | 0
+11AL | Farcomake Advanced Medical Industries Co | Alexandria | Egypt |  | 0
+11B | Badr pharma | Badr | Egypt | +20 1100992347 / +20 223108255 | 1
+11C | Eva Pharma | Cairo | Egypt |  | 1
+11OB | Obour | Obour | Egypt | 026440085 | 1
+11OC | October pharma | 6th of October | Egypt |  | 1
+11R | Pharma Swede | 10th of Ramadan | Egypt | 0205545001 | 0
+12AL | Pharo Pharma | Alexandria | Egypt | 026907394 / 024155893 | 4
+12B | Hikma (EPCI) | Badr | Egypt |  | 0
+12C | Galxo | Cairo | Egypt |  | 0
+12OB | Orchidia | Obour | Egypt | +20 2 4489 1235 | 1
+12OC | Allmed | 6th of October | Egypt |  | 0
+12R | P&C labs. | 10th of Ramadan | Egypt |  | 5
+13AL | Vetopharm Nerhadou International | Alexandria | Egypt |  | 0
+13B | Future (FPI) | Badr | Egypt |  | 0
+13C | Jedco | Cairo | Egypt | 0223496899 / 029995219 | 1
+13OB | Organo | Obour | Egypt | 0020 1020 515 524 | 0
+13OC | Rameda | 6th of October | Egypt | +(202) 376 130 74 | 3
+13R | Bio Generic | 10th of Ramadan | Egypt | +20 55 433 3302 | 0
+14AL | safe Pharma | Alexandria | Egypt | 01022214230 / 01022214240 | 2
+14B | Sunny pharma | Badr | Egypt | +20 1227560525 / 0201227560 | 0
+14C | Kahira | Cairo | Egypt | +20 2 24303380 | 6
+14OB | Panex | Obour | Egypt |  | 0
+14OC | SEDICO | 6th of October | Egypt | +202 3820 0394 | 3
+14R | Waki | 10th of Ramadan | Egypt |  | 0
+15AL | Techopharma | Alexandria | Egypt |  | 3
+15B | AIG | Badr | Egypt |  | 0
+15C | Leader | Cairo | Egypt |  | 0
+15OB | Uni Pharma | Obour | Egypt |  | 0
+15OC | Servie | 6th of October | Egypt |  | 0
+15R | Egypt pharma | 10th of Ramadan | Egypt |  | 0
+16AL | spemaco | Alexandria | Egypt |  | 3
+16B | Beta | Badr | Egypt |  | 0
+16C | Sobek | Cairo | Egypt | +20 55 4411823 | 0
+16OB | Univesal | Obour | Egypt |  | 0
+16OC | Sigma Tec | 6th of October | Egypt | 0238278740 / 0238278741 | 0
+16R | Demonek | 10th of Ramadan | Egypt | 054480327 | 0
+17AL | Dawak | Alexandria | Egypt |  | 1
+17B | Tetra pharma | Badr | Egypt | 0221802208 / 0221803097 | 0
+17C | Memphis | Cairo | Egypt | +20 2 2284 3523 | 1
+17OB | Copad | Obour | Egypt | 0222689212 / 0222689210 | 0
+17OC | 4 A pharma | 6th of October | Egypt |  | 0
+17R | benta wadi | 10th of Ramadan | Egypt |  | 0
+18AL | Ultimate pharma | Alexandria | Egypt | +20 3 462 8247 | 0
+18B | Aro Pharma | Badr | Egypt |  | 0
+18C | Misr pharma | Cairo | Egypt |  | 3
+18OB | Middle East | Obour | Egypt | 01558474096 | 3
+18OC | swiss pharma | 6th of October | Egypt |  | 0
+18R | Interpharma | 10th of Ramadan | Egypt | +20 26229768 | 0
+19AL | vitabiotics | Alexandria | Egypt |  | 7
+19B | Pharmazad | Badr | Egypt | +20 102 020 5013 | 0
+19C | NIlE | Cairo | Egypt | 0227538760 | 1
+19OB | Gevco | Obour | Egypt |  | 0
+19OC | Simco - Shefa | 6th of October | Egypt | 0238333860 / 0238333861 | 5
+19R | utopia | 10th of Ramadan | Egypt | +20 55 433 4283 | 0
+1AL | Alexandria Pharma | Alexandria | Egypt |  | 1
+1B | Alfacure (EX Acapi) | Badr | Egypt |  | 0
+1BI | Hikma (EPCI) | Beni Sweif | Egypt |  | 0
+1C | Gypto | Cairo | Egypt | 0244604060 | 0
+1E | Mepaco | Enshas | Egypt | +2 012 2769 3337 | 4
+1F | Aghapi pharma | Fayoum | Egypt |  | 0
+1G | Sabaa | Gamasa | Egypt | 01140553006 / +20 224148529 | 1
+1I | MUP | Ismailia | Egypt |  | 1
+1KSA | Tabuk | Saudi Arabia | Saudi Arabia |  | 10
+1M | ATCO | Monofia | Egypt | 020482590 / +20 220822014 | 0
+1MA | El Tayeb | Mansoura | Egypt | 01285057415 / +20 1285057415 | 2
+1MI | Marez pharma | Minia | Egypt |  | 0
+1OB | Adwia | 10th of Ramadan | Egypt | +20 2 2125 8900 | 5
+1OC | Al Andalous | 6th of October | Egypt | +20 2 2527 5508 | 3
+1Q | IDI | Quantra shark | Egypt |  | 0
+1R | Al Rowad | 10th of Ramadan | Egypt | 01066133697 / 01555113005 | 0
+1RC | Royal cosmatics | port said | Egypt |  | 1
+1S | Al-Awael | Sadat | Egypt | +20 11 4432 3214 | 0
+1SA | UBM | Salhia | Saudi Arabia |  | 0
+1Su | Zad pharma | Sueiz | Egypt |  | 0
+20AL | Intra pharma | Alexandria | Egypt |  | 0
+20C | Novartis | Cairo | Egypt | 0222861000 / 0224520143 | 0
+20OB | Waizer | Obour | Egypt |  | 0
+20OC | Liptis | 6th of October | Egypt |  | 0
+20R | Intera pharma | 10th of Ramadan | Egypt |  | 0
+21AL | Pharco B | Alexandria | Egypt | +20 2 813 8422 | 0
+21C | Pfizer | Cairo | Egypt | 043322286 / 043320212 | 0
+21OB | Kerovest | Obour | Egypt |  | 0
+21OC | Magresy scintific | 6th of October | Egypt |  | 0
+21R | Delta Bio | 10th of Ramadan | Egypt |  | 0
+22AL | PBIC (Pharco Group) | Alexandria | Egypt |  | 0
+22C | Pharma care | Cairo | Egypt |  | 0
+22OB | Ateco | Obour | Egypt | 01206198888 / 024732335 | 0
+22OC | ART Pharma | 6th of October | Egypt |  | 1
+22R | Delta Grand | 10th of Ramadan | Egypt | +20 55 450 1196 | 0
+23AL | INTERMED | Alexandria | Egypt |  | 0
+23C | Rector pharma | Cairo | Egypt |  | 0
+23OB | dawana | Obour | Egypt |  | 0
+23OC | Gabri pharma | 6th of October | Egypt |  | 0
+23R | Rotabiogen (Hefny Group) | 10th of Ramadan | Egypt |  | 2
+24AL | Egyptian German | Alexandria | Egypt |  | 0
+24C | Sanofi Aventis | Cairo | Egypt | 16605 | 6
+24OB | Jamjoom | Obour | Egypt | +20 223868469 / +20 223868470 | 0
+24OC | Egy CO for Bio &ph | 6th of October | Egypt |  | 0
+24R | Inspire pharma | 10th of Ramadan | Egypt |  | 0
+25 AL | mega | Alexandria | Egypt | +20 1207663305 / 01205870386 | 0
+25C | Vacsera | Cairo | Egypt | 0237611111 | 0
+25OB | Intra pharm | Obour | Egypt | +2 03 462 5454 | 0
+25OC | GPI | 6th of October | Egypt |  | 0
+25R | citadel Pharma | 10th of Ramadan | Egypt |  | 2
+26C | Multicare | Cairo | Egypt | 01114534530 | 2
+26OC | Sunpharma (ranbxy) | 6th of October | Egypt |  | 0
+26R | Melano Pharma | 10th of Ramadan | Egypt | 01223315512 | 7
+27C | Recipe Pharma | Cairo | Egypt | +20 111 114 9389 | 0
+27OC | Egypco pharma | 6th of October | Egypt |  | 0
+27R | Vita care | 10th of Ramadan | Egypt |  | 1
+28C | devartlab | Cairo | Egypt |  | 0
+28OC | GAP | 6th of October | Egypt |  | 0
+28R | Arab API | 10th of Ramadan | Egypt |  | 2
+29C | Pharma cure | Cairo | Egypt | 01227972303 / 01141501176 | 0
+29OC | Inad | 6th of October | Egypt | 0238202316 | 0
+29R | Suftina |  |  |  | 10
+2AL | Amria | Alexandria | Egypt | +20 34485670 / +20 34485675 | 6
+2AS | UP Pharma | Asuit | Egypt |  | 0
+2B | Hochster (Ex Tiba) | Badr | Egypt |  | 0
+2BI | Global Pharm | Beni sweif | Egypt |  | 1
+2C | ADCO | Cairo | Egypt | +20 222822113 / +20 222832614 | 1
+2G | Egyptian dutch | Gamasa | Egypt |  | 0
+2I | penta | Ismailia | Egypt | 01285251167 / 0226442667 | 0
+2KSA | Holly Pharma | Saudi Arabia | Saudi Arabia |  | 0
+2M | Sigma | Monofia | Egypt |  | 0
+2OB | Amoun | Obour | Egypt | +2 02 4614 0100 | 1
+2OC | Hikma | 6th of October | Egypt | +20 2 3820 2992 | 1
+2R | BIG | 10th of Ramadan | Egypt |  | 0
+2S | Pharmed healthcare | Sadat | Egypt |  | 0
+2SA | MEVAC | Salhia | Egypt | +202 2622 9152 | 0
+2SU | Medocheime | Sueiz | Egypt | +202 2269 0556 | 0
+30C | Neutriceutical | Cairo | Egypt |  | 0
+30OC | Jonson&Jonson | 6th of October | Egypt |  | 0
+31C | National drug organization | Cairo | Egypt |  | 0
+31OC | B.P Pharma maple pharma | 6th of October | Egypt |  | 0
+32C | intemedica vet | Cairo | Egypt | +20 2 44891627 | 0
+32OC | ACDIMA | 6th of October | Egypt | +202 33 46 96 07 | 3
+33C | blue sky pharma | Cairo | Egypt |  | 0
+33OC | Alnour | 6th of October | Egypt |  | 0
+34C | Riva | Cairo | Egypt | +20 1111233329 / +20 1022251660 | 2
+34OC | Ecophac | 6th of October | Egypt |  | 3
+35OC | Khofo | 6th of October | Egypt |  | 0
+36C | Sovalue | Cairo | Egypt | +20 222682904 | 0
+36OC | Horas | 6th of October | Egypt | +20 1066672250 / +20 1009551633 | 0
+37C | Viatris Mylan | Cairo | Egypt |  | 1
+37OC | Zeta Biotech | 6th of October | Egypt |  | 0
+38OC | Safwa Pharm | 6th of October | Egypt |  | 3
+39C | Glabcy | Cairo | Egypt |  | 0
+39OC | Blue Bell Cosmetic | 6th of October | Egypt |  | 1
+3AL | Arab Jelatine | Alexandria | Egypt |  | 4
+3AS | MUP Asyut |  |  |  | 0
+3B | tabouk | Badr | Egypt | +20 15 378 285 | 0
+3BI | Karman | Beni sweif | Egypt | +2 0100 255 4007 | 3
+3C | Agromed | Cairo | Egypt | 01000470633 / 0222680710 | 2
+3I | Sharm pharma | Ismailia | Egypt |  | 0
+3KSA | Zeta Gulf | Saudi Arabia | Saudi Arabia |  | 5
+3OB | Arabco med | Obour | Egypt | +20 2 4481 4646 | 0
+3OC | Astra Zenca | 6th of October | Egypt | +20 2 2598 0205 | 0
+3R | Delta | 10th of Ramadan | Egypt | 01148322279 / 024179962 | 4
+3S | Zeta pharma | Sadat | Egypt | 0202227155 | 7
+3SA | Amcomed | Salhia | Egypt | +20 55 394 4886 / 01066610498 | 1
+40C | El Gomhoreya | Cairo | Egypt |  | 1
+40OC | intermedicavet | 6th of October | Egypt |  | 1
+41C | PLS | Cairo | Egypt | +20 3 3100187 | 1
+41OC | Qodex Pharma | 6th of October | Egypt | +20 1005558442 / 0201005558 | 2
+42C | MAS PHRMA | Cairo | Egypt |  | 0
+42OC | OBAID Pharma | 6th of October | Egypt |  | 7
+43C | Al-Azhar University | Cairo | Egypt |  | 1
+44C | Purus | Cairo | Egypt | 078661720 / 0222700948 | 1
+45C | Innova Corp | Cairo | Egypt | 0225174847 / 0226775495 | 1
+46C | Dawzan egypt | Cairo |  |  | 1
+47C | Max Muscle | Cairo |  |  | 0
+4AL | Borg Pharma | Alexandria | Egypt | 027872244 / 027865773 | 2
+4B | Apex | Badr | Egypt | 01000129946 / 022614860 | 0
+4BI | HP Pharma | Beni sweif | Egypt |  | 0
+4C | Al Alamia | Cairo | Egypt | +20 122 213 4010 / +2 02 333 75 204 | 0
+4I | Razy | Ismailia | Egypt | 0235702609 / 0235689069 | 0
+4KSA | FBH Pharmaceuticals | Saudi Arabia | Saudi Arabia | +966 58 280 4673 | 4
+4OB | Eastern | Obour | Egypt | 0224013709 / 020552338 | 0
+4OC | AUG | 6th of October | Egypt |  | 3
+4R | El Motahdoon | 10th of Ramadan | Egypt |  | 0
+4S | Tag pharma | Sadat | Egypt |  | 0
+4SA | VBC |  | Saudi Arabia |  | 0
+5AL | EA Pharma | Alexandria | Egypt |  | 0
+5B | Mash Pharma | Badr | Egypt |  | 0
+5C | Army Force | Cairo | Egypt |  | 0
+5M | allam | Monofia | Egypt |  | 0
+5OB | EGPI | Obour | Egypt |  | 1
+5OC | SAJA | 6th of October | Egypt |  | 3
+5R | EPICO | 10th of Ramadan | Egypt |  | 2
+5S | Rovan | sadat | Egypt |  | 1
+6AL | El Fath (Fipco) | Alexandria | Egypt |  | 0
+6B | BioMed Pharma | Badr | Egypt | +20 22 5303 021 | 0
+6C | interpharma | Cairo | Egypt | +20 2 6229768 | 0
+6OB | Egyphar | Obour | Egypt | +20 2 2561 9271 | 1
+6OC | Chemi | 6th of October | Egypt | 0223635600 / 020025555 | 0
+6R | Ghannam | 10th of Ramadan | Egypt | +20 122 622 2201 | 0
+6S | Oriental Pharma | sadat | Egypt |  | 0
+7AL | European | Alexandria | Egypt | 01028635733 / 01068066661 | 1
+7B | Macro Group | Badr | Egypt | 024422430 | 0
+7C | Beta | Cairo | Egypt |  | 0
+7OB | El Debbeky | Obour | Egypt |  | 1
+7OC | GNP | 6th of October | Egypt |  | 0
+7R | Grand | 10th of Ramadan | Egypt |  | 0
+7s | Avarious | Sadat | Egypt |  | 1
+8AL | Golden queen ? | Alexandria | Egypt |  | 0
+8B | El Esra`a pharma | Badr | Egypt |  | 0
+8C | CID | Cairo | Egypt |  | 0
+8OB | Hi pharma | Obour | Egypt |  | 1
+8OC | MUPTEC | 6th of October | Egypt |  | 0
+8R | Mina Pharma | 10th of Ramadan | Egypt |  | 0
+9AL | Medizien | Alexandria | Egypt |  | 0
+9B | Bon Pharma | Badr | Egypt |  | 0
+9C | El Nasr | Cairo | Egypt |  | 0
+9OB | Intermed pharma | Obour | Egypt |  | 0
+9R | Napco | 10th of Ramadan | Egypt | 01278990083 / 0278990083 | 0
+EYAD | Eng. Eyad Abunimr | Cairo | Egypt |  | 2
+Iraq | Sama AL – Fayhaa |  | Iraq |  | 1
+ | Dar El Dawaa |  |  |  | 0
+ | Norlab |  |  | 0522913500 | 0
+ | Vortex pharma |  |  |  | 0
+ | Apic |  |  | +20 222671431 / +20 222733265 | 0
+ | Rector Pharma |  |  |  | 0
+ | International Pharma Group |  |  |  | 0
+ | Phelomarotya Pharma |  |  |  | 0
+ | Saco pharma |  |  | 0233466111 / 0233027463 | 0
+ | Tecno Gene |  | Egypt |  | 1
+ | integrated sloutions |  | Egypt |  | 1
+ | Geo pharma |  |  |  | 0
+ | Bio Medical |  |  |  | 0
+ | Orlin |  |  |  | 0
+ | Nefertary |  |  |  | 0
+ | Lavander |  |  | 067229057 | 0
+ | Best El Omnia |  |  |  | 0
+ | Baitara |  |  |  | 0
+ | Natrural |  |  |  | 0
+ | Al Masria Bio |  |  |  | 0
+ | Selem |  |  | +2022367904 / +2022367902 | 0
+ | SO |  |  |  | 0
+ | Okasha |  |  | 01001700238 | 0
+ | Arab |  |  |  | 0
+ | Candles |  |  |  | 0
+ | Life care |  |  |  | 0
+ | Lotus |  |  | +20 663735551 / +20 663735552 | 0
+ | Tebets |  |  |  | 0
+ | Al Dawlia |  |  | +20 1002800493 / 0226028512 | 0
+ | El Mansoura |  |  |  | 0
+ | Alxo |  |  |  | 0
+ | Matrix health care |  |  |  | 0
+ | Mass |  |  |  | 0
+ | Master |  | Egypt | 01000094598 | 0
+ | Natrural + |  |  |  | 0
+ | Herblis |  |  |  | 0
+ | Al Hoda |  |  |  | 0
+ | Zahraa |  | Egypt |  | 0
+ | Egyco |  |  |  | 0
+ | Helio |  |  |  | 0
+ | SR pharma |  |  |  | 0
+ | Egyptian home |  |  |  | 0
+ | Misr Parimds |  |  |  | 0
+ | NU |  |  |  | 0
+ | Benta |  |  |  | 0
+ | Al Sedek Pharma |  |  |  | 0
+ | Roxel |  |  |  | 0
+ | International Pharma Group |  |  |  | 0
+ | Phelomarotya Pharma |  |  |  | 0
+ | Hero Trade |  |  |  | 0
+ | Tetra pharm |  | Egypt | +2 0122 316 0076 | 0
+ | Averus Pharma |  |  |  | 0
+ | Philo |  |  | 0222697370 / 0222697372 | 0
+ | Darwesh |  |  |  | 0
+ | Cita Pharma |  |  |  | 0
+
+== Contacts (277 records) ==
+Name | Client | Job title | Phone | Email
+--------------------------------------------------------------------------------
+؟؟؟؟ | Ala`a El Sakaty |  | طلعت هي شركة بيتا فارم | شركة فى مدينة بدر، وصاحب الشركة د علاء رئيس هيئة استثمار بدر
+10th Of Ramadan |  |  | 055-4411-122 | متابعه عند زيارة العاشر لان جميع الارقام غير صحيحة
+Abd El azim |  | Maintenince Manager | +201008432626 | eng.abdo@gmail.com
+Abd-Elmoniem | El Nasr | Manger | +201005871234 | elgawherge@gmail.com
+Ahmed Bedier | Chemi | Production Manager | 201068828296 | abedeir@chemipharm.com.eg
+Ahmed Khalil |  | Chairman | +201223240213 | khalilo61@yahoo.com
+Ahmed Mohamed Salim |  | Production Specialist | +201282037780 | ahmedelzokla@yahoo.com
+Borg Al Arab - Alexandria | Dawak |  | 34599614 | dawakpharma@yahoo.com
+Dina Saad El Din | BioMed Pharma | Supply Chain | +201122393907 | supply.chain@biomed-egy.com
+Dr. Adel | NIlE | قسم الفوارات | 1117276271 | 
+Dr. Ahmed Abd El Moety | Hikma |  | 0 1099911277 | AOmar@hikma.com
+Dr. Ahmed AbdElHafez | Simco - Shefa |  | 1111499987 | 
+Dr. Ahmed Abolliel | Elite Pharma |  | 0 1001637561 | aabolliel@alandalous.org
+Dr. Ahmed Alaa | Galxo |  | 1004638702 | ahmed.a.mohammed@gsk.com
+Dr. Ahmed Azzam | Mepaco |  | 1013030101 | azzam_77eg@hotmail.com
+Dr. Ahmed El-Rayees | Napco |  | 1002920564 | production@napco-eg.com
+Dr. Ahmed Fadl | October pharma |  | 11288880561 | ahmedfadle56@yahoo.com
+Dr. Ahmed Fathy |  | Production Senior | 01223367333 | production@hefnypharmagroup.com
+Dr. Ahmed Hamdy | Zad pharma |  | 0 1148890697 | ahmedhamdyesa@yahoo.com
+Dr. Ahmed Sami | Adwia |  | 01024517399 | ahmed.samy@adwia.com
+Dr. Ahmed Shaheen | Razy |  | 1120015531 | ahmed.shaheen@elrazypharma.com
+Dr. Alaa Megawer |  |  | 1212221861 | ?????????????????????????????
+Dr. Amr Abd el mohsen | AIG |  | 0 1001090806 | 'sanitariapharma@gmail.com'
+Dr. Amr Hashim | Future (FPI) | Production Manager | 1221086765 | 
+Dr. Amr Mohamed | European |  | 1090007905 | 
+Dr. Amr Soliman | AIG | Production Manager | 01287700926 | sanitariapharma@gmail.com
+Dr. Atef |  |  | 0 1285012340 | holyvet@yahoo.com
+Dr. Ayman Azazy | ART Pharma | Owner | 1096247822 | 
+Dr. Ayman El Taweel | European | Production Manager | 1007988985 | 
+Dr. Emad | tabouk |  | 01001090806 | emad@tpmcregional.com
+Dr. Emad Genidy | Pharo Pharma |  | 0 1224134646 | emad.genidy@pharopharma.com
+Dr. enas soliman | Rector pharma |  | 02-2405-4334 | enas.soliman@ymail.com
+Dr. Eslam Shoala | Rameda |  | 1149991376 | 
+Dr. Fatma | NIlE | R&D Manager | 1000774049 | 
+Dr. Gamal Adbel Rahman | Hochster (Ex Tiba) |  | 0 1099998234 | globalgamal2@yahoo.com
+Dr. Hanaa Youssef | NIlE |  | 1095506876 | 
+Dr. Hanan Fawzy | Otsuka |  | 0 1007750286 | factory@otsuka.com.eg
+Dr. Haytham ElSherif | Copad |  | 01009996106 | haytham.elsherif@copadpharma.com
+Dr. Hesham fawzy | UBM |  | 0 1067662892 | hishamfawzy4@gmail.com
+Dr. Hossam Medan | citadel Pharma |  | 01001807250 | 
+Dr. Hossam sakr |  |  | 0 1022261906 | delphipharma@outlook.com
+Dr. Huda Basyony | SAJA |  | 0 1003596451 | huda.basyony@sajapharma.com.eg
+Dr. Ibrahem Basyony | Delta | Production Manager | 01111098884 | 
+Dr. Ibrahim Mohamed | Kahira |  | 1159488119 | hamo.nasser44@yahoo.com
+Dr. Kamal abd El rahman | Tetra pharma |  | 0 1222138116 | 
+Dr. Kawther Attia | CID |  | 1003479983 | dr.kawther.attia@hotmail.com
+Dr. Khaled Ismael |  |  | 0 1223163174 | prime@intouch.com
+Dr. Layla Mostafa | CID Assiut |  | 1224448402 | lailamustafa60@gmail.com
+Dr. Maged Fawzy | SAJA |  | 0 1113266622 | maged.fawzy@sajapharma.com
+Dr. Mahmoud |  |  | 504858880 | يوجد دواء ب نفس الاسم
+Dr. Mahmoud Abdel Aal |  |  | 1067478444 | Mahmoud.abdel-aal@sunpharma.com
+Dr. Mahmoud El Sayed | Egyphar |  | 1015851503 | m7moud-83@hotmail.com
+Dr. Mahmoud Hedar | Pharo Pharma |  | 0 1227511214 | mahmoud.hedar@pharopharma.com
+Dr. Moahmed Azmi | Zad pharma |  | 0 1065150239 | mazmi_77@yahoo.com
+Dr. Mohamed Abd El moety | Hikma |  | 0 1099911800 | ?????????????????????
+Dr. Mohamed abo El hamd | Liptis |  | 0 1005014942 | mohamed.abuelhamed@liptisegypt.com
+Dr. Mohamed Ahmed | IDI |  | 0 1064676185 | 
+Dr. Mohamed Badwy | BIG |  | 1005294632 | 
+Dr. Mohamed el sayed (Punches resp) |  |  | 01027975444 | mailto:m.elsayedhassan1@yahoo.com
+Dr. Mohamed El-Sayed | P&C labs. |  | 0 1003258566 | mohamed.elsayed@pandclabs.com
+Dr. Mohamed Helal | Otsuka | Production Manager | 1098877617 | 
+Dr. Mohamed Mekawy |  |  | 0 1022631997 | ???????????????????????
+Dr. Mohamed Raafat | Pharma cure |  | 1141000923 | raafat@pharmacureonline.com
+Dr. Mohamed selim | Panex |  | 1065077233 | ccobragroup@gmail.com
+Dr. mohamed Sherif Turkey | Pfizer |  | 0 1223110424 | eltorm@pfizer.com
+Dr. Mohammed Hammad |  |  | 0 1000727055 | dr_zm_hammad@yahoo.com
+Dr. Mona Ibrahim | tabouk |  | 224141453 | 
+Dr. Mostafa Magdy | Organo |  | 1284161542 | organomix@hotmail.com
+Dr. Mostafa Noseir | Middle East |  | 0 100 1599885 | ghoneim70@gmail.com
+Dr. Nader Wadei |  |  | 1222291619 | Naderwadie@hotmail.com
+Dr. Naser Othman |  |  | 0 237497505 | nasr.osman@pharmadar.com
+Dr. noha hassa | Hochster (Ex Tiba) |  | 0 1280199166 | noha_hassan_@hotmail.com
+Dr. Nourhan Ahmed |  |  | 1028929376 | nourhan.ahmed@sunpharma.com
+Dr. Osama Khattab | Egyphar |  | 1140553110 | 
+Dr. Ramez Shoukry |  |  | 01227278450 | 
+Dr. Saed Abdallah | Rameda |  | 0 1110006411 | saied.abdalla@rameda.com
+Dr. Safaa Soliman | European | R&D Manager | 1001674242 | 
+Dr. Sahar | Kahira |  | 1222845009 | aml.kahira@yahoo.com
+Dr. Salah Mostafa | SAJA |  | 0 1223250940 | salah.mostafa@sajapharma.com.eg
+Dr. Salwa Gamil | GAP | R&D Manager | 01222211738 | 
+Dr. salwa shaker Bollis |  |  | 0 1222724115 | الرقم علي الموقع 0246652387 مبيجمعش - متابعة
+Dr. Samah Sabry | Melano Pharma |  | 1006528932 | 
+Dr. Sameh Abd El Hady | swiss pharma |  | 0 1003044044 | مش لاقي بيانات ليها عن مصنع مصر
+Dr. Sayed El-Ganayny | Uni Pharma |  | 0 1222115970 | ex.secretary@unipharma-eg.com
+Dr. Sayed Khalil | Simco - Shefa |  | 0 1114669944 | dr_sayedkhalil@hotmail.com
+Dr. Sayed osman | Simco - Shefa |  | 0 1271111782 | sayedosman02@yahoo.com
+Dr. Tamer El shihaby | Arabco med |  | 01001024800 | arabcomed@arabcomed.com
+Dr. Taqyee ElDeen Mahmoud | ATCO |  | 1065502422 | taqyee.mahmoud@atcopharma.net
+Dr. Wafaa | Multicare |  | 0 1154455493 | purchasing@multicare-eg.com
+Dr. Waled |  | Production Manager | 0 1146330888 | waleed.ezzat@hefnypharmagroup.com
+Dr. Yousef Badran |  |  | 0 1000414600 | youssefbadran57@yahoo.com
+Dr.Ahmed shraf | Orchidia | R&D Manager | 01026048181 | 
+Dr.Amal Safwat | Al Rowad |  | 01001251611 | amalesmatamin@gmail.com
+Dr.Amir Ahmed | Hikma |  | 01001661312 | Amirahmed@hikma.com
+Dr.Khalid Al Akkad | Al Rowad |  | +201000081970 | rpicpharma@yahoo.com
+Dr.Mahmoud Youssef | ACDIMA |  | 01001768866 | 
+Dr.Mohamed El Sayed | AIG |  | +201227859944 | drmohammedelsayed021@gmail.com
+Dr.Mohamed Mahmoud ismail | Mash Pharma |  | +201014818961 | mohamed.ismail@mashpremiere.net
+Dr.Mohamed nassar | Adwia | Production Manager | 01100773999 | 
+Dr.Mona Annan | SEDICO | R&D Manager | 01001536058 | 
+Dr.Saied kamal | utopia | مدير المصنع | 01150949999 | 
+Dr.Samir Hafez | European | Deputy R&D manager | +201001988591 | dr.samer84@yahoo.com
+Dr.Tamer Bebars | tabouk |  | 01026655926 | 
+Dr.wael helmy | Adwia | validation Manager | 01222835257 | wael.helmy@adwia.com
+Ehab Edward | GNP |  | +201221063096 | ehab_edward@globalnapi.com
+El Sayed Abd El Zaher | El Nasr | Impotation Manager |  | nasrimport@hotmail.com
+Eng Emad Ramadan | El Esra`a pharma |  | 1110125430 | Emad_mahdy2002@yahoo.com
+Eng. Abd El Gelel |  |  | 1159103174 | aminkokome3333@gmail.com
+Eng. Abd El halim | benta wadi |  | 1068550287 | abdelhalim.mady@wnb-eg.com
+Eng. Ahmed Abdallah | Mina Pharma |  | 0 1009586131 | aabdallah@minapharm.com
+Eng. Ahmed El Sobhy | Razy |  | 1114871777 | ahmed.elsobhy@elrazypharma.com
+Eng. Ahmed Elwan | Mepaco |  | 0 1273811154 | a-elwan@mepaco-pharma.net
+Eng. Ahmed Esmail | Pharma cure |  | 1091061101 | eng@pharmacureonline.com
+Eng. Ahmed Faried |  |  | 1004424156 | a.faried@pharmedhc.com
+Eng. Ahmed Gaber | Razy |  | 1141884250 | ahmed.gaber@elrazypharma.com
+Eng. Ahmed Hamdy | vitabiotics | Eng. Manager | 1093393377 | 
+Eng. Ahmed Helal | Jamjoom |  | 01018390444 | Ahmed.Helal@jamjoompharma.com
+Eng. Ahmed Lotfy |  |  | 0 1090086065 | ???????????????????????
+Eng. Ahmed Mahmoud | Techopharma |  | 0 1225256007 | ahmed.mahnoud@pharco-corp.com
+Eng. Ahmed Said | Elite Pharma |  | 0 1001909503 | ahmed.said@alandalous.org
+Eng. Ahmed Salah | Organo |  | 1062672257 | engahmedsalahattia@gmail.com
+Eng. Ahmed Salama | ATCO |  | 1062620044 | ahmed.salama@atcopharma.net
+Eng. Ahmed Zeiada | Mash Pharma |  | 1091690036 | eng.aziada@gmail.com
+Eng. Alaa Mohamed | Sharm pharma |  | 0 1111508847 | 3laa62689@gmail.com
+Eng. Amr Eid | Egyphar | Production Manager | 1124061704 | amreid902@gmail.com
+Eng. Amr El Shawadfy | BioMed Pharma |  | 01008937463 | amr.elshwadfy@gmail.com
+Eng. Amr Farouk | MUP |  | 1009669907 | amrfarouk@mupeg.com
+Eng. Asad Shohdy | Amoun |  | 1223476227 | ashohdy@amoun.com
+Eng. Ashraf | IDI |  | 1227223011 | ???????????????????????????
+Eng. Ashraf Daoud |  |  | 01066467577 | 
+Eng. Ashraf sabet | Pfizer |  | 0 1006927863 | ashraf.s.ahmed@pfizer.com
+Eng. Atiya | Mina Pharma | Eng. Manager | 01277668289 | 
+Eng. Ayman allam | allam |  | 0 1068834588 | aymanallam122@yahoo.com
+Eng. Ebrahim Soliman | European |  | 1227586126 | 
+Eng. Ehab abd el hamid | Army Force |  | 01008280099 | ehabehab60@gmail.com
+Eng. Ehab Asal | EA Pharma |  | 0 1112713000 | ehabasal@hotmail.com
+Eng. Ehab elkhouly | ACDIMA |  | 01008552339 | elkhouly.ehab@yahoo.com
+Eng. Ehab Hamdy | Sigma |  | 0 1223913983 | ehabhamdy@hotmail.com
+Eng. Ehab nofel | IDI |  | 0 1008608123 | 
+Eng. Ezz | Army Force |  | 01008051166 | 
+Eng. Farag Abd ElBaky | Egypco pharma |  | 1003683959 | 
+Eng. Fekry | Riva |  | 1028588511 | mohamed_fikry@rivapharma.com
+Eng. George Gabra | Galxo |  | 01007615187 | george.s.gabra@gsk.com
+Eng. Gergis Habib | Kerovest |  | 01006003736 | 
+Eng. Gergis Shahed | Marcyrl |  | 1285503330 | girgis.shaheed@yahoo.com
+Eng. Hany Fathy | GNP |  | 1005619173 | 
+Eng. Hany Fathy | GPI |  | 0 1005619173 | hfathy@globalnapi.com
+Eng. Hatem Fayed |  |  | 1114882005 | hatem.fayed@sunpharma.com
+Eng. Haytham Mohsen | Novartis |  | 0 1095640172 | haytham.mohsen@novartis.com
+Eng. Hazem Mahmoud | Nerhadou | Eng. Manager | 1153113959 | 
+Eng. Hossam Mohamed | Apex |  | 01145357920 | 
+Eng. Hossam Taha | Pharco |  | 01272288996 | 
+Eng. Ibrahim Fathy | citadel Pharma |  | 01159300072 | 
+Eng. Ibrahim kamar | safe Pharma |  | 0 1227306096/ 01021106644 | Ibrahim Kamar [ibrahimkamar26@yahoo.com]
+Eng. Madiha | Mepaco |  | 0 1005163595 | eng.madiha@mepaco-pharma.net
+Eng. Mahamed sherif | Mash Pharma |  | 1003621456 | eng.mohammed1088@gmail.com
+Eng. Mahmoud Abd El Hakim | Misr pharma |  | 0 1226616718 | ?????????????????????????????
+Eng. Mahmoud AbdElHakim | Misr pharma |  | 1050129544 | 
+Eng. Mahmoud Mousa | Mash Pharma |  | 1008347718 | 
+Eng. Mahmoud Samir | Melano Pharma |  | 1006642443 | 
+Eng. Mahmoud Shabaan | safe Pharma |  | 1028002137 | mahmoud.shabaan@pharco-corp.com
+Eng. Mohamed Abdallah |  |  | 0 1002633552 | 
+Eng. Mohamed AbdElQader | Misr pharma |  | 1154484888 | 
+Eng. Mohamed Abdelsattar | Hi pharma | Eng. Manager | 1122903067 | 
+Eng. Mohamed Ahmed | Misr pharma |  | ??????????? | ?????????????????????????????
+Eng. Mohamed Ahmed | El Nasr |  | 1005743620 | engineer.elnasr@gmail.com
+Eng. Mohamed Ammar | ADCO |  | 01063490005 | mrammars@yahoo.com
+Eng. Mohamed El Masry | Misr pharma | Eng. Manager | 01100701664 | 
+Eng. Mohamed El sayed | Mepaco |  | 0 1227859944 | m-elsayed@mepaco-pharm.net
+Eng. Mohamed ElHoshy | Amria | Maintenance Manager | 01009377342 | 
+Eng. Mohamed Hamed | Egyphar | Eng. Manager | 1111486021 | 
+Eng. Mohamed Hatem | Future (FPI) |  | 1001679010 | mohamed.hatem1958@gmail.com
+Eng. Mohamed Hosny | Inad |  | 0 1000290848 | mhosny.inadpharma@gmail.com
+Eng. Mohamed Hossam | NIlE |  | 1097787794 | 
+Eng. Mohamed Kassem | Servie |  | 0 1204926777 | mohamed.kassem@servier.com
+Eng. Mohamed Khaled | Riva |  | 1099868139 | ؟؟؟؟؟؟؟؟؟؟؟؟؟؟؟؟؟؟؟؟؟؟؟؟؟؟؟؟؟؟؟؟؟؟
+Eng. Mohamed Mahmoud | October pharma |  | 1028321584 | 
+Eng. Mohamed Mekled |  |  | 0 1065523324 | electromekled@yahoo.com
+Eng. Mohamed sabry |  |  | 01113527745 - 01063379626 | 
+Eng. Mohamed sameh | Alexandria Pharma |  | +201122834919 | mohamed.sameh91@hotmail.com
+Eng. Morad Kotb | Hi pharma | Deputy eng. Manager | 1009380710 | 
+Eng. Mossad abd el aziz | Alexandria Pharma |  | +20122 5087104 | alexcopharmaengdep@hotmail.com
+Eng. Mostafa Hussein |  |  | 0 1274343444 | t3aassuit@t3apharmagroup.com.eg
+Eng. Nehad Badawy | Arab Jelatine |  | 01001607702 | nehadbadawy@yahoo.com
+Eng. Nichael Tharwat | Marcyrl |  | 1211613381 | mhanna@marcyrl.com
+Eng. Omar El Shayeb | Multicare |  | 1101522000 | omar.elshayeb@multicare-eg.com
+Eng. Osama | spemaco |  | 01206177330 | 
+Eng. Ramadan abdallah | ADCO |  | 01224474566 | ramadan.abdalla7374@gmail.com
+Eng. Reda Al Shamy | Arab Jelatine |  | 01090018400 | shamy_reda@yahoo.com
+Eng. Remon Nasry | Chemi |  | 0 1228615242 | rnasry@chemipharm.com
+Eng. Saad Ghonimy | ART Pharma | Eng. Manager | 1003343312 | 
+Eng. Salah Mousa | EPICO | Eng. Manager | 1099002188 | 
+Eng. Sameeh Mohamed | penta |  | 1061856526 | sameeh.mohamed@pentapharma.com
+Eng. Sameh Ghoneem | Sigma Tec |  | 01111884406 | sghonem@sigmatec-pharm.com
+Eng. Samer Samir | Amoun |  | 01066635356 | sreyad@amoun.com
+Eng. Sami El Serafi | penta |  | 1223794301 | sami.elserafi@gmail.com
+Eng. Samir yousef | Hikma |  | 0 1062464171 | syoussif@hikma.com
+Eng. Sara | Zad pharma |  | 623230523 | engsarahzad@yahoo.com
+Eng. Sayed Abu El Hamd | Pharo Pharma |  | 0 1270024444 | elsayed.aboelhamd@pharopharma.com
+Eng. Tamer El Gazzar | Sobek |  | 1006380647 | 
+Eng. Tarek Tawfik | Liptis |  | 0 1000077376 | tarek.tawfeek@liptisegypt.com
+Eng. Wageh Mounir | Marcyrl | Eng. Manager | 01227836753 | wagehmn@yahoo.com
+Eng. Wahid Ateik | Ateco |  | 0 1222453742 | wahid@atecoegypt.com
+Eng. Yasser Gouda | utopia | استشاري | 1000907608 | 
+Eng. Yasser Hassan | Astra Zenca |  | 0 1000192392 | yasser197746@gmail.com
+Eng.Adel Latif Girgis | Alfacure (EX Acapi) |  | 01200650042 | alatif@alphamoun.com
+Eng.Ahmed Aiad | Medizien |  | 1270005030 | ahmedaiiad@yahoo.com
+Eng.Ahmed Omar | utopia | Engineer | +201017721913 | 
+Eng.Akram Diab | Razy |  | 01060097432/01143250971 | 
+Eng.ali tobar | Mash Pharma |  | 01061977433 | 
+Eng.Ayman Ahmed Abdallah | Rameda |  | 01020990033 | ayman.abdallah@rameda.com
+Eng.Bahaa El sayed | Organo |  | 01126049711 | 
+Eng.Ehab El Hamzawy | Egypco pharma |  | +201277709893 | 
+Eng.Gamal Helmy | Alfacure (EX Acapi) |  | 01006003234 | ghelmy@alfacure.com
+Eng.Hossam | Memphis |  | 1144713878 | Eng.hossamaliali@gmail.com
+Eng.Khaled ali | Copad | 01009996106 رقم المصنع | 01224544592 | 
+Eng.Khaled el sayed | Organo |  | 01003969334 | 
+Eng.Khaled Hassan | Delta | Maintenince manager | +201225473663 | 
+Eng.Mahmoud Ibrahem | Pharma Swede | Electrical Engineer | 01000959615 | maintenance@pharmaswede.com
+Eng.Mahmoud Soliman | Orchidia | Eng. Manager | 01008562756 | 
+Eng.Mohamed ateeba | Amria |  | 01223730814 | amriyapharm_eng@yahoo.com
+Eng.Mohamed saed Baiomy | SAJA | f | 01001740579 | mohamed.baiomy@sajapharma.com.eg
+Eng.Mohamed Temraz | Amcomed | Owner | 01000882867 | amcomed.en@gmail.com
+Eng.Ramez Ramzy | Amoun |  | 01223706827 | 
+Eng.Sayed kaseem | Kerovest |  | 01006022314 | 
+Eng.wael El Sakka | Mash Pharma |  | 01220248505 | 
+GAFCO international |  |  | 1005153939 | No Factory
+Hanaa El kadi | Arab Jelatine | Quality Control | +201065850944 | 
+Hussien Salem | IDI | Production Manager | +201063788311 | 
+Intravenous Infusion | El Fath (Fipco) |  | 34628025 | 
+Islam Nassar | Novartis | Indirect Sourcing & e-Shop Spechialist | +201020006216 | islam.nassar@novartis.com
+leader-cosmetics | Leader |  | 242439010 | not tablet
+Mohamed Abd El Hamid | El Nasr | Maintenince manager | +201002940841 | mohamedallam424@gmail.com
+Mohamed Elbarbary |  |  | +201000414900 | m.elbarbary07@gmail.com
+Mohamed selim | Panex |  | 01065077233 | 
+Mr,Mohamed Soliman | Future (FPI) |  | +201229934881 | Purchase2@future-eg.com
+Mr. Abdallah |  |  | 1050000110 | طلب متابعه ع الواتس حاليآ - هيبقي يبعتلي الايميل
+Mr. Abdelaziz Fathy | Delta | مشتريات | 01008020722 | 
+Mr. Ahmed Mesekhy | El Debbeky |  | 01110501545 | 
+Mr. Alaa Ebrahim | Liptis |  | 01099951579 | alaa.ibrahim@liptisegypt.com
+Mr. Alaa el sakty | Beta |  | 01145506436 | 
+Mr. Amro Kafafy |  |  | 1274131000 | تبع صيدليات العقبي
+Mr. Badr Abd El hamid | Hikma |  | 0 1022239227 | BAbdelhamed@Hikma.com
+Mr. Khaled Mostafa | UP Pharma |  | 1064418973 | khaled.mostafa@gmail.com
+Mr. Mahmoud Mostafa | Misr pharma | المشتريات | 1021054068 | 
+Mr. Melad Baheg |  |  | 1279254979 | 
+Mr. Mohamed Bakr | Zeta pharma |  | 0 1282750000 | mohammed.bakr@zeta-pharma.com
+Mr. Mohamed Salah | NIlE | المشتريات | 1098999356 | 
+Mr. Mohsen Farouk | blue sky pharma |  | 0 1005783999 | tomohsen.farouk@gmail.com
+Mr. Mostafa Khalil | tabouk |  | 0 1022444007/9 | 
+Mr. Wael Mahmoud | Obour |  | 01006890038 | 
+Mr.Esmail | Pharma Swede | مدير المشتريات | 01009333033 | 
+Mr.Mohamed Badran |  |  | +201021061295 | mohamedyoussefbadran@yahoo.com
+Mr.Mohamed Hussein | Organo |  | 01118610026 | 
+Mr.Nagy beder | Ghannam |  | 0 1227468204 | Nagy.bedeir@gmail.com
+Mr.Shehab | Astra Zenca |  | 01026913807 | 
+Ms. Rasha El Boghdady | Misr pharma | المشتريات | 1070990885 | 
+Ms. Reham Osama | Sanofi Aventis |  | 0 1030028083 | Reham.Ossama@sanofi.com
+Nazieh Ahmed | GNP | Plant Manager | +201222456620 | nazieh31@gmail.com
+No Factory | Recipe Pharma |  | 233447725 | لاا يوجد مصنع متابعه علي فترات
+not tablet |  |  | 02 022733265 | www.apic-eg.com
+Saad Hamza | IDI | Engineering Section Head | +201095561288 | saadhamza82@yahoo.com
+Shouk Mohamed Fahmy | Kahira | Projects General Manager | +201001580215 | e.shouk@hotmail.com
+Tamer El Gazar | Adwia |  | +201006380647 | engineering@adwia.com
+Victor Beshay | GNP | Solid Production Section Head | +201223433217 | v_beshay@hotmail.com
+Walid Mosallam | Novartis |  | +201004139125 | walid.mosallam@novartis.com
+Yasser Ibrahim | AIG | Vice chairman | +201222109032 | dryasseribrahim@aigpharma.com
+الارقام مبتجمعش - متابعه | Inspire pharma |  | 226699347 | 226699346
+الرقم مبيجمعش |  |  | 02 - 24575308 | 
+العاشر من رمضان | Demonek |  | 055-4480-327 | 
+صيدليات 19011 بيعملو مصنع |  |  | http://excelpharma.com.eg/ | مفيش اي معلومات عن امصنع
+طلبت اكلمها بعد 10 ايام لانها الفترة دي عندها ضغط شغل يعني اخر الشهر | AUG |  | 0 1063613334 | alaa.abdelmohsen@augpharma.com
+في اسكندري |  |  | 34598439 | مفيش اي بيانات غير الرقم ده
+لم يتم الرد | Aghapi pharma |  | 086-2319100 | 
+مرفوع من الخدمة |  |  | 02-2363-5744 | غالبا هي هي نفس الشركة
+مكالمة غدا | safe Pharma |  | 34625057 | 03 5468016
+مكتب علمي لا يومجد مصنع | Elite Pharma |  | 02- 22731249 | 
+
+== Projects (216 records) ==
+Project ID | Project | Client | Supplier | Stage | Priority | Expected value | Next action | Next follow-up
+--------------------------------------------------------------------------------
+10AL/MA/387 | soft gelatin line | Pharco | SEC | Initial Discussion |  | 440,589 USD |  | 
+10AL/MA/388 | Drying Tumbler | Pharco | SEC | Initial Discussion |  | 64,940 USD |  | 
+10C/HA/225 | Tablet press machine | Al Andalous | Comasa | Initial Discussion |  |  |  | 
+10C/MP/349 | Inspection Kit | Al Andalous | Pacific | Initial Discussion |  | 3,200 USD |  | 
+10C/MP/350 | Ultrasonic Pass | Al Andalous | Pacific | Initial Discussion |  | 15,000 USD |  | 
+10OB/MA/190 | cartoning machine | Marcyrl | Bergami | Initial Discussion |  |  |  | 
+10OB/MA/426 | DPI Powder Blending Machine | Marcyrl |  | New Project |  |  |  | 
+10OC/MA/431 | pilot line | Nerhadou |  | New Project |  |  |  | 
+10OC/MA/432 | prduction line | Nerhadou |  | New Project |  |  |  | 
+10OC/MA/433 | Semi solid 500 line | Nerhadou | Tianfu | New Project |  | 66,500 USD |  | 
+10OC/MA/438 | Semi-Solid 1000 line | Nerhadou | Tianfu | New Project |  | 87,200 USD |  | 
+110B/MA/263 | Inspection Kit | Obour | Pacific | On Hold |  | 3,650 USD |  | 
+11C/HA/282 | dust colector | Eva Pharma | Orvitex | Closed – Lost |  |  |  | 
+11OC/HA/328 | Counting line | October pharma |  | New Project |  |  |  | 
+12AL/HA/268 | Tablet press machine | Pharo Pharma | Comasa | Closed – Lost |  | 111,270 EUR |  | 
+12AL/HA/336 | Punches & dies | Pharo Pharma | Pacific | On Hold |  | 3,757 USD |  | 
+12AL/HA/403 | volpack spare parts | Pharo Pharma | Volpak | Initial Discussion |  |  |  | 
+12AL/HA/414 | Bin blender | Pharo Pharma | Canaan | New Project |  | 45,000 USD |  | 
+12OB/MA/257 | Sachet machine | Orchidia | Volpak | On Hold |  |  |  | 
+12R/MA/273 | Punches and dies | P&C labs. | Pacific | Closed – Won |  | 3,216 USD |  | 
+12R/MA/324 | inspection Kit | P&C labs. |  | On Hold |  |  |  | 
+12R/MA/332 | Punches & dies | P&C labs. | Pacific | Closed – Lost |  | 3,235 USD |  | 
+12R/MA/380 | Purified Water | P&C labs. | PST | Initial Discussion |  | 226,600 USD |  | 
+12R/MA/424 | solid line | P&C labs. |  | New Project |  |  |  | 
+130C/HA/159 | Sifter | Rameda | FILTRA VIBRACION | Closed – Lost |  | 22,250 EUR |  | 
+130C/MA/330 | HSM + FBD + Mill 600L | Rameda | Comasa | Initial Discussion |  |  |  | 
+130C/MA/419 | Bin Blender 2000 lit | Rameda |  | New Project |  |  |  | 
+13C/HA/338 | Camera Vision | Jedco | Orvitex | Initial Discussion |  | 950,000 EGP |  | 
+14AL/MA/389 | Gelatin Melter | safe Pharma | Comasa | Initial Discussion |  |  |  | 
+14AL/MA/395 | cartoning machine | safe Pharma | Bergami | Initial Discussion |  |  |  | 
+14OC/MA/402 | inspection | SEDICO | Pacific | Initial Discussion |  |  |  | 
+14OC/MA/409 | Suchet | SEDICO | Volpak | Initial Discussion |  |  |  | 
+14OC/MA/410 | Punches & dies | SEDICO | Pacific | Initial Discussion |  |  |  | 
+15AL/MA/386 | Isolator  Sampling Isolator | Techopharma | Canaan | Initial Discussion |  |  |  | 
+15AL/MA/407 | HSM | Techopharma | Canaan | Initial Discussion |  |  |  | 
+15AL/MA/440 | Pro-Sifter | Techopharma |  | New Project |  |  |  | 
+16AL/MA/404 | Multi-tip punches | spemaco | Pacific | Initial Discussion |  |  |  | 
+16AL/MA/405 | Preparation Tanks | spemaco | Canaan | Initial Discussion |  |  |  | 
+16AL/MA/406 | cartoning machine | spemaco | Bergami | Initial Discussion |  |  |  | 
+17AL/MA/425 | Suchet | Dawak | Aipak | New Project |  | 139,200 USD |  | 
+17C/MP/354 | Punches & dies | Memphis | Pacific | Closed – Lost |  | 10,000 USD |  | 
+17C/MP/355 | خط انتاج | Tecno Gene | Canaan | On Hold |  |  |  | 
+18C/MA/264 | مضخة تغذيه | Misr pharma | Orvitex | Initial Discussion |  |  |  | 
+18C/MA/265 | عجان | Misr pharma | Orvitex | Initial Discussion |  | 2,340,000 EGP |  | 
+18C/MA/266 | اصلاح ماكينة | Misr pharma | Orvitex | Initial Discussion |  |  |  | 
+18OB/MA/428 | HSM + Drayer + Dray Mill | Middle East |  | New Project |  |  |  | 
+18OB/MA/429 | Bin blender | Middle East |  | New Project |  |  |  | 
+18OB/MA/430 | tools | Middle East | Pacific | New Project |  |  |  | 
+19AL/MA/416 | Bin blender | vitabiotics |  | New Project |  |  |  | 
+19AL/MA/441 | Punch Storage Cabinet | vitabiotics | Pacific | New Project |  | 11,700 USD |  | 
+19AL/MP/364 | wet mill | vitabiotics | Canaan | New Project |  |  |  | 
+19AL/MP/365 | coating | vitabiotics | Comasa | New Project |  |  |  | 
+19AL/MP/411 | Dust Collector with Arm | vitabiotics | Delfin | Initial Discussion |  | 15,078 EUR |  | 
+19AL/MP/412 | Punches & dies | vitabiotics | Pacific | Closed – Lost |  |  |  | 
+19AL/MP/415 | Drum Lifter | vitabiotics |  | New Project |  |  |  | 
+19C/MA/252 | Pilot line | citadel Pharma | Canaan | Initial Discussion |  | 361,690 USD |  | 
+19C/MA/337 | Punches & dies | NIlE | Pacific | Initial Discussion |  |  |  | 
+19OC/HA/173 | powder filling line | Simco - Shefa | RAV 1 | Initial Discussion |  | 492,000 EUR |  | 
+19OC/HA/174 | Coating machine | Simco - Shefa | Comasa | Initial Discussion |  | 447,300 EUR |  | 
+19OC/MA/243 | water station | Simco - Shefa | BIO-SPN | Initial Discussion |  | 72,800 USD |  | 
+19OC/MA/244 | Powder processing | Simco - Shefa | Comasa | Initial Discussion |  | 909,610 EUR |  | 
+19OC/MP/356 | Partition | Simco - Shefa | SPT | New Project |  |  |  | 
+1AL/MP/342 | Punches and dies | Alexandria Pharma | Pacific | Closed – Lost |  |  |  | 
+1E/HA/169 | sachet machine | Mepaco | Volpak | On Hold |  |  |  | 
+1E/HA/170 | Couting line | Mepaco | CVC | On Hold |  |  |  | 
+1E/HA/253 | خط الباودر بروسسنج | Mepaco | Comasa | On Hold |  |  |  | 
+1E/MP/373 | coating | Mepaco | Canaan | Initial Discussion |  |  |  | 
+1G/MA/260 | New Factory | Sabaa |  | New Project |  |  |  | 
+1KSA/HA/207 | drum blender | Tabuk |  | New Project |  |  |  | 
+1KSA/HA/208 | Sifter | Tabuk |  | New Project |  |  |  | 
+1KSA/HA/211 | Punches and dies(Prof 600 mg) | Tabuk |  | New Project |  |  |  | 
+1KSA/HA/242 | Dust Cups | Tabuk |  | New Project |  |  |  | 
+1KSA/HA/269 | Double Cone Blender | Tabuk |  | New Project |  |  |  | 
+1KSA/HA/334 | Punches & dies | Tabuk | Pacific | Initial Discussion |  |  |  | 
+1KSA/MP/344 | Punches & dies | Tabuk | Pacific | Initial Discussion |  |  |  | 
+1KSA/MP/345 | Punches & dies | Tabuk | Pacific | Closed – Won |  | 6,732 USD |  | 
+1KSA/MP/353 | Punches & dies | Tabuk | Pacific | Initial Discussion |  |  |  | 
+1KSA/MP/381 | Rapidus 50mg tools | Tabuk | Pacific | Initial Discussion |  | 3,630 USD |  | 
+1MA/HA/166 | Counting line | El Tayeb |  | New Project |  |  |  | 
+1MA/HA/167 | Bin Blender | El Tayeb |  | New Project |  |  |  | 
+1OB/MA/285 | punches and dies | Adwia | Pacific | Initial Discussion |  |  |  | 
+1OB/MA/286 | granulation  line | Adwia | Comasa | On Hold |  |  |  | 
+1OB/MA/366 | Labeling machine | Adwia | CVC | New Project |  |  |  | 
+1OB/MA/367 | Vial Inspection | Adwia |  | New Project |  |  |  | 
+1OB/MA/368 | Packaging machines: Blister/Bottle | Adwia | Bergami | New Project |  |  |  | 
+1RC/MA/437 | water system | Royal cosmatics | PST | New Project |  |  |  | 
+20B/HA/287 | granulation  line | Badr pharma |  | New Project |  |  |  | 
+22OC/MA/232 | pure steam generator | ART Pharma | BIO-SPN | On Hold |  | 30,000 USD |  | 
+23R/MA/259 |  | Rotabiogen (Hefny Group) |  | New Project |  |  |  | 
+23R/MA/417 | Spare Parts | Rotabiogen (Hefny Group) | PST | Initial Discussion |  |  |  | 
+24C/HA/147 | Blender | Sanofi Aventis | Comasa | New Project |  |  |  | 
+24C/HA/148 | Cone mill | Sanofi Aventis | Canaan | New Project |  |  |  | 
+24C/HA/149 | Bin blender | Sanofi Aventis | Comasa | New Project |  |  |  | 
+24C/HA/155 | 4 X Punches and dies(4 Sets) | Sanofi Aventis | Pacific | New Project |  |  |  | 
+24C/HA/186 | Punches and dies | Sanofi Aventis | Pacific | Closed – Won |  | 9,545 USD |  | 
+24C/HA/278 | Multitip punches | Sanofi Aventis | Pacific | New Project |  |  |  | 
+25R/MA/249 | granulation line | citadel Pharma | Canaan | Initial Discussion |  | 936,250 USD |  | 
+26C/HA/327 | Punches & dies | Multicare | Pacific | Closed – Won |  | 2,925 USD |  | 
+26C/HA/361 | multitap Punches & dies | Multicare |  | New Project |  | 20,650 USD |  | 
+27R/HA/309 | pilot machines | Vita care | Canaan | On Hold |  |  |  | 
+28R/HA/311 | API Factory | Arab API | Canaan | Closed – Lost |  |  |  | 
+28R/HA/329 | API Factory | Arab API | Tanlet | Closed – Lost |  |  |  | 
+29R/MA/443 | Viscous & light liquid filling line, plastic bottles (500-20,000 cP) | Suftina |  | New Project |  |  |  | 
+29R/MA/453 | Viscous & light liquid filling line, plastic bottles (500-10,000 cP) | Suftina |  | New Project |  |  |  | 
+29R/MA/454 | Semi-solid & viscous liquid filling line, plastic bottles (up to 300,000 cP) | Suftina |  | New Project |  |  |  | 
+29R/MA/455 | Perfume light liquid filling line, glass/plastic bottles | Suftina |  | New Project |  |  |  | 
+29R/MA/456 | Semi-solid & viscous liquid filling line, plastic tubes | Suftina |  | New Project |  |  |  | 
+29R/MA/457 | Vertical sachet filling machine (viscous liquids to semi-solids) | Suftina |  | New Project |  |  |  | 
+29R/MA/458 | Semi-solid & viscous liquid preparation tank 1000 L | Suftina |  | New Project |  |  |  | 
+29R/MA/459 | Semi-solid & viscous liquid preparation tank 1000 L & 500 L | Suftina |  | New Project |  |  |  | 
+29R/MA/460 | Preparation tank 300 L (perfumes) | Suftina |  | New Project |  |  |  | 
+29R/MA/461 | Labelling machine (round/flat bottles) | Suftina |  | New Project |  |  |  | 
+2AL/Ma/390 | Pilot Line 10 Kg | Amria | Canaan | Initial Discussion |  |  |  | 
+2AL/Ma/391 | Blister Machine | Amria | Canaan | Initial Discussion |  |  |  | 
+2AL/Ma/392 | Fitz Mill | Amria | Canaan | Initial Discussion |  |  |  | 
+2AL/Ma/394 | Drum Lifter for coating | Amria | Canaan | Initial Discussion |  |  |  | 
+2AL/Ma/397 | 4 * Metal Detector | Amria | Comasa | Initial Discussion |  |  |  | 
+2AL/Ma/442 | movable lifter | Amria | 2Lift | New Project |  | 42,502 EUR |  | 
+2C/HA/161 | High Shear Mixer | ADCO | Comasa | On Hold |  |  |  | 
+2OB/MA/413 | fbd R&D | Amoun | Comasa | Initial Discussion |  |  |  | 
+2OC/MA/434 | valves | Hikma | PST | New Project |  |  |  | 
+32OC/MA/420 | Spare Parts | ACDIMA | PST | New Project |  |  |  | 
+32OC/MP/346 | R&D Hormone line | ACDIMA |  | Initial Discussion |  |  |  | 
+32OC/MP/385 | Bin blender + Isoletor | ACDIMA | Canaan | Initial Discussion |  | 1,200,000 USD |  | 
+34C/MA/408 | Suchet | Riva | Volpak | Initial Discussion |  |  |  | 
+34C/MA/450 | Packaging machine | Riva |  | Initial Discussion |  |  |  | 
+34OC/MA/319 | granulation line | Ecophac | Canaan | On Hold |  | 427,350 USD |  | 
+34OC/MA/321 | inspection & polishing machine | Ecophac | Pacific | On Hold |  | 7,100 USD |  | 
+34OC/MA/418 | Bilyer Tablet Press | Ecophac | Prism | New Project |  | 38,000 USD |  | 
+37C/HA/168 | Automatic inspection machine | Viatris Mylan | Pacific | New Project |  |  |  | 
+38C/HA/171 | Punches and dies | Kahira | Pacific | Closed – Lost |  |  |  | 
+38C/MA/239 | vertical tablet de duster | Kahira | Target Innovations | On Hold |  |  |  | 
+38C/MA/240 | fluid bed dryer | Kahira | Comasa | On Hold |  |  |  | 
+38C/MA/241 | spare parts volpak - misspack | Kahira | Volpak | On Hold |  |  |  | 
+38C/MA/341 | Punches and dies | Kahira | Pacific | Closed – Lost |  |  |  | 
+38OC/HA/304 | Blister Packing Machine - Excel 44 | Safwa Pharm | Canaan | On Hold |  |  |  | 
+38OC/HA/305 | Capsule Filling Machine - PCAP 400 | Safwa Pharm | Canaan | On Hold |  |  |  | 
+38OC/HA/306 | Liquid Filling Line - 4 Head | Safwa Pharm | Canaan | On Hold |  |  |  | 
+39C/HA/213 | Roller Compactore | Melano Pharma | Canaan | Initial Discussion |  |  |  | 
+39C/HA/214 | Solid Line production | Melano Pharma | Canaan | Closed – Lost |  |  |  | 
+39C/HA/215 | pilot line | Melano Pharma | Canaan | Closed – Lost |  |  |  | 
+39C/HA/218 | compression machine | Melano Pharma | Canaan | Initial Discussion |  |  |  | 
+39C/HA/220 | capsule filling machine | Melano Pharma | Canaan | Initial Discussion |  |  |  | 
+39C/HA/221 | blister packing | Melano Pharma | Canaan | Closed – Lost |  |  |  | 
+39C/HA/222 | Sachet filling machine | Melano Pharma | Volpak | On Hold |  |  |  | 
+3AL/MA/398 | Coating | Arab Jelatine | Canaan | Initial Discussion |  |  |  | 
+3AL/MA/399 | Tablet Press | Arab Jelatine | Canaan | Initial Discussion |  |  |  | 
+3AL/MA/400 | Blister Machine | Arab Jelatine | Canaan | Initial Discussion |  |  |  | 
+3AL/MA/401 | Punches & dies | Arab Jelatine | Pacific | Initial Discussion |  | 1,975 USD |  | 
+3AS/HA/310 | R&D Machines | MUP | Comasa | New Project |  |  |  | 
+3B/MA/382 | Cone mill | Karman | Comasa | Initial Discussion |  |  |  | 
+3B/MA/383 | Punches & dies | Karman | Pacific | Initial Discussion |  |  |  | 
+3B/MA/384 | Polishing Kit | Karman | Pacific | Initial Discussion |  |  |  | 
+3C/MP/369 | Mill + blender + seiving | Agromed | Canaan | Initial Discussion |  |  |  | 
+3C/MP/370 | sachet filling + bags filling | Agromed | AKL | Initial Discussion |  |  |  | 
+3KSA/HA/200 | Powder processing | Zeta Gulf |  | New Project |  |  |  | 
+3KSA/HA/201 | partiton | Zeta Gulf |  | New Project |  |  |  | 
+3KSA/HA/202 | Sachet filling machine | Zeta Gulf |  | New Project |  |  |  | 
+3KSA/HA/203 | Tablet Press Machine | Zeta Gulf |  | New Project |  |  |  | 
+3KSA/HA/204 | Coating machine | Zeta Gulf |  | New Project |  |  |  | 
+3R/HA/289 | Polishing, inspection | Delta | Pacific | Initial Discussion |  |  |  | 
+3R/HA/292 | R&D Coating machine | Delta | Canaan | Initial Discussion |  |  |  | 
+3R/HA/389 | Punches &dies | Delta | Pacific | New Project |  |  |  | 
+3R/MP/343 | Punches and dies | Delta | Pacific | Initial Discussion |  |  |  | 
+3S/HA/224 | Auger Elevator | Zeta pharma |  | New Project |  |  |  | 
+3S/HA/247 | oncology project | Zeta pharma |  | New Project |  |  |  | 
+3S/HA/293 | stainless-steel fabrication works | Zeta pharma | Orvitex | Closed – Won |  | 975,000 EGP |  | 
+3S/HA/335 | Punches & dies | Zeta pharma | Pacific | Closed – Won |  | 7,890 USD |  | 
+3S/MP/363 | PUNCH KEYS | Zeta pharma | Pacific | Closed – Won |  | 585 USD |  | 
+3S/MP/379 | Punches & dies | Zeta pharma | Pacific | Closed – Won |  | 7,890 USD |  | 
+3SA/MA/258 | New Factory | Amcomed |  | New Project |  |  |  | 
+40C/HA/227 | Punches and dies | Kahira | Pacific | Closed – Lost |  |  |  | 
+40C/MP/352 | Punches & dies | El Gomhoreya |  | Closed – Lost |  |  |  | 
+40OC/MP/359 |  | intermedicavet | Canaan | Initial Discussion |  |  |  | 
+41C/HA/307 | Homogenizer | PLS | GUANFENG | On Hold |  |  |  | 
+41OC/MA/435 | sachet | Qodex Pharma |  | New Project |  |  |  | 
+41OC/MA/436 | tools | Qodex Pharma | Pacific | New Project |  |  |  | 
+42OC/MA/444 | Sachet machine | OBAID Pharma |  | New Project |  |  |  | 
+42OC/MA/445 | Blister Packing Machine | OBAID Pharma |  | New Project |  |  |  | 
+42OC/MA/446 | Semi-Solid 1000 line | OBAID Pharma |  | New Project |  |  |  | 
+42OC/MA/447 | Capsoul filling | OBAID Pharma |  | New Project |  |  |  | 
+42OC/MA/448 | soft gelatin line | OBAID Pharma |  | New Project |  |  |  | 
+43C/MA/421 | Water Purification System | Al-Azhar University | PST | New Project |  |  |  | 
+44C/MA/422 | CO₂ Pressure Regulato | Purus | PST | New Project |  |  |  | 
+45C/MA/423 | Bio Killer 500 L | Innova Corp | PST | New Project |  |  |  | 
+46C/MA/439 | Dry heat sterlizer | Dawzan egypt | PST | New Project |  | 73,000 USD |  | 
+4AL/MP/362 | Explosion Proof tank | Borg Pharma |  | Initial Discussion |  |  |  | 
+4AL/MP/372 | pilot line | Borg Pharma | Canaan | Initial Discussion |  |  |  | 
+4KSA/MP/375 | Sachet Filling Machine | FBH Pharmaceuticals | AKL | Initial Discussion |  |  |  | 
+4KSA/MP/376 | Pass Box and Purified Water | FBH Pharmaceuticals |  | New Project |  |  |  | 
+4KSA/MP/377 | Sieving & Mill & blender | FBH Pharmaceuticals | Canaan | New Project |  |  |  | 
+4KSA/MP/378 | Labeling machine | FBH Pharmaceuticals | CVC | New Project |  |  |  | 
+4OC/HA/299 | granulation line | AUG |  | Initial Discussion |  |  |  | 
+4OC/HA/300 | liquid line | AUG |  | Initial Discussion |  |  |  | 
+4OC/HA/301 | Sachet filling line | AUG |  | Initial Discussion |  |  |  | 
+50C/HA/333 | Lab coating - Roller | SAJA | Canaan | On Hold |  | 118,000 USD |  | 
+50C/HA/339 | Roller Compactor – R&D | SAJA | Orvitex | On Hold |  | 750,000 EGP |  | 
+50C/HA/340 | Coating machine - R&D | SAJA | Orvitex | On Hold |  |  |  | 
+5OB/MA/396 | Suchet | EGPI | Volpak | Initial Discussion |  | 119,594 EUR |  | 
+5R/MA/283 | Cone mill | EPICO | Comasa | Initial Discussion |  | 27,510 EUR |  | 
+5R/MP/358 | R&D Blister Machine | EPICO | Multigel | Closed – Lost |  |  |  | 
+6OB/MA/449 | Tablet Press | Egyphar |  | New Project |  |  |  | 
+7AL/MA/393 | Drum Lifter 1000 Kg. | European | Canaan | Initial Discussion |  |  |  | 
+7OB/HA/291 | Sachet filling machine | El Debbeky | Volpak | On Hold |  | 233,704 EUR |  | 
+7S/HA/294 | punches & dies | Avarious | Pacific | New Project |  |  |  | 
+8OB/MA/427 | Loop Tank Modification | Hi pharma | Orvitex | New Project |  | 640,000 EGP |  | 
+A/HA/295 | tube filling machine | Blue Bell Cosmetic | Bergami | Initial Discussion |  |  |  | 
+EYAD/MA/451 | Water station | Eng. Eyad Abunimr |  | On Hold |  |  |  | 
+EYAD/MA/452 | Syrup system | Eng. Eyad Abunimr |  | On Hold |  |  |  | 
+HA/316 | Polishing Machine | OBAID Pharma | Canaan | On Hold |  |  |  | 
+HA/318 | pilot granulation line | integrated sloutions |  | New Project |  |  |  | 
+HA/320 | pilot granulation line | Global Pharm | Canaan | On Hold |  |  |  | 
+Iraq/MP/357 | Roll compactor | Sama AL – Fayhaa | Canaan | Initial Discussion |  |  |  | 
+MA/331 | خط  300kg | OBAID Pharma | Canaan | Initial Discussion |  |  |  | 
+ME/5S/300 | Water treatment system | Rovan | BIO-SPN | Initial Discussion |  |  |  | 
+R/HA/360 | De-Blister Machine | Zeta pharma |  | Initial Discussion |  |  |  | 
+
+== Suppliers (28 records) ==
+Supplier | Country | Contact | Phone | Email | Machines
+--------------------------------------------------------------------------------
+2Lift | Denmark |  | +45 61 70 16 15 / +49 171 580 2721 | info@2lift.com | Material handling lifters
+Aipak | China |  | +86 27 86698193 | sales@aipak.com | 
+AKL |  |  |  |  | 
+Bergami | Italy |  | +39 051 875816 | sales@bergamisrl.com | Packaging machines
+BIO-SPN | India |  | +91 99670 96608 | info@biospn.in | 
+Canaan | China |  | +86 577 67378828 | canaan@chinacanaan.com | Pharmaceutical processing and packaging equipment
+Comasa | Spain |  | +34 938 016 681 |  | 
+CVC | Taiwan |  |  |  | Pharma packaging machines
+Delfin | Italy |  | +39 011 800 5500 | delfin@delfinconveyors.com | Pneumatic conveyors
+FILTRA VIBRACION | Spain |  | +34 933 956 739 | filtra@filtra.com | Vibrating sieves and screening equipment
+GUANFENG | China |  | +86 178 2680 8434 | export@syguanfeng.com | Tunnel freezers
+MentPack | Germany |  | +49 69 505064 218 | info@mentpack.com | Packaging machines
+Multigel | Italy |  | +39 055 8071085 | info@multigel.it | Galenic and pharmaceutical processing machinery
+Neuva Guesso |  |  |  |  | 
+Orvitex | Egypt |  |  | info@orvitex.com | 
+Pacific | India |  | +91 9145000862 | info@pacifictools.in | Tablet presses, tablet tooling
+Pharma S. T. | India |  | +91 77385 84304 | sales@pharma-st.com | Sterile processing, water and steam systems
+PMR | Italy |  | +39 0362 594502 | pmr@pmr.it | Filling, capping and labelling machines
+Prism | India |  | +91 96876 29250 | sales@prismpharmamachinery.com | Coating, granulation, milling
+PST | India |  | +91 77385 84304 | sales@pharma-st.com | Sterile processing, water and steam systems
+RAV 1 | Italy |  | +39 055 051 2440 | info@ravsistemi.it | Packaging machines
+Schedio | Switzerland |  | +41 91 228 06 51 | info@schedio.ch | 
+SEC |  |  |  |  | Softgel encapsulation lines
+SPT | Austria |  | +43 5337 63226 | info@spt-proxima.com | Tablet presses, capsule filling, coating, granulation
+Tanlet | China |  | +86 577 85883661 | tanlet@tanlet.com | Extraction and evaporation tanks, reactors
+Target Innovations | India |  |  |  | Metal detectors (tablet, gravity feed, micro scan)
+Tianfu | China |  |  | james@tfjx.com | 
+Volpak | Spain |  | +34 935 446 700 | main@volpak.com | Pouch packing machines
+
+== Visits (0 records) ==
+Date | Client | Contact | Purpose | Summary
+--------------------------------------------------------------------------------
