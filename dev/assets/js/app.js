@@ -267,9 +267,11 @@ function setActiveNav(key) {
 async function render() {
   const app = document.getElementById('app');
   if (!auth.isAuthenticated) {
+    const inv = location.hash.match(/^#\/invite\/(.+)$/);
     app.className = '';
     app.innerHTML = '';
-    authScreen.renderLogin(app);
+    if (inv) await authScreen.renderInvite(app, inv[1]);
+    else authScreen.renderLogin(app);
     return;
   }
   if (!state.user) {
