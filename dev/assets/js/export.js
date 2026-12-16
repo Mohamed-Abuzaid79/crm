@@ -1,5 +1,5 @@
 // export.js — CSV, Excel (SpreadsheetML) and JSON exports with no external libraries.
-import { downloadBlob } from './ui.js?v=7';
+import { downloadBlob } from './ui.js?v=8';
 
 function cellValue(v) {
   if (v === null || v === undefined) return '';

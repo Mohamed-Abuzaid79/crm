@@ -1,11 +1,11 @@
 // screens/management.js — pipeline, targets, reports centre and daily team reports.
-import { db, rpc } from '../api.js?v=7';
-import { t } from '../i18n.js?v=7';
-import * as ui from '../ui.js?v=7';
-import * as ch from '../charts.js?v=7';
-import { toCSV, toExcel, tableColumnsForPrint } from '../export.js?v=7';
-import { state, canWrite, isSuperAdmin, me, clientName, supplierName, userName, userOptions, activeUsers, stageInfo, company, currencyOptions } from '../store.js?v=7';
-import { pageHead, ccyLines } from './dashboard.js?v=7';
+import { db, rpc } from '../api.js?v=8';
+import { t } from '../i18n.js?v=8';
+import * as ui from '../ui.js?v=8';
+import * as ch from '../charts.js?v=8';
+import { toCSV, toExcel, tableColumnsForPrint } from '../export.js?v=8';
+import { state, canWrite, isSuperAdmin, me, clientName, supplierName, userName, userOptions, activeUsers, stageInfo, company, currencyOptions } from '../store.js?v=8';
+import { pageHead, ccyLines } from './dashboard.js?v=8';
 
 const OPEN = (p) => stageInfo(p.stage).is_open;
 const WON = (p) => ['Closed – Won', 'Order Won', 'Under Execution', 'Delivered'].includes(p.stage);
@@ -345,6 +345,7 @@ export async function renderDailyReports(el) {
             <div class="toolbar" style="margin-top:10px;gap:8px">
               <button class="btn gold" id="printDaily">${ui.esc(t('print_pdf'))}</button>
               <button class="btn" id="openDaily">Open report</button>
+              ${canWrite() ? `<button class="btn primary" id="saveDaily">Save report</button>` : ''}
             </div>` : ''}`)}</div>
       </div>`;
     el.querySelector('#empSel').onchange = (e) => { selUser = e.target.value; drawTeam(); };
@@ -362,6 +363,22 @@ export async function renderDailyReports(el) {
     };
     el.querySelector('#printDaily')?.addEventListener('click', () => ui.printHtml(dailyDoc(), 'Daily report'));
     el.querySelector('#openDaily')?.addEventListener('click', () => ui.openHtml(dailyDoc(), 'Daily report'));
+    el.querySelector('#saveDaily')?.addEventListener('click', async () => {
+      const btn = el.querySelector('#saveDaily');
+      btn.disabled = true;
+      try {
+        const c = auto.counts || {};
+        const lines = Object.entries(c).filter(([, v]) => v).map(([k, v]) => `${k.replace(/_/g, ' ')}: ${v}`);
+        const items = (auto.items || []).map((a) => `${a.type} — ${a.subject || ''}${a.customer_name ? ' (' + a.customer_name + ')' : ''}`);
+        const narrative = [...lines, ...(items.length ? ['Recorded activity:', ...items] : [])].join('\n') || 'No activity recorded for this day.';
+        const existing = await db.select('daily_reports', { filter: { user_id: `eq.${selUser}`, report_date: `eq.${selDate}` }, limit: 1 });
+        if (existing[0]) await db.update('daily_reports', existing[0].id, { narrative });
+        else await db.insert('daily_reports', { user_id: selUser, report_date: selDate, status: 'Draft', narrative });
+        ui.toast(t('saved') || 'Report saved', 'ok');
+        await drawTeam();
+      } catch (e) { ui.toast(e.message, 'err'); }
+      btn.disabled = false;
+    });
   };
 
   if (tab === 'team') await drawTeam(); else await drawMine();
