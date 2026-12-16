@@ -116,7 +116,7 @@ function shellHtml() {
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#/dashboard">
         <img src="assets/img/logo-white.svg" alt="MEPiX" class="brand-logo">
-        <span class="brand-env">${ui.esc(t('dev_badge'))}</span>
+        <span class="brand-env">${ui.esc((config.env||'production').toUpperCase())}</span>
       </a>
       <nav class="nav">${navHtml()}</nav>
       <div class="sidebar-foot">
