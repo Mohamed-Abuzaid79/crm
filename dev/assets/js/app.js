@@ -1,16 +1,16 @@
 // app.js — application shell: session, navigation, router, global search, notifications.
-import { auth, db, config, remember } from './api.js?v=8';
-import { t, setLang, lang, dir, LANGS } from './i18n.js?v=8';
-import * as ui from './ui.js?v=8';
-import { state, loadSession, loadRefs, canWrite, isSuperAdmin, me, setting } from './store.js?v=8';
-import * as authScreen from './screens/auth.js?v=8';
-import * as dashboard from './screens/dashboard.js?v=8';
-import * as crm from './screens/crm.js?v=8';
-import * as projects from './screens/projects.js?v=8';
-import * as ops from './screens/ops.js?v=8';
-import * as commercial from './screens/commercial.js?v=8';
-import * as management from './screens/management.js?v=8';
-import * as admin from './screens/admin.js?v=8';
+import { auth, db, config, remember } from './api.js?v=9';
+import { t, setLang, lang, dir, LANGS } from './i18n.js?v=9';
+import * as ui from './ui.js?v=9';
+import { state, loadSession, loadRefs, canWrite, isSuperAdmin, me, setting } from './store.js?v=9';
+import * as authScreen from './screens/auth.js?v=9';
+import * as dashboard from './screens/dashboard.js?v=9';
+import * as crm from './screens/crm.js?v=9';
+import * as projects from './screens/projects.js?v=9';
+import * as ops from './screens/ops.js?v=9';
+import * as commercial from './screens/commercial.js?v=9';
+import * as management from './screens/management.js?v=9';
+import * as admin from './screens/admin.js?v=9';
 
 const NAV = [
   { group: 'nav_main', items: [
@@ -269,9 +269,6 @@ async function render() {
   if (!auth.isAuthenticated) {
     const inv = location.hash.match(/^#\/invite\/(.+)$/);
     const wantsLogin = /login/.test(location.hash) || /login/.test(location.search);
-    if (!inv && !wantsLogin && config.gateAuth === false && config.devSession) {
-      try { await auth.signIn(config.devSession.email, config.devSession.password); } catch (e) { /* fall through to the sign-in screen */ }
-    }
     if (!auth.isAuthenticated) {
       app.className = '';
       app.innerHTML = '';

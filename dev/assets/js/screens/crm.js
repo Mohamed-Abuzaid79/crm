@@ -1,10 +1,10 @@
 // screens/crm.js — clients and contacts.
-import { db, rpc } from '../api.js?v=8';
-import { t } from '../i18n.js?v=8';
-import * as ui from '../ui.js?v=8';
-import { toCSV, toExcel } from '../export.js?v=8';
-import { state, canWrite, clientName, userName, userOptions, cityOptions, isSuperAdmin } from '../store.js?v=8';
-import { pageHead } from './dashboard.js?v=8';
+import { db, rpc } from '../api.js?v=9';
+import { t } from '../i18n.js?v=9';
+import * as ui from '../ui.js?v=9';
+import { toCSV, toExcel } from '../export.js?v=9';
+import { state, canWrite, clientName, userName, userOptions, cityOptions, isSuperAdmin } from '../store.js?v=9';
+import { pageHead } from './dashboard.js?v=9';
 
 const PAGE = 25;
 
