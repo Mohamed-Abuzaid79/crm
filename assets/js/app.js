@@ -1,8 +1,8 @@
 // app.js — shell, routing and events.
 
-import { store, session } from './store.js';
-import * as ui from './ui.js';
-import * as screens from './screens.js';
+import { store, session } from './store.js?v=7';
+import * as ui from './ui.js?v=7';
+import * as screens from './screens.js?v=7';
 
 const NAV = [
   { key: 'clients', label: 'Clients', icon: 'clients', title: 'Clients', sub: 'One record per client, with its contacts and projects' },
