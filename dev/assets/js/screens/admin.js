@@ -1,10 +1,10 @@
 // screens/admin.js — users, system settings, audit log, import/export, backup.
-import { db, rpc, auth, config } from '../api.js';
-import { t } from '../i18n.js';
-import * as ui from '../ui.js';
-import { toCSV, toExcel, toJSON } from '../export.js';
-import { state, canWrite, isSuperAdmin, me, loadRefs, userName } from '../store.js';
-import { pageHead } from './dashboard.js';
+import { db, rpc, auth, config } from '../api.js?v=3';
+import { t } from '../i18n.js?v=3';
+import * as ui from '../ui.js?v=3';
+import { toCSV, toExcel, toJSON } from '../export.js?v=3';
+import { state, canWrite, isSuperAdmin, me, loadRefs, userName } from '../store.js?v=3';
+import { pageHead } from './dashboard.js?v=3';
 
 function inviteUrl(token) { return `${location.origin}${location.pathname}#/invite/${token}`; }
 

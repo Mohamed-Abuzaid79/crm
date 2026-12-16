@@ -1,11 +1,11 @@
 // screens/management.js — pipeline, targets, reports centre and daily team reports.
-import { db, rpc } from '../api.js';
-import { t } from '../i18n.js';
-import * as ui from '../ui.js';
-import * as ch from '../charts.js';
-import { toCSV, toExcel, tableColumnsForPrint } from '../export.js';
-import { state, canWrite, isSuperAdmin, me, clientName, supplierName, userName, userOptions, activeUsers, stageInfo, company, currencyOptions } from '../store.js';
-import { pageHead, ccyLines } from './dashboard.js';
+import { db, rpc } from '../api.js?v=3';
+import { t } from '../i18n.js?v=3';
+import * as ui from '../ui.js?v=3';
+import * as ch from '../charts.js?v=3';
+import { toCSV, toExcel, tableColumnsForPrint } from '../export.js?v=3';
+import { state, canWrite, isSuperAdmin, me, clientName, supplierName, userName, userOptions, activeUsers, stageInfo, company, currencyOptions } from '../store.js?v=3';
+import { pageHead, ccyLines } from './dashboard.js?v=3';
 
 const OPEN = (p) => stageInfo(p.stage).is_open;
 const WON = (p) => ['Closed – Won', 'Order Won', 'Under Execution', 'Delivered'].includes(p.stage);

@@ -1,5 +1,5 @@
 // ui.js — shared interface helpers: formatting, tables, dialogs, forms, toasts.
-import { t, locale, dir } from './i18n.js';
+import { t, locale, dir } from './i18n.js?v=3';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
