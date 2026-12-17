@@ -1,10 +1,10 @@
 // screens/admin.js — users, system settings, audit log, import/export, backup.
-import { db, rpc, auth, config } from '../api.js?v=13';
-import { t, lang } from '../i18n.js?v=13';
-import * as ui from '../ui.js?v=13';
-import { toCSV, toExcel, toJSON } from '../export.js?v=13';
-import { state, canWrite, isSuperAdmin, me, loadRefs, userName } from '../store.js?v=13';
-import { pageHead } from './dashboard.js?v=13';
+import { db, rpc, auth, config } from '../api.js?v=16';
+import { t, lang } from '../i18n.js?v=16';
+import * as ui from '../ui.js?v=16';
+import { toCSV, toExcel, toJSON } from '../export.js?v=16';
+import { state, canWrite, isSuperAdmin, me, loadRefs, userName } from '../store.js?v=16';
+import { pageHead } from './dashboard.js?v=16';
 
 function inviteUrl(token) { return `${location.origin}${location.pathname}#/invite/${token}`; }
 
@@ -270,6 +270,106 @@ export async function renderAudit(el) {
     el.querySelector('#expXls').onclick = () => toExcel(rows, [{ key: 'at', label: 'When' }, { key: 'entity_type', label: 'Entity' }, { key: 'action', label: 'Action' }, { key: 'entity_id', label: 'Record' }], 'audit.xls', 'Audit');
   };
   await draw();
+}
+
+/* ============================== SIGN-IN HISTORY ============================== */
+export async function renderSignins(el) {
+  if (!isSuperAdmin()) { el.innerHTML = ui.emptyState(t('permission_denied')); return; }
+  const raw = await db.select('user_sessions', {
+    columns: 'id,started_at,last_seen_at,ended_at,ip,user_agent,source,user_id,app_users(email,display_name,role)',
+    order: 'started_at.desc',
+    limit: 2000,
+  });
+  const ONLINE_MS = 6 * 60 * 1000;
+  const rows = (raw || []).map((r) => {
+    const u = r.app_users || {};
+    const started = r.started_at ? new Date(r.started_at) : null;
+    const ended = r.ended_at ? new Date(r.ended_at) : null;
+    const last = r.last_seen_at ? new Date(r.last_seen_at) : null;
+    const active = !ended && last && (Date.now() - last.getTime()) < ONLINE_MS;
+    const ref = ended || last || started;
+    const minutes = started && ref ? Math.max(0, Math.round((ref - started) / 60000)) : null;
+    return {
+      id: r.id,
+      email: u.email || '', name: u.display_name || '', role: u.role || '',
+      started_at: r.started_at || '', ended_at: r.ended_at || '', last_seen_at: r.last_seen_at || '',
+      minutes, ip: (r.ip || '').replace(/\/\d+$/, ''), ua: r.user_agent || '',
+      state: ended ? 'ended' : (active ? 'active' : 'idle'),
+    };
+  });
+  const stateLabel = (s) => (s === 'active' ? t('signins_active') : s === 'ended' ? t('signins_ended') : t('signins_idle'));
+  const stateTone = (s) => (s === 'active' ? 'green' : s === 'ended' ? 'neutral' : 'blue');
+  const accounts = [...new Set(rows.map((r) => r.email))].filter(Boolean).sort();
+  let acct = '', fromD = '', toD = '', q = '';
+  const filtered = () => rows.filter((r) => {
+    if (acct && r.email !== acct) return false;
+    const d = (r.started_at || '').slice(0, 10);
+    if (fromD && d && d < fromD) return false;
+    if (toD && d && d > toD) return false;
+    if (q) {
+      const hay = `${r.name} ${r.email} ${r.ip} ${r.ua}`.toLowerCase();
+      if (!hay.includes(q.toLowerCase())) return false;
+    }
+    return true;
+  });
+  const drawRows = () => {
+    const list = filtered();
+    const box = el.querySelector('#sessBox');
+    const cnt = el.querySelector('#sessCount');
+    if (cnt) cnt.textContent = `${list.length} ${t('signins_rows')}`;
+    if (!box) return;
+    box.innerHTML = ui.table({
+      empty: t('no_results'),
+      columns: [
+        { label: t('signins_account'), render: (r) => `<div class="cell-main">${ui.esc(r.name || '—')}</div><div class="cell-sub">${ui.esc(r.email)}</div>` },
+        { label: t('started_at'), render: (r) => ui.esc(ui.fmtDateTime(r.started_at)) },
+        { label: t('ended_at'), render: (r) => (r.ended_at ? ui.esc(ui.fmtDateTime(r.ended_at)) : `<span class="muted">${ui.esc(t('not_closed'))}</span>`) },
+        { label: t('duration'), align: 'num', render: (r) => `<span style="white-space:nowrap">${r.minutes === null ? '—' : (r.minutes < 1 ? `&lt;1 ${ui.esc(t('signins_minutes'))}` : `${r.minutes} ${ui.esc(t('signins_minutes'))}`)}</span>` },
+        { label: t('signins_ip'), hideSm: true, render: (r) => (r.ip ? `<span class="mono small">${ui.esc(r.ip.replace(/\/\d+$/, ''))}</span>` : '') },
+        { label: t('device'), hideSm: true, render: (r) => (r.ua ? `<span class="small" title="${ui.esc(r.ua)}">${ui.esc(r.ua.slice(0, 46))}</span>` : '') },
+        { label: t('status'), render: (r) => ui.badge(stateLabel(r.state), stateTone(r.state)) },
+      ],
+      rows: list,
+    });
+  };
+  el.innerHTML = `${pageHead(t('signins_title'), `<span id="sessCount">${rows.length} ${ui.esc(t('signins_rows'))}</span>`, `<button class="btn" id="expSess">${ui.esc(t('excel'))}</button>`)}
+    <section class="card">
+      <p class="muted small" style="margin:0 0 12px">${ui.esc(t('signins_note'))}</p>
+      <div class="toolbar">
+        <select id="sessAcct"><option value="">${ui.esc(t('signins_all_accounts'))}</option>${accounts.map((a) => `<option value="${ui.esc(a)}">${ui.esc(a)}</option>`).join('')}</select>
+        <label class="muted small">${ui.esc(t('from'))} <input type="date" id="sessFrom"></label>
+        <label class="muted small">${ui.esc(t('to'))} <input type="date" id="sessTo"></label>
+        <input type="text" id="sessQ" placeholder="${ui.esc(t('search'))}…">
+        <button class="btn sm ghost" id="sessClear">${ui.esc(t('clear'))}</button>
+      </div>
+      <div id="sessBox"></div>
+    </section>`;
+  drawRows();
+  el.querySelector('#sessAcct').onchange = (e) => { acct = e.target.value; drawRows(); };
+  el.querySelector('#sessFrom').onchange = (e) => { fromD = e.target.value; drawRows(); };
+  el.querySelector('#sessTo').onchange = (e) => { toD = e.target.value; drawRows(); };
+  el.querySelector('#sessQ').oninput = (e) => { q = e.target.value; drawRows(); };
+  el.querySelector('#sessClear').onclick = () => {
+    acct = ''; fromD = ''; toD = ''; q = '';
+    el.querySelector('#sessAcct').value = '';
+    el.querySelector('#sessFrom').value = '';
+    el.querySelector('#sessTo').value = '';
+    el.querySelector('#sessQ').value = '';
+    drawRows();
+  };
+  el.querySelector('#expSess').onclick = () => {
+    const list = filtered();
+    toExcel(list, [
+      { key: 'name', label: t('name') },
+      { key: 'email', label: t('email_address') },
+      { key: 'started_at', label: t('started_at') },
+      { key: 'ended_at', label: t('ended_at') },
+      { key: 'minutes', label: `${t('duration')} (${t('signins_minutes')})` },
+      { key: 'ip', label: t('signins_ip') },
+      { key: 'ua', label: t('device') },
+      { key: 'state', label: t('status'), value: (r) => stateLabel(r.state) },
+    ], 'sign-in-history.xls', t('signins_sheet'));
+  };
 }
 
 /* ============================== IMPORT / EXPORT ============================== */

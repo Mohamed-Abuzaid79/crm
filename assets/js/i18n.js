@@ -12,7 +12,7 @@ const en = {
   nav_daily: 'Daily Team Reports', nav_targets: 'Sales Targets', nav_performance: 'Performance',
   nav_reports: 'Reports & Analytics', nav_docs: 'Documents', nav_documents: 'Document Center',
   nav_admin: 'Administration', nav_users: 'Users', nav_settings: 'System Settings', nav_audit: 'Audit Log',
-  nav_data: 'Import / Export', nav_backup: 'Backup & Recovery', nav_search: 'Search results',
+  nav_signins: 'Sign-in History', nav_data: 'Import / Export', nav_backup: 'Backup & Recovery', nav_search: 'Search results',
   // common
   search: 'Search', search_all: 'Search clients, contacts, projects, quotations…', loading: 'Loading…',
   save: 'Save', save_changes: 'Save changes', cancel: 'Cancel', close: 'Close', edit: 'Edit', add: 'Add',
@@ -142,6 +142,7 @@ const en = {
   started_at: 'Started', ended_at: 'Ended', duration: 'Duration', device: 'Device', not_closed: 'Not closed (no sign-out recorded)',
   sessions_title: 'Who is signed in now', sessions_note: 'A session means the browser still holds a valid login. It can stay open after a tab is closed until it expires, so treat it as the last sign of activity, not proof someone is at the screen.',
   online_now: 'Active now', last_seen: 'Last activity', open_since: 'Session open since', never_signed_in: 'Has not signed in yet', just_now: 'just now', no_sessions: 'No open sessions',
+  signins_title: 'Sign-in History', signins_note: 'One row per session, newest first. A row means that browser held a valid login, not proof that someone was at the screen: a session can stay open after the tab is closed until it expires. Sessions are written when the app starts and refreshed every 5 minutes while it stays open; the earliest rows were imported from the provider\'s live sessions, and their IP or device may be blank.', signins_account: 'Account', signins_ip: 'IP address', signins_active: 'Active now', signins_idle: 'Open, no recent activity', signins_ended: 'Ended', signins_all_accounts: 'All accounts', signins_rows: 'sessions', signins_sheet: 'Sign-in sessions', signins_minutes: 'min',
   language: 'Language', profile: 'Profile', version: 'Version', environment: 'Environment',
   rows: 'rows', select_rows: 'Select at least one row', permission_denied: 'You do not have permission for this action',
 };
@@ -156,7 +157,7 @@ const ar = {
   nav_daily: 'التقارير اليومية', nav_targets: 'التارجتس', nav_performance: 'الأداء',
   nav_reports: 'التقارير والتحليلات', nav_docs: 'المستندات', nav_documents: 'مركز المستندات',
   nav_admin: 'الإدارة والنظام', nav_users: 'المستخدمون', nav_settings: 'إعدادات النظام', nav_audit: 'سجل التغييرات',
-  nav_data: 'استيراد / تصدير', nav_backup: 'النسخ الاحتياطي', nav_search: 'نتائج البحث',
+  nav_signins: 'سجل الجلسات', nav_data: 'استيراد / تصدير', nav_backup: 'النسخ الاحتياطي', nav_search: 'نتائج البحث',
   search: 'بحث', search_all: 'ابحث في العملاء وجهات الاتصال والمشاريع والعروض…', loading: 'جار التحميل…',
   save: 'حفظ', save_changes: 'حفظ التعديلات', cancel: 'إلغاء', close: 'إغلاق', edit: 'تعديل', add: 'إضافة',
   new: 'جديد', delete: 'حذف', archive: 'أرشفة', restore: 'استرجاع', export: 'تصدير', print: 'طباعة',
@@ -273,6 +274,7 @@ const ar = {
   started_at: 'البداية', ended_at: 'النهاية', duration: 'المدة', device: 'الجهاز', not_closed: 'لم تُغلق (لا يوجد تسجيل خروج)',
   sessions_title: 'مين داخل النظام دلوقتي', sessions_note: 'الجلسة معناها إن المتصفح لسه معاه تسجيل دخول صالح. الجلسة قد تفضل مفتوحة بعد قفل التاب لحد ما تنتهي، فاعتبرها آخر نشاط مش دليل إن حد قدام الشاشة.',
   online_now: 'نشط الآن', last_seen: 'آخر نشاط', open_since: 'الجلسة مفتوحة من', never_signed_in: 'لم يسجل الدخول بعد', just_now: 'الآن', no_sessions: 'لا توجد جلسات مفتوحة',
+  signins_title: 'سجل الجلسات', signins_note: 'كل صف جلسة واحدة، الأحدث الأول. الصف معناه إن المتصفح كان معاه تسجيل دخول صالح، مش دليل إن حد كان قدام الشاشة: الجلسة قد تفضل مفتوحة بعد قفل التاب لحد ما تنتهي. الجلسات تُكتب عند فتح النظام وتُحدَّث كل 5 دقائق طول ما هو مفتوح؛ وأقدم الصفوف مستوردة من جلسات المزوّد، وممكن الـIP أو الجهاز فيها فاضي.', signins_account: 'الحساب', signins_ip: 'الـIP', signins_active: 'نشطة الآن', signins_idle: 'مفتوحة، بدون نشاط حديث', signins_ended: 'منتهية', signins_all_accounts: 'كل الحسابات', signins_rows: 'جلسة', signins_sheet: 'الجلسات', signins_minutes: 'دقيقة',
   language: 'اللغة', profile: 'الحساب', version: 'الإصدار', environment: 'البيئة',
   rows: 'صف', select_rows: 'اختر صف واحد على الأقل', permission_denied: 'مش مسموح لك بالإجراء ده',
 };

@@ -1,7 +1,7 @@
 // app.js — application shell: session, navigation, router, global search, notifications.
-import { auth, db, config, remember } from './api.js?v=13';
-import { t, setLang, lang, dir, LANGS } from './i18n.js?v=13';
-import * as ui from './ui.js?v=13';
+import { auth, db, config, remember } from './api.js?v=16';
+import { t, setLang, lang, dir, LANGS } from './i18n.js?v=16';
+import * as ui from './ui.js?v=16';
 
 const SESS_KEY = 'crm_session_row';
 function startOrTouchSession() {
@@ -30,15 +30,15 @@ function endSession() {
   if (!sid) return Promise.resolve();
   return db.update('user_sessions', sid, { ended_at: new Date().toISOString() }).catch(() => {});
 }
-import { state, loadSession, loadRefs, canWrite, isSuperAdmin, me, setting } from './store.js?v=13';
-import * as authScreen from './screens/auth.js?v=13';
-import * as dashboard from './screens/dashboard.js?v=13';
-import * as crm from './screens/crm.js?v=13';
-import * as projects from './screens/projects.js?v=13';
-import * as ops from './screens/ops.js?v=13';
-import * as commercial from './screens/commercial.js?v=13';
-import * as management from './screens/management.js?v=13';
-import * as admin from './screens/admin.js?v=13';
+import { state, loadSession, loadRefs, canWrite, isSuperAdmin, me, setting } from './store.js?v=16';
+import * as authScreen from './screens/auth.js?v=16';
+import * as dashboard from './screens/dashboard.js?v=16';
+import * as crm from './screens/crm.js?v=16';
+import * as projects from './screens/projects.js?v=16';
+import * as ops from './screens/ops.js?v=16';
+import * as commercial from './screens/commercial.js?v=16';
+import * as management from './screens/management.js?v=16';
+import * as admin from './screens/admin.js?v=16';
 
 const NAV = [
   { group: 'nav_main', items: [
@@ -70,6 +70,7 @@ const NAV = [
     { key: 'admin/users', label: 'nav_users', icon: '☗' },
     { key: 'admin/settings', label: 'nav_settings', icon: '⚒' },
     { key: 'admin/audit', label: 'nav_audit', icon: '⧉' },
+    { key: 'admin/signins', label: 'nav_signins', icon: '⏱' },
     { key: 'admin/data', label: 'nav_data', icon: '⇅' },
     { key: 'admin/backup', label: 'nav_backup', icon: '⛁' },
   ] },
@@ -103,6 +104,7 @@ const ROUTES = [
   ['admin/users', () => admin.renderUsers],
   ['admin/settings', () => admin.renderSettings],
   ['admin/audit', () => admin.renderAudit],
+  ['admin/signins', () => admin.renderSignins],
   ['admin/data', () => admin.renderData],
   ['admin/backup', () => admin.renderBackup],
   ['search', () => dashboard.renderSearchResults],

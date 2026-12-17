@@ -1,5 +1,5 @@
 // charts.js — dependency-free SVG charts (bars, donut, line) that follow the brand palette.
-import { esc, fmtNum } from './ui.js?v=13';
+import { esc, fmtNum } from './ui.js?v=16';
 
 const C = { navy: '#00142D', navy2: '#0A2E52', gold: '#C99F4C', gold2: '#E8C984', silver: '#BCC0C7', blue: '#2C6CB0', green: '#1B7A4B', red: '#B4342B', amber: '#A96A0B' };
 const PALETTE = [C.navy2, C.gold, C.blue, C.green, C.amber, C.red, '#6B4C9A', '#3A8F8F', '#8A6A3F', C.silver];
