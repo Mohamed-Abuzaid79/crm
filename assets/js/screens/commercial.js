@@ -1,11 +1,11 @@
 // screens/commercial.js — quotations with revisions, suppliers, machine catalog, document center.
-import { db, rpc, storage } from '../api.js?v=21';
-import { t } from '../i18n.js?v=21';
-import * as ui from '../ui.js?v=21';
-import { toCSV, toExcel } from '../export.js?v=21';
-import { state, canWrite, me, clientName, supplierName, userName, userOptions, supplierOptions, currencyOptions } from '../store.js?v=21';
-import { pageHead } from './dashboard.js?v=21';
-import { uploadFiles } from './crm.js?v=21';
+import { db, rpc, storage } from '../api.js?v=22';
+import { t } from '../i18n.js?v=22';
+import * as ui from '../ui.js?v=22';
+import { toCSV, toExcel } from '../export.js?v=22';
+import { state, canWrite, me, clientName, supplierName, userName, userOptions, supplierOptions, currencyOptions } from '../store.js?v=22';
+import { pageHead } from './dashboard.js?v=22';
+import { uploadFiles } from './crm.js?v=22';
 
 const PAGE = 25;
 const Q_STATUS = ['Draft', 'Received from Supplier', 'Under Review', 'Sent to Customer', 'Revised', 'Negotiation', 'Accepted', 'Rejected', 'Expired'];

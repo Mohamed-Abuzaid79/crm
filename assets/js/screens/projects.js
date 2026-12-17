@@ -1,14 +1,14 @@
 // screens/projects.js — project list, kanban, creation wizard and project workspace.
-import { db, rpc } from '../api.js?v=21';
-import { t } from '../i18n.js?v=21';
-import * as ui from '../ui.js?v=21';
-import { toCSV, toExcel } from '../export.js?v=21';
-import { state, canWrite, me, clientName, supplierName, userName, userOptions, supplierOptions, clientOptions, stageOptions, currencyOptions, stageInfo, openStages, isSuperAdmin } from '../store.js?v=21';
-import { pageHead } from './dashboard.js?v=21';
-import { uploadFiles } from './crm.js?v=21';
+import { db, rpc } from '../api.js?v=22';
+import { t } from '../i18n.js?v=22';
+import * as ui from '../ui.js?v=22';
+import { toCSV, toExcel } from '../export.js?v=22';
+import { state, canWrite, me, clientName, supplierName, userName, userOptions, supplierOptions, clientOptions, stageOptions, currencyOptions, stageInfo, openStages, isSuperAdmin } from '../store.js?v=22';
+import { pageHead } from './dashboard.js?v=22';
+import { uploadFiles } from './crm.js?v=22';
 
 const PAGE = 25;
-const LIST_COLS = 'id,project_code,name,customer_id,supplier_id,responsible_id,stage,priority,currency,expected_value,final_value,final_currency,probability,created_date,expected_close,actual_close,next_follow_up_date,health,archived_at,category,machine_text,updated_at';
+const LIST_COLS = 'id,project_code,name,customer_id,supplier_id,responsible_id,stage,priority,currency,expected_value,final_value,final_currency,probability,created_date,created_year,expected_close,actual_close,next_follow_up_date,health,archived_at,category,machine_text,updated_at';
 
 /* ---------------------------- list + kanban ---------------------------- */
 export async function renderProjects(el, params) {
@@ -339,7 +339,7 @@ export async function renderProjectDetail(el, { id }) {
         <div><span>${ui.esc(t('machine_category'))}</span><b>${ui.esc(p.category || '—')}</b></div>
         <div><span>${ui.esc(t('project_source'))}</span><b>${ui.esc(p.source || '—')}</b></div>
         <div><span>${ui.esc(t('competitor'))}</span><b>${ui.esc(p.competitor || '—')}</b></div>
-        <div><span>${ui.esc(t('created_at'))}</span><b>${ui.fmtDate(p.created_date || p.created_at)}</b></div>
+        <div><span>${ui.esc(t('created_at'))}</span><b>${p.created_date ? ui.fmtDate(p.created_date) : (p.created_year ? String(p.created_year) : ui.fmtDate(p.created_at))}</b></div>
       </div>`)}
       ${ui.card(t('description'), `<p>${ui.esc(p.description || '—')}</p>${p.technical_requirements ? `<h4 class="mini-head">${ui.esc(t('technical_requirements'))}</h4><p>${ui.esc(p.technical_requirements)}</p>` : ''}${p.customer_requirements ? `<h4 class="mini-head">${ui.esc(t('customer_requirements'))}</h4><p>${ui.esc(p.customer_requirements)}</p>` : ''}${p.production_capacity ? `<h4 class="mini-head">${ui.esc(t('production_capacity'))}</h4><p>${ui.esc(p.production_capacity)}</p>` : ''}`)}
     </div>

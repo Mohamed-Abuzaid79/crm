@@ -1,11 +1,11 @@
 // screens/dashboard.js — control room, personal workspace and search results.
-import { db } from '../api.js?v=21';
-import { t } from '../i18n.js?v=21';
-import * as ui from '../ui.js?v=21';
-import * as ch from '../charts.js?v=21';
-import { state, me, isSuperAdmin, canWrite, stageInfo, userName, clientName, supplierName, setting } from '../store.js?v=21';
+import { db } from '../api.js?v=22';
+import { t } from '../i18n.js?v=22';
+import * as ui from '../ui.js?v=22';
+import * as ch from '../charts.js?v=22';
+import { state, me, isSuperAdmin, canWrite, stageInfo, userName, clientName, supplierName, setting } from '../store.js?v=22';
 
-export const PROJECT_COLS = 'id,project_code,name,customer_id,supplier_id,responsible_id,stage,priority,currency,expected_value,final_value,final_currency,probability,created_date,expected_close,actual_close,next_follow_up_date,health,archived_at,category,updated_at';
+export const PROJECT_COLS = 'id,project_code,name,customer_id,supplier_id,responsible_id,stage,priority,currency,expected_value,final_value,final_currency,probability,created_date,created_year,expected_close,actual_close,next_follow_up_date,health,archived_at,category,updated_at';
 
 export function pageHead(title, sub, actions = '', crumbs = '') {
   return `<div class="page-head">

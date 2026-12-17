@@ -1,7 +1,7 @@
 // app.js — application shell: session, navigation, router, global search, notifications.
-import { auth, db, config, remember } from './api.js?v=21';
-import { t, setLang, lang, dir, LANGS } from './i18n.js?v=21';
-import * as ui from './ui.js?v=21';
+import { auth, db, config, remember } from './api.js?v=22';
+import { t, setLang, lang, dir, LANGS } from './i18n.js?v=22';
+import * as ui from './ui.js?v=22';
 
 const SESS_KEY = 'crm_session_row';
 function startOrTouchSession() {
@@ -30,15 +30,15 @@ function endSession() {
   if (!sid) return Promise.resolve();
   return db.update('user_sessions', sid, { ended_at: new Date().toISOString() }).catch(() => {});
 }
-import { state, loadSession, loadRefs, canWrite, isSuperAdmin, me, setting } from './store.js?v=21';
-import * as authScreen from './screens/auth.js?v=21';
-import * as dashboard from './screens/dashboard.js?v=21';
-import * as crm from './screens/crm.js?v=21';
-import * as projects from './screens/projects.js?v=21';
-import * as ops from './screens/ops.js?v=21';
-import * as commercial from './screens/commercial.js?v=21';
-import * as management from './screens/management.js?v=21';
-import * as admin from './screens/admin.js?v=21';
+import { state, loadSession, loadRefs, canWrite, isSuperAdmin, me, setting } from './store.js?v=22';
+import * as authScreen from './screens/auth.js?v=22';
+import * as dashboard from './screens/dashboard.js?v=22';
+import * as crm from './screens/crm.js?v=22';
+import * as projects from './screens/projects.js?v=22';
+import * as ops from './screens/ops.js?v=22';
+import * as commercial from './screens/commercial.js?v=22';
+import * as management from './screens/management.js?v=22';
+import * as admin from './screens/admin.js?v=22';
 
 const NAV = [
   { group: 'nav_main', items: [
@@ -147,8 +147,11 @@ function shellHtml() {
   <div class="shell">
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#/dashboard">
-        <img src="assets/img/logo-white.svg" alt="MEPiX" class="brand-logo">
-        <span class="brand-env">${ui.esc((config.env||'production').toUpperCase())}</span>
+        <span class="brand-stack">
+          <span class="bs-co">MP ENGINEERING</span>
+          <img class="bs-mark" src="assets/img/mepix-word-white.svg" alt="MEPiX">
+          <span class="bs-cat"><span class="bs-word">CRM</span><span class="bs-by">by M.Abuzaid</span></span>
+        </span>
       </a>
       <nav class="nav">${navHtml()}</nav>
       <div class="sidebar-foot">

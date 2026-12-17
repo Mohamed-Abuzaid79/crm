@@ -1,5 +1,5 @@
 // ui.js — shared interface helpers: formatting, tables, dialogs, forms, toasts.
-import { t, locale, dir } from './i18n.js?v=21';
+import { t, locale, dir } from './i18n.js?v=22';
 
 const EYE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5 5.5 12 5.5 22.5 12 22.5 12 19 18.5 12 18.5 1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>';
 const EYE_OFF = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 6.1A9.7 9.7 0 0 1 12 6c7 0 10.5 6 10.5 6a17 17 0 0 1-3.3 4"/><path d="M6.3 7.8A16.6 16.6 0 0 0 1.5 12S5 18 12 18c1.4 0 2.7-.2 3.8-.6"/></svg>';
