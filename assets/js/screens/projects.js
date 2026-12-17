@@ -1,11 +1,11 @@
 // screens/projects.js — project list, kanban, creation wizard and project workspace.
-import { db, rpc } from '../api.js?v=18';
-import { t } from '../i18n.js?v=18';
-import * as ui from '../ui.js?v=18';
-import { toCSV, toExcel } from '../export.js?v=18';
-import { state, canWrite, me, clientName, supplierName, userName, userOptions, supplierOptions, clientOptions, stageOptions, currencyOptions, stageInfo, openStages, isSuperAdmin } from '../store.js?v=18';
-import { pageHead } from './dashboard.js?v=18';
-import { uploadFiles } from './crm.js?v=18';
+import { db, rpc } from '../api.js?v=21';
+import { t } from '../i18n.js?v=21';
+import * as ui from '../ui.js?v=21';
+import { toCSV, toExcel } from '../export.js?v=21';
+import { state, canWrite, me, clientName, supplierName, userName, userOptions, supplierOptions, clientOptions, stageOptions, currencyOptions, stageInfo, openStages, isSuperAdmin } from '../store.js?v=21';
+import { pageHead } from './dashboard.js?v=21';
+import { uploadFiles } from './crm.js?v=21';
 
 const PAGE = 25;
 const LIST_COLS = 'id,project_code,name,customer_id,supplier_id,responsible_id,stage,priority,currency,expected_value,final_value,final_currency,probability,created_date,expected_close,actual_close,next_follow_up_date,health,archived_at,category,machine_text,updated_at';
@@ -51,6 +51,7 @@ export async function renderProjects(el, params) {
     el.innerHTML = `${pageHead(t('projects_title'), `${count || 0} ${t('rows')}`,
       `${canWrite() ? `<button class="btn primary" id="newProject">＋ ${ui.esc(t('projects_new'))}</button>` : ''}
        <button class="btn" id="expCsv">${ui.esc(t('csv'))}</button><button class="btn" id="expXls">${ui.esc(t('excel'))}</button>
+       <button class="btn" id="expFull">${ui.esc(t('full_export'))}</button>
        <button class="btn ${view === 'kanban' ? 'gold' : ''}" id="viewToggle">${ui.esc(view === 'kanban' ? t('list') : t('kanban'))}</button>`)}
       <section class="card">
         <div class="toolbar">
@@ -82,6 +83,35 @@ export async function renderProjects(el, params) {
     ];
     el.querySelector('#expCsv')?.addEventListener('click', async () => toCSV(await db.select('projects', { order: 'project_code.asc' }), cols, 'projects.csv'));
     el.querySelector('#expXls')?.addEventListener('click', async () => toExcel(await db.select('projects', { order: 'project_code.asc' }), cols, 'projects.xls', 'Projects'));
+    el.querySelector('#expFull')?.addEventListener('click', async () => {
+      const all = await db.select('projects', {
+        columns: 'project_code,name,customer_id,supplier_id,competitor,expected_value,final_value,currency,final_currency,lost_reason,stage,internal_notes,archived_at',
+        order: 'project_code.asc', limit: 2000,
+      });
+      const out = (all || []).filter((r) => !r.archived_at).map((r) => {
+        const hasFinal = r.final_value !== null && r.final_value !== undefined && r.final_value !== '';
+        const v = hasFinal ? r.final_value : r.expected_value;
+        const c = hasFinal ? (r.final_currency || r.currency) : r.currency;
+        return {
+          client: clientName(r.customer_id) || '',
+          code: r.project_code || '',
+          supplier: r.supplier_id ? (supplierName(r.supplier_id) || '') : '',
+          competitor: r.competitor || '',
+          price: v === null || v === undefined || v === '' ? '' : `${ui.fmtNum(v)} ${c || ''}`.trim(),
+          status: r.lost_reason || r.stage || '',
+          notes: r.internal_notes || '',
+        };
+      });
+      toExcel(out, [
+        { key: 'client', label: t('client') },
+        { key: 'code', label: t('project_code') },
+        { key: 'supplier', label: t('supplier') },
+        { key: 'competitor', label: t('competitor') },
+        { key: 'price', label: t('our_price') },
+        { key: 'status', label: t('lost_reason_status') },
+        { key: 'notes', label: t('notes') },
+      ], 'MEPiX-projects.xls', t('projects_title'));
+    });
     if (view === 'kanban') wireKanban(el, draw);
   };
   await draw();

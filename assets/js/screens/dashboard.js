@@ -1,9 +1,9 @@
 // screens/dashboard.js — control room, personal workspace and search results.
-import { db } from '../api.js?v=18';
-import { t } from '../i18n.js?v=18';
-import * as ui from '../ui.js?v=18';
-import * as ch from '../charts.js?v=18';
-import { state, me, isSuperAdmin, canWrite, stageInfo, userName, clientName, supplierName, setting } from '../store.js?v=18';
+import { db } from '../api.js?v=21';
+import { t } from '../i18n.js?v=21';
+import * as ui from '../ui.js?v=21';
+import * as ch from '../charts.js?v=21';
+import { state, me, isSuperAdmin, canWrite, stageInfo, userName, clientName, supplierName, setting } from '../store.js?v=21';
 
 export const PROJECT_COLS = 'id,project_code,name,customer_id,supplier_id,responsible_id,stage,priority,currency,expected_value,final_value,final_currency,probability,created_date,expected_close,actual_close,next_follow_up_date,health,archived_at,category,updated_at';
 
@@ -210,4 +210,60 @@ export async function renderSearchResults(el, params) {
   const rows = q ? await (await import('../api.js')).rpc('global_search', { p_q: q }) : [];
   el.innerHTML = `${pageHead(t('nav_search'), `${ui.esc(q)} · ${rows.length}`)}
     ${ui.card(t('search'), rows.length ? `<ul class="plain-list">${rows.map((r) => `<li><span class="badge badge-neutral">${ui.esc(r.kind)}</span> <a href="#/${r.screen}${r.kind === 'client' || r.kind === 'project' ? '/' + r.id : ''}">${ui.esc(r.label)}</a> <span class="muted small">${ui.esc(r.sub || '')}</span></li>`).join('')}</ul>` : ui.emptyState(t('no_results')))}`;
+}
+
+/* ============================== NEEDS ME ============================== */
+export async function renderNeeds(el) {
+  const today = ui.today();
+  const [fus, projects] = await Promise.all([
+    db.select('follow_ups', { order: 'due_date.asc', limit: 1000 }),
+    db.select('projects', { columns: PROJECT_COLS, filter: { archived_at: 'is.null' }, order: 'updated_at.desc', limit: 1000 }),
+  ]);
+  const lateFu = (fus || []).filter((f) => f.status !== 'Completed' && f.status !== 'Cancelled' && f.due_date && f.due_date <= today);
+  const fuProj = new Set(lateFu.map((f) => f.project_id).filter(Boolean));
+  const active = (projects || []).filter((p) => { const s = stageInfo(p.stage); return s.is_open && !s.is_won; });
+  const overdueProj = active.filter((p) => p.next_follow_up_date && p.next_follow_up_date <= today && !fuProj.has(p.id));
+  const stalled = active.filter((p) => !p.next_follow_up_date && !p.next_action);
+  const noValue = active.filter((p) => p.expected_value === null || p.expected_value === undefined || p.expected_value === '');
+  const projIds = new Set([...overdueProj.map((p) => p.id), ...stalled.map((p) => p.id), ...noValue.map((p) => p.id)]);
+  const total = lateFu.length + projIds.size;
+  const daysLate = (d) => Math.max(0, Math.round((new Date(today) - new Date(d)) / 86400000));
+
+  overdueProj.sort((a, b) => String(a.next_follow_up_date).localeCompare(String(b.next_follow_up_date)));
+  stalled.sort((a, b) => (Number(b.expected_value) || 0) - (Number(a.expected_value) || 0));
+  noValue.sort((a, b) => String(a.created_date || '9999').localeCompare(String(b.created_date || '9999')));
+
+  const fuTable = ui.table({
+    empty: t('needs_empty'),
+    columns: [
+      { label: t('due_date'), render: (r) => `<span class="badge ${r.due_date < today ? 'badge-red' : ''}">${ui.fmtDate(r.due_date)}</span>` },
+      { label: t('type'), hideSm: true, render: (r) => ui.esc(r.type || '—') },
+      { label: t('meeting_summary'), render: (r) => `<div class="cell-main">${ui.esc(r.subject || '—')}</div><div class="cell-sub">${ui.esc(r.customer_id ? clientName(r.customer_id) : '')}</div>` },
+      { label: t('owner'), hideSm: true, render: (r) => ui.esc(r.responsible_id ? userName(r.responsible_id) : '—') },
+      { label: '', align: 'num', render: (r) => (r.due_date < today ? `<span class="muted small">${daysLate(r.due_date)} ${ui.esc(t('needs_days_late'))}</span>` : `<span class="muted small">${ui.esc(t('due_today'))}</span>`) },
+    ],
+    rows: lateFu,
+  });
+
+  const projTable = (rows, mode) => ui.table({
+    empty: t('needs_empty'),
+    columns: [
+      { label: t('project_code'), render: (r) => `<a class="mono" href="#/projects/${r.id}">${ui.esc(r.project_code)}</a>` },
+      { label: t('project'), render: (r) => `<div class="cell-main">${ui.esc(r.name || '—')}</div><div class="cell-sub">${ui.esc(clientName(r.customer_id))}</div>` },
+      { label: t('stage'), hideSm: true, render: (r) => ui.badge(r.stage, ui.stageTone(r.stage)) },
+      { label: t('owner'), hideSm: true, render: (r) => ui.esc(r.responsible_id ? userName(r.responsible_id) : (r.responsible_text || '—')) },
+      { label: t('expected_value'), align: 'num', render: (r) => (r.expected_value === null || r.expected_value === undefined || r.expected_value === '' ? `<span class="muted">—</span>` : ui.fmtMoney(r.expected_value, r.currency)) },
+      { label: t('next_followup'), hideSm: true, render: (r) => (mode === 'overdue' && r.next_follow_up_date ? `<span class="badge badge-red">${ui.fmtDate(r.next_follow_up_date)}</span><div class="cell-sub">${daysLate(r.next_follow_up_date)} ${ui.esc(t('needs_days_late'))}</div>` : `<span class="muted">—</span>`) },
+      { label: t('health'), render: (r) => ui.badge(r.health || '—', ui.healthTone(r.health)) },
+    ],
+    rows,
+  });
+
+  el.innerHTML = `${pageHead(t('needs_title'), `${total} ${ui.esc(t('needs_items'))}`)}
+    <div class="stack">
+      ${ui.card(`${t('needs_fu')} · ${lateFu.length}`, fuTable)}
+      ${ui.card(`${t('needs_overdue_proj')} · ${overdueProj.length}`, projTable(overdueProj, 'overdue'))}
+      ${ui.card(`${t('needs_stalled')} · ${stalled.length}`, projTable(stalled, 'stalled'))}
+      ${ui.card(`${t('needs_novalue')} · ${noValue.length}`, projTable(noValue, 'novalue'))}
+    </div>`;
 }

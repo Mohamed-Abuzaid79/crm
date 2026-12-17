@@ -1,7 +1,7 @@
 // app.js — application shell: session, navigation, router, global search, notifications.
-import { auth, db, config, remember } from './api.js?v=18';
-import { t, setLang, lang, dir, LANGS } from './i18n.js?v=18';
-import * as ui from './ui.js?v=18';
+import { auth, db, config, remember } from './api.js?v=21';
+import { t, setLang, lang, dir, LANGS } from './i18n.js?v=21';
+import * as ui from './ui.js?v=21';
 
 const SESS_KEY = 'crm_session_row';
 function startOrTouchSession() {
@@ -30,20 +30,21 @@ function endSession() {
   if (!sid) return Promise.resolve();
   return db.update('user_sessions', sid, { ended_at: new Date().toISOString() }).catch(() => {});
 }
-import { state, loadSession, loadRefs, canWrite, isSuperAdmin, me, setting } from './store.js?v=18';
-import * as authScreen from './screens/auth.js?v=18';
-import * as dashboard from './screens/dashboard.js?v=18';
-import * as crm from './screens/crm.js?v=18';
-import * as projects from './screens/projects.js?v=18';
-import * as ops from './screens/ops.js?v=18';
-import * as commercial from './screens/commercial.js?v=18';
-import * as management from './screens/management.js?v=18';
-import * as admin from './screens/admin.js?v=18';
+import { state, loadSession, loadRefs, canWrite, isSuperAdmin, me, setting } from './store.js?v=21';
+import * as authScreen from './screens/auth.js?v=21';
+import * as dashboard from './screens/dashboard.js?v=21';
+import * as crm from './screens/crm.js?v=21';
+import * as projects from './screens/projects.js?v=21';
+import * as ops from './screens/ops.js?v=21';
+import * as commercial from './screens/commercial.js?v=21';
+import * as management from './screens/management.js?v=21';
+import * as admin from './screens/admin.js?v=21';
 
 const NAV = [
   { group: 'nav_main', items: [
     { key: 'dashboard', label: 'nav_dashboard', icon: '◧' },
     { key: 'my', label: 'nav_my', icon: '◉' },
+    { key: 'needs', label: 'nav_needs', icon: '★' },
   ] },
   { group: 'nav_sales', items: [
     { key: 'clients', label: 'nav_clients', icon: '▤' },
@@ -79,6 +80,7 @@ const NAV = [
 const ROUTES = [
   ['dashboard', () => dashboard.renderDashboard],
   ['my', () => dashboard.renderMyWorkspace],
+  ['needs', () => dashboard.renderNeeds],
   ['clients', () => crm.renderClients],
   ['clients/:id', () => crm.renderClientDetail],
   ['contacts', () => crm.renderContacts],

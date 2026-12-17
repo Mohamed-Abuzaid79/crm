@@ -1,7 +1,7 @@
 // screens/auth.js — sign in, first-time invite and password setup.
-import { auth, config, remember, rpc } from '../api.js?v=18';
-import { t, lang, setLang } from '../i18n.js?v=18';
-import * as ui from '../ui.js?v=18';
+import { auth, config, remember, rpc } from '../api.js?v=21';
+import { t, lang, setLang } from '../i18n.js?v=21';
+import * as ui from '../ui.js?v=21';
 
 function heroSide() {
   return `<div class="auth-hero">
