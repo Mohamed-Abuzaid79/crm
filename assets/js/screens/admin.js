@@ -1,19 +1,80 @@
 // screens/admin.js — users, system settings, audit log, import/export, backup.
-import { db, rpc, auth, config } from '../api.js?v=11';
-import { t } from '../i18n.js?v=11';
-import * as ui from '../ui.js?v=11';
-import { toCSV, toExcel, toJSON } from '../export.js?v=11';
-import { state, canWrite, isSuperAdmin, me, loadRefs, userName } from '../store.js?v=11';
-import { pageHead } from './dashboard.js?v=11';
+import { db, rpc, auth, config } from '../api.js?v=13';
+import { t, lang } from '../i18n.js?v=13';
+import * as ui from '../ui.js?v=13';
+import { toCSV, toExcel, toJSON } from '../export.js?v=13';
+import { state, canWrite, isSuperAdmin, me, loadRefs, userName } from '../store.js?v=13';
+import { pageHead } from './dashboard.js?v=13';
 
 function inviteUrl(token) { return `${location.origin}${location.pathname}#/invite/${token}`; }
 
 /* ============================== USERS ============================== */
+
+function relTime(ts) {
+  if (!ts) return '—';
+  const mins = Math.round((Date.now() - new Date(ts).getTime()) / 60000);
+  if (mins < 1) return t('just_now');
+  const rtf = new Intl.RelativeTimeFormat(lang() === 'ar' ? 'ar' : 'en', { numeric: 'auto' });
+  if (mins < 60) return rtf.format(-mins, 'minute');
+  const hrs = Math.round(mins / 60);
+  if (hrs < 24) return rtf.format(-hrs, 'hour');
+  return rtf.format(-Math.round(hrs / 24), 'day');
+}
+
+function sessionsCard(sessions) {
+  const ONLINE_MS = 6 * 60 * 1000;
+  const isOn = (s) => s.last_seen && (Date.now() - new Date(s.last_seen).getTime()) < ONLINE_MS;
+  const rows = (sessions || []).map((s) => {
+    const on = isOn(s);
+    const status = on
+      ? `<span class="badge green">${ui.esc(t('online_now'))}</span>`
+      : (s.last_seen
+        ? `<span class="badge neutral">${ui.esc(t('last_seen'))}: ${ui.esc(relTime(s.last_seen))}</span>`
+        : (s.last_sign_in_at ? `<span class="badge neutral">${ui.esc(t('last_seen'))}: ${ui.esc(relTime(s.last_sign_in_at))}</span>` : `<span class="badge neutral">${ui.esc(t('never_signed_in'))}</span>`));
+    const since = on && s.last_started ? `<div class="cell-sub">${ui.esc(t('open_since'))} ${ui.esc(relTime(s.last_started))}</div>` : '';
+    const count = `<div class="cell-sub">${ui.esc(t('sign_in_count'))}: ${s.sign_in_count || 0}</div>`;
+    return `<li style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:9px 0;border-bottom:1px solid #eef1f5">
+      <div><div class="cell-main">${ui.esc(s.display_name)}</div><div class="cell-sub">${ui.esc(s.email || '')} · ${ui.esc(t(s.role))}</div></div>
+      <div style="text-align:end">${status}${since}${count}</div>
+    </li>`;
+  }).join('');
+  return ui.card(t('sessions_title'), `<p class="muted small" style="margin:0 0 6px">${ui.esc(t('sessions_note'))}</p>
+    ${rows ? `<ul class="plain-list" style="margin:0;padding:0;list-style:none">${rows}</ul>` : `<p class="muted small">${ui.esc(t('no_sessions'))}</p>`}`);
+}
+
+function historyModal(u) {
+  ui.modal({
+    title: `${t('sign_in_history')} — ${u.display_name}`, size: 'md',
+    body: `<div id="histBox"><p class="muted small">${ui.esc(t('loading'))}</p></div>`,
+    actions: [{ label: t('close'), kind: 'ghost' }],
+  });
+  rpc('admin_user_session_history', { p_user: u.id }).then((rows) => {
+    const box = document.getElementById('histBox');
+    if (!box) return;
+    if (!rows || !rows.length) { box.innerHTML = `<p class="muted small">${ui.esc(t('no_sessions'))}</p>`; return; }
+    box.innerHTML = `<p class="muted small">${ui.esc(t('history_note'))}</p>
+      <table class="table"><thead><tr>
+        <th>${ui.esc(t('started_at'))}</th><th>${ui.esc(t('ended_at'))}</th><th>${ui.esc(t('duration'))}</th><th>${ui.esc(t('device'))}</th>
+      </tr></thead><tbody>${rows.map((r) => `<tr>
+        <td>${ui.esc(ui.fmtDateTime(r.started_at))}</td>
+        <td>${r.ended_at ? ui.esc(ui.fmtDateTime(r.ended_at)) : `<span class="muted">${ui.esc(t('not_closed'))}</span>`}</td>
+        <td>${r.minutes >= 60 ? Math.floor(r.minutes / 60) + 'h ' + (r.minutes % 60) + 'm' : r.minutes + 'm'}</td>
+        <td class="small">${ui.esc(String(r.user_agent || '').slice(0, 34))}</td>
+      </tr>`).join('')}</tbody></table>`;
+  }).catch((e) => {
+    const box = document.getElementById('histBox');
+    if (box) box.innerHTML = `<p class="muted small">${ui.esc(e.message || '')}</p>`;
+  });
+}
+
 export async function renderUsers(el) {
   if (!isSuperAdmin()) { el.innerHTML = ui.emptyState(t('permission_denied')); return; }
   const users = await db.select('app_users', { order: 'display_name.asc' });
+  let sessions = [];
+  try { sessions = await rpc('admin_user_sessions'); } catch (e) { sessions = []; }
   const roleOpts = [{ value: 'full_access', label: t('full_access') }, { value: 'super_admin', label: t('super_admin') }, { value: 'readonly', label: t('readonly') }];
   el.innerHTML = `${pageHead(t('users_title'), `${users.length}`, `<button class="btn primary" id="newUser">＋ ${ui.esc(t('user_new'))}</button>`)}
+    <div style="margin-bottom:16px">${sessionsCard(sessions)}</div>
     <section class="card">${ui.table({
       columns: [
         { label: t('name'), render: (r) => `<div class="cell-main">${ui.esc(r.display_name)}</div><div class="cell-sub">${ui.esc(r.email || '')}</div>` },
@@ -21,6 +82,7 @@ export async function renderUsers(el) {
         { label: t('role'), render: (r) => ui.badge(t(r.role), r.role === 'super_admin' ? 'gold' : r.role === 'full_access' ? 'blue' : 'neutral') },
         { label: t('status'), render: (r) => ui.badge(r.is_active ? t('active') : t('inactive'), r.is_active ? 'green' : 'neutral') },
         { label: '', align: 'num', render: (r) => `<div class="btn-row" style="justify-content:flex-end">
+            <button class="btn sm ghost" data-hist="${r.id}">${ui.esc(t('sign_in_history'))}</button>
             <button class="btn sm ghost" data-edit="${r.id}">${ui.esc(t('edit'))}</button>
             <button class="btn sm ghost" data-reset="${r.id}">${ui.esc(t('reset_password'))}</button>
             <button class="btn sm ghost" data-toggle="${r.id}">${ui.esc(r.is_active ? t('deactivate') : t('activate'))}</button>
@@ -63,6 +125,10 @@ export async function renderUsers(el) {
   };
 
   el.querySelector('#newUser')?.addEventListener('click', () => accountForm(null));
+  el.querySelectorAll('[data-hist]').forEach((b) => b.addEventListener('click', () => {
+    const u = users.find((x) => x.id === b.dataset.hist);
+    if (u) historyModal(u);
+  }));
   el.querySelectorAll('[data-edit]').forEach((b) => b.addEventListener('click', () => {
     const u = users.find((x) => x.id === b.dataset.edit);
     if (u) accountForm(u);

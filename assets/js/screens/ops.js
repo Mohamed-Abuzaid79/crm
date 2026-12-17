@@ -1,11 +1,11 @@
 // screens/ops.js — visits (with printable report), follow-ups, daily activities, calendar & tasks.
-import { db, rpc } from '../api.js?v=11';
-import { t } from '../i18n.js?v=11';
-import * as ui from '../ui.js?v=11';
-import { toCSV, toExcel } from '../export.js?v=11';
-import { state, canWrite, me, clientName, userName, userOptions, clientOptions, stageInfo, company } from '../store.js?v=11';
-import { pageHead } from './dashboard.js?v=11';
-import { uploadFiles } from './crm.js?v=11';
+import { db, rpc } from '../api.js?v=13';
+import { t } from '../i18n.js?v=13';
+import * as ui from '../ui.js?v=13';
+import { toCSV, toExcel } from '../export.js?v=13';
+import { state, canWrite, me, clientName, userName, userOptions, clientOptions, stageInfo, company } from '../store.js?v=13';
+import { pageHead } from './dashboard.js?v=13';
+import { uploadFiles } from './crm.js?v=13';
 
 const PAGE = 25;
 

@@ -138,6 +138,10 @@ const en = {
   // misc
   search_placeholder: 'Search…', filters_saved: 'Saved views', save_view: 'Save this view',
   notifications: 'Notifications', mark_all_read: 'Mark all read', no_notifications: 'No notifications',
+  sign_in_count: 'Sign-ins recorded', sign_in_history: 'Sign-in history', history_note: 'Recorded from today onward. Sessions are written when the app starts and updated every 5 minutes while it stays open; older entries were imported from the provider\'s live sessions.',
+  started_at: 'Started', ended_at: 'Ended', duration: 'Duration', device: 'Device', not_closed: 'Not closed (no sign-out recorded)',
+  sessions_title: 'Who is signed in now', sessions_note: 'A session means the browser still holds a valid login. It can stay open after a tab is closed until it expires, so treat it as the last sign of activity, not proof someone is at the screen.',
+  online_now: 'Active now', last_seen: 'Last activity', open_since: 'Session open since', never_signed_in: 'Has not signed in yet', just_now: 'just now', no_sessions: 'No open sessions',
   language: 'Language', profile: 'Profile', version: 'Version', environment: 'Environment',
   rows: 'rows', select_rows: 'Select at least one row', permission_denied: 'You do not have permission for this action',
 };
@@ -265,6 +269,10 @@ const ar = {
   export_json: 'تصدير نسخة JSON', export_all: 'تصدير كل البيانات',
   search_placeholder: 'بحث…', filters_saved: 'عروض محفوظة', save_view: 'احفظ العرض ده',
   notifications: 'الإشعارات', mark_all_read: 'تحديد الكل كمقروء', no_notifications: 'مفيش إشعارات',
+  sign_in_count: 'مرات الدخول المسجلة', sign_in_history: 'سجل الدخول', history_note: 'يُسجَّل من اليوم فصاعدًا. الجلسة تُكتب عند فتح النظام وتُحدَّث كل 5 دقائق طول ما هو مفتوح؛ والمدخلات الأقدم مستوردة من جلسات المزوّد الحالية.',
+  started_at: 'البداية', ended_at: 'النهاية', duration: 'المدة', device: 'الجهاز', not_closed: 'لم تُغلق (لا يوجد تسجيل خروج)',
+  sessions_title: 'مين داخل النظام دلوقتي', sessions_note: 'الجلسة معناها إن المتصفح لسه معاه تسجيل دخول صالح. الجلسة قد تفضل مفتوحة بعد قفل التاب لحد ما تنتهي، فاعتبرها آخر نشاط مش دليل إن حد قدام الشاشة.',
+  online_now: 'نشط الآن', last_seen: 'آخر نشاط', open_since: 'الجلسة مفتوحة من', never_signed_in: 'لم يسجل الدخول بعد', just_now: 'الآن', no_sessions: 'لا توجد جلسات مفتوحة',
   language: 'اللغة', profile: 'الحساب', version: 'الإصدار', environment: 'البيئة',
   rows: 'صف', select_rows: 'اختر صف واحد على الأقل', permission_denied: 'مش مسموح لك بالإجراء ده',
 };

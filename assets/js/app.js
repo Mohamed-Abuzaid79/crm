@@ -1,16 +1,44 @@
 // app.js — application shell: session, navigation, router, global search, notifications.
-import { auth, db, config, remember } from './api.js?v=11';
-import { t, setLang, lang, dir, LANGS } from './i18n.js?v=11';
-import * as ui from './ui.js?v=11';
-import { state, loadSession, loadRefs, canWrite, isSuperAdmin, me, setting } from './store.js?v=11';
-import * as authScreen from './screens/auth.js?v=11';
-import * as dashboard from './screens/dashboard.js?v=11';
-import * as crm from './screens/crm.js?v=11';
-import * as projects from './screens/projects.js?v=11';
-import * as ops from './screens/ops.js?v=11';
-import * as commercial from './screens/commercial.js?v=11';
-import * as management from './screens/management.js?v=11';
-import * as admin from './screens/admin.js?v=11';
+import { auth, db, config, remember } from './api.js?v=13';
+import { t, setLang, lang, dir, LANGS } from './i18n.js?v=13';
+import * as ui from './ui.js?v=13';
+
+const SESS_KEY = 'crm_session_row';
+function startOrTouchSession() {
+  const u = me();
+  if (!u || !u.id) return;
+  const nowIso = () => new Date().toISOString();
+  const id = localStorage.getItem(SESS_KEY);
+  if (!id) {
+    db.insert('user_sessions', { user_id: u.id, user_agent: (navigator.userAgent || '').slice(0, 180), source: 'app' })
+      .then((r) => { const row = Array.isArray(r) ? r[0] : r; if (row && row.id) localStorage.setItem(SESS_KEY, row.id); })
+      .catch(() => {});
+  } else {
+    db.update('user_sessions', id, { last_seen_at: nowIso() }).catch(() => {});
+  }
+  if (!window.__sessTimer) {
+    window.__sessTimer = setInterval(() => {
+      const sid = localStorage.getItem(SESS_KEY);
+      if (!sid) return;
+      db.update('user_sessions', sid, { last_seen_at: nowIso() }).catch(() => {});
+    }, 5 * 60 * 1000);
+  }
+}
+function endSession() {
+  const sid = localStorage.getItem(SESS_KEY);
+  localStorage.removeItem(SESS_KEY);
+  if (!sid) return Promise.resolve();
+  return db.update('user_sessions', sid, { ended_at: new Date().toISOString() }).catch(() => {});
+}
+import { state, loadSession, loadRefs, canWrite, isSuperAdmin, me, setting } from './store.js?v=13';
+import * as authScreen from './screens/auth.js?v=13';
+import * as dashboard from './screens/dashboard.js?v=13';
+import * as crm from './screens/crm.js?v=13';
+import * as projects from './screens/projects.js?v=13';
+import * as ops from './screens/ops.js?v=13';
+import * as commercial from './screens/commercial.js?v=13';
+import * as management from './screens/management.js?v=13';
+import * as admin from './screens/admin.js?v=13';
 
 const NAV = [
   { group: 'nav_main', items: [
@@ -173,6 +201,7 @@ function wireShell() {
   chip?.addEventListener('click', (e) => { e.stopPropagation(); menu.hidden = !menu.hidden; });
   document.addEventListener('click', () => { if (menu) menu.hidden = true; });
   menu?.querySelector('[data-act="logout"]')?.addEventListener('click', async () => {
+    await endSession();
     await auth.signOut();
     location.hash = '';
     render();
@@ -299,6 +328,7 @@ async function render() {
     await loadRefs();
   }
   document.documentElement.dir = dir();
+  startOrTouchSession();
   const current = parseHash();
   const isFirst = !document.querySelector('.shell');
   if (isFirst) {
