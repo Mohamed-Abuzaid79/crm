@@ -1,7 +1,7 @@
 // app.js — application shell: session, navigation, router, global search, notifications.
-import { auth, db, config, remember } from './api.js?v=17';
-import { t, setLang, lang, dir, LANGS } from './i18n.js?v=17';
-import * as ui from './ui.js?v=17';
+import { auth, db, config, remember } from './api.js?v=18';
+import { t, setLang, lang, dir, LANGS } from './i18n.js?v=18';
+import * as ui from './ui.js?v=18';
 
 const SESS_KEY = 'crm_session_row';
 function startOrTouchSession() {
@@ -30,15 +30,15 @@ function endSession() {
   if (!sid) return Promise.resolve();
   return db.update('user_sessions', sid, { ended_at: new Date().toISOString() }).catch(() => {});
 }
-import { state, loadSession, loadRefs, canWrite, isSuperAdmin, me, setting } from './store.js?v=17';
-import * as authScreen from './screens/auth.js?v=17';
-import * as dashboard from './screens/dashboard.js?v=17';
-import * as crm from './screens/crm.js?v=17';
-import * as projects from './screens/projects.js?v=17';
-import * as ops from './screens/ops.js?v=17';
-import * as commercial from './screens/commercial.js?v=17';
-import * as management from './screens/management.js?v=17';
-import * as admin from './screens/admin.js?v=17';
+import { state, loadSession, loadRefs, canWrite, isSuperAdmin, me, setting } from './store.js?v=18';
+import * as authScreen from './screens/auth.js?v=18';
+import * as dashboard from './screens/dashboard.js?v=18';
+import * as crm from './screens/crm.js?v=18';
+import * as projects from './screens/projects.js?v=18';
+import * as ops from './screens/ops.js?v=18';
+import * as commercial from './screens/commercial.js?v=18';
+import * as management from './screens/management.js?v=18';
+import * as admin from './screens/admin.js?v=18';
 
 const NAV = [
   { group: 'nav_main', items: [

@@ -1,5 +1,5 @@
 // ui.js — shared interface helpers: formatting, tables, dialogs, forms, toasts.
-import { t, locale, dir } from './i18n.js?v=17';
+import { t, locale, dir } from './i18n.js?v=18';
 
 const EYE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5 5.5 12 5.5 22.5 12 22.5 12 19 18.5 12 18.5 1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>';
 const EYE_OFF = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 6.1A9.7 9.7 0 0 1 12 6c7 0 10.5 6 10.5 6a17 17 0 0 1-3.3 4"/><path d="M6.3 7.8A16.6 16.6 0 0 0 1.5 12S5 18 12 18c1.4 0 2.7-.2 3.8-.6"/></svg>';
@@ -30,12 +30,13 @@ export const fmtDateTime = (d) => {
   if (isNaN(dt)) return '—';
   return dt.toLocaleString(locale(), { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 };
-export const fmtNum = (n, digits = 0) => (n === null || n === undefined || n === '' ? '—' : Number(n).toLocaleString(locale(), { minimumFractionDigits: digits, maximumFractionDigits: digits }));
+const NUM_LOCALE = 'en-US';
+export const fmtNum = (n, digits = 0) => (n === null || n === undefined || n === '' ? '—' : Number(n).toLocaleString(NUM_LOCALE, { minimumFractionDigits: digits, maximumFractionDigits: digits }));
 export const fmtMoney = (v, ccy) => {
   if (v === null || v === undefined || v === '') return '—';
   const n = Number(v);
   const sym = { USD: '$', EUR: '€', EGP: 'E£' }[ccy] || '';
-  return `${sym}${n.toLocaleString(locale(), { maximumFractionDigits: 0 })}`;
+  return `${sym}${n.toLocaleString(NUM_LOCALE, { maximumFractionDigits: 0 })}`;
 };
 export const today = () => new Date().toISOString().slice(0, 10);
 export const monthStart = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1).toISOString().slice(0, 10); };
