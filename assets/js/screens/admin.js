@@ -1,10 +1,10 @@
 // screens/admin.js — users, system settings, audit log, import/export, backup.
-import { db, rpc, auth, config } from '../api.js?v=16';
-import { t, lang } from '../i18n.js?v=16';
-import * as ui from '../ui.js?v=16';
-import { toCSV, toExcel, toJSON } from '../export.js?v=16';
-import { state, canWrite, isSuperAdmin, me, loadRefs, userName } from '../store.js?v=16';
-import { pageHead } from './dashboard.js?v=16';
+import { db, rpc, auth, config } from '../api.js?v=17';
+import { t, lang } from '../i18n.js?v=17';
+import * as ui from '../ui.js?v=17';
+import { toCSV, toExcel, toJSON } from '../export.js?v=17';
+import { state, canWrite, isSuperAdmin, me, loadRefs, userName } from '../store.js?v=17';
+import { pageHead } from './dashboard.js?v=17';
 
 function inviteUrl(token) { return `${location.origin}${location.pathname}#/invite/${token}`; }
 
@@ -261,7 +261,8 @@ export async function renderAudit(el) {
             { label: t('date'), render: (r) => `<div class="cell-main">${ui.fmtDate(r.at)}</div><div class="cell-sub">${new Date(r.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</div>` },
             { label: t('employee'), render: (r) => ui.esc(r.user_id ? userName(r.user_id) : 'system') },
             { label: t('type'), render: (r) => `<span class="mono">${ui.esc(r.entity_type)}</span>` },
-            { label: t('actions'), render: (r) => ui.badge(r.action, r.action === 'create' ? 'green' : r.action === 'delete' ? 'red' : 'blue') },
+            { label: t('target'), hideSm: true, render: (r) => { const j = r.after_json || r.before_json || {}; const v = j.email || j.display_name || ''; return v ? `<span class="small">${ui.esc(v)}</span>` : '<span class="muted">—</span>'; } },
+            { label: t('actions'), render: (r) => ui.badge(r.action, r.action === 'create' ? 'green' : (r.action === 'delete' || r.action === 'deactivate') ? 'red' : 'blue') },
             { label: 'ID', hideSm: true, render: (r) => `<span class="mono small">${ui.esc((r.entity_id || '').slice(0, 8))}</span>` },
           ], rows,
         })}

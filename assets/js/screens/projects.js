@@ -1,11 +1,11 @@
 // screens/projects.js — project list, kanban, creation wizard and project workspace.
-import { db, rpc } from '../api.js?v=16';
-import { t } from '../i18n.js?v=16';
-import * as ui from '../ui.js?v=16';
-import { toCSV, toExcel } from '../export.js?v=16';
-import { state, canWrite, me, clientName, supplierName, userName, userOptions, supplierOptions, clientOptions, stageOptions, currencyOptions, stageInfo, openStages, isSuperAdmin } from '../store.js?v=16';
-import { pageHead } from './dashboard.js?v=16';
-import { uploadFiles } from './crm.js?v=16';
+import { db, rpc } from '../api.js?v=17';
+import { t } from '../i18n.js?v=17';
+import * as ui from '../ui.js?v=17';
+import { toCSV, toExcel } from '../export.js?v=17';
+import { state, canWrite, me, clientName, supplierName, userName, userOptions, supplierOptions, clientOptions, stageOptions, currencyOptions, stageInfo, openStages, isSuperAdmin } from '../store.js?v=17';
+import { pageHead } from './dashboard.js?v=17';
+import { uploadFiles } from './crm.js?v=17';
 
 const PAGE = 25;
 const LIST_COLS = 'id,project_code,name,customer_id,supplier_id,responsible_id,stage,priority,currency,expected_value,final_value,final_currency,probability,created_date,expected_close,actual_close,next_follow_up_date,health,archived_at,category,machine_text,updated_at';
